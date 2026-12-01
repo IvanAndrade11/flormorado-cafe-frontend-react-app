@@ -8,6 +8,7 @@ export * from "./store/data";
 export * from "./store/filter";
 export * from "./store/order";
 export * from "./store/cart";
+export * from "./store/product";
 export * from "./common/legal";
 export * from "./common/purpose";
 export * from "./common/origins";

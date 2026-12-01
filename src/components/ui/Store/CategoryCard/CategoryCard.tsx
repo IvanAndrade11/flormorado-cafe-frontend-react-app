@@ -2,7 +2,8 @@ import "./CategoryCard.scss";
 
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Card, Col } from "react-bootstrap";
+import { Col } from "react-bootstrap";
+
 import { setCategoryTitle } from "@/utils/constants/redux/sets";
 import { URLS } from "@/utils/constants";
 import { ICategory } from "@/types/configCat";
@@ -18,24 +19,25 @@ export const CategoryCard: React.FC<ICategory & { revealDelay?: number }> = ({
 }) => {
   const navigate = useNavigate();
 
-  const redirect = (url: string, categoryTitle: CategoryTitle) => {
+  // La categoría viaja por Redux y no por la URL, así que la tienda no se
+  // puede abrir con un enlace normal: el botón es lo que deja usarla con
+  // teclado, que antes no se podía.
+  const openCategory = (categoryTitle: CategoryTitle) => {
     setCategoryTitle(categoryTitle);
-    navigate(url);
+    navigate(URLS.store);
   };
+
   return (
     <Col key={id} data-fm-delay={revealDelay}>
-      <Card
-        key={id}
-        onClick={() => redirect(URLS.store, name)}
-        className="categories-card"
+      <button
+        type="button"
+        className="fmc-category-card"
+        onClick={() => openCategory(name)}
       >
-        <Card.Img variant="top" src={imageUrl} className="w-60 mx-auto" />
-        <Card.Body className="text-center">
-          <Card.Title style={{ fontWeight: "bold", fontSize: "2rem" }}>
-            {name}
-          </Card.Title>
-        </Card.Body>
-      </Card>
+        <img src={imageUrl} alt="" loading="lazy" />
+        <span className="fmc-category-card__veil" />
+        <span className="fmc-category-card__title">{name}</span>
+      </button>
     </Col>
   );
 };

@@ -1,65 +1,200 @@
 @use "@/styles/globals.scss" as *;
 
-.store-card {
+.fmc-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: $fm-surface-card;
+  border: 1px solid $fm-border-soft;
+  border-radius: $fm-radius-md;
+  box-shadow: $fm-shadow-sm;
   transition:
     transform var(--fm-duration) var(--fm-easing),
     box-shadow var(--fm-duration) var(--fm-easing);
 
-  &:hover {
+  &:hover,
+  &:focus-within {
+    transform: translateY(-6px);
+    box-shadow: $fm-shadow-md;
+  }
+
+  &__media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+
+    // En una columna, el retrato dejaba la tarjeta más alta que la pantalla y
+    // no se veía ni el precio sin bajar.
+    @media screen and (max-width: 575px) {
+      aspect-ratio: 4 / 3;
+    }
+    overflow: hidden;
+    background: $fm-surface-section;
+
+    img {
+      width: 100%;
+      height: 100%;
+      // `contain` y no `cover`: las fotos son la bolsa recortada sobre fondo
+      // claro, y recortarlas le corta la etiqueta.
+      object-fit: contain;
+      padding: 1rem;
+      transition: transform var(--fm-duration) var(--fm-easing);
+    }
+  }
+
+  &:hover &__media img {
     transform: scale(1.04);
-    box-shadow: var(--fm-shadow-strong);
   }
-}
 
-.store-card-image-container {
-  position: relative;
-  aspect-ratio: 3/4;
-  border-radius: var(--fm-radius) var(--fm-radius) 0 0;
-  overflow: hidden;
-  background: $fm-surface-card;
-  box-shadow: var(--fm-shadow);
-}
-
-.store-card-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transform: scale(1);
-  will-change: transform;
-  transition: transform var(--fm-duration) var(--fm-easing);
-  backface-visibility: hidden;
-  transform-origin: center 60%;
-
-  &:hover {
-    transform: scale(1.08) translateY(-2%);
+  &__tag {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba($principal-purple, 0.92);
+    color: $principal-beige;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
-}
 
-.store-card-body {
-  background-color: $fm-surface-card;
-  color: $principal-purple;
-  padding-bottom: 0 !important;
-}
+  // Cruza la foto en vez de ir en una esquina: agotado es lo primero que hay
+  // que ver, antes de leer el precio.
+  &__sold {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 0.4rem;
+    background: rgba(81, 42, 24, 0.82);
+    color: $principal-beige;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-transform: uppercase;
+  }
 
-.store-card-body-title {
-  font-family: $font-economica;
-  font-weight: 700;
-  font-size: 2rem !important;
-}
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1rem 1.1rem 1.15rem;
+  }
 
-.store-card-list-group {
-  border: none !important;
-}
+  &__origin {
+    margin: 0 0 0.3rem;
+    color: $principal-verde;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
 
-.store-card-list-group-item {
-  background-color: $fm-surface-card;
-  color: $principal-verde;
-}
+  &__title {
+    margin: 0 0 0.45rem;
+    font-family: $font-economica;
+    font-weight: 700;
+    font-size: 1.45rem;
+    line-height: 1.15;
+  }
 
-.store-card-body-button {
-  padding-top: 0 !important;
-  text-align: center;
-  background: $fm-surface-card;
-  border-radius: 0 0 var(--fm-radius) var(--fm-radius);
+  &__link {
+    color: $principal-purple;
+    text-decoration: none;
+
+    // Estira el enlace sobre la tarjeta entera sin anidar nada dentro de otro
+    // enlace, que sería marcado inválido.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &:hover,
+    &:focus {
+      color: $principal-verde;
+    }
+  }
+
+  &__profile {
+    margin: 0 0 0.75rem;
+    color: $fm-text-body;
+    font-size: 0.87rem;
+    line-height: 1.45;
+    // Dos líneas: lo justo para dar el carácter del café sin que una ficha
+    // larga descuadre la fila.
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: 0.18rem 0.6rem;
+      border: 1px solid rgba($principal-verde, 0.35);
+      border-radius: 999px;
+      color: $principal-verde;
+      font-size: 0.74rem;
+    }
+  }
+
+  // Al fondo de la tarjeta, para que el precio quede a la misma altura en toda
+  // la fila aunque los nombres ocupen distinto.
+  &__footer {
+    margin-top: auto;
+  }
+
+  &__price {
+    margin: 0;
+    color: $principal-purple;
+    font-family: $font-economica;
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.1;
+
+    span {
+      font-family: $font-flormorado;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: $fm-text-muted;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.5rem;
+    margin: 0.15rem 0 0;
+    color: $fm-text-muted;
+    font-size: 0.78rem;
+  }
+
+  &__shipping {
+    color: $principal-verde;
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:focus-within {
+      transform: none;
+    }
+
+    &__media img {
+      transition: none;
+    }
+  }
 }

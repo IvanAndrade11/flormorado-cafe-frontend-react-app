@@ -85,7 +85,7 @@ export const Store: React.FC = () => {
             <Row>
               <Col>
                 <div ref={ref} className={revealClassName}>
-                  <Row xs={2} sm={2} md={2} lg={3} xl={4} className="g-4">
+                  <Row xs={1} sm={2} md={2} lg={3} xl={4} className="g-4">
                     {visibleProducts.map((item, index) => (
                       <StoreCard
                         {...item}

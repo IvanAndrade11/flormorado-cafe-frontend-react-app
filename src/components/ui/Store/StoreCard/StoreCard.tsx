@@ -1,69 +1,90 @@
 import "./StoreCard.scss";
 
 import React from "react";
-import { Card, Col, ListGroup, Button } from "react-bootstrap";
+import { Col } from "react-bootstrap";
+import { Link } from "react-router-dom";
 
 import { ICoffeeProduct } from "@/types/configCat";
-import { useNavigate } from "react-router-dom";
-import { URLS } from "@/utils/constants";
+import {
+  URLS,
+  formatSize,
+  getFilterLabel,
+  getProductOrigin,
+  getShippingLabel,
+  pricePerGram,
+} from "@/utils/constants";
 
 // `revealDelay` lo pone quien la pinta dentro de una sección que aparece, para
 // escalonar la entrada; sin él la tarjeta se comporta como siempre.
-export const StoreCard: React.FC<ICoffeeProduct & { revealDelay?: number }> = ({
-  id,
-  name,
-  imageUrl,
-  stock,
-  roastOptions,
-  variety,
-  price,
-  revealDelay,
-}) => {
-  const navigate = useNavigate();
+export const StoreCard: React.FC<ICoffeeProduct & { revealDelay?: number }> = (
+  props,
+) => {
+  const {
+    id,
+    name,
+    imageUrl,
+    stock,
+    roastOptions,
+    variety,
+    price,
+    revealDelay,
+  } = props;
+
+  const origin = getProductOrigin(props);
+  const perGram = pricePerGram(props);
+  const sizeLabel = formatSize(props.size);
 
   return (
     <Col key={id} data-fm-delay={revealDelay}>
-      <Card
-        className="store-card"
-        onClick={() => navigate(`${URLS.store}/${id}`)}
-      >
-        <div className="store-card-image-container">
-          <Card.Img
-            variant="top"
-            src={imageUrl}
-            className="store-card-image"
-            width={425}
-            alt={name}
-            loading="lazy"
-          />
+      <article className="fmc-product-card">
+        <div className="fmc-product-card__media">
+          <img src={imageUrl} alt={name} loading="lazy" />
+
+          <span className="fmc-product-card__tag">
+            {getFilterLabel("type", props.type)}
+          </span>
+
+          {!stock && <span className="fmc-product-card__sold">Agotado</span>}
         </div>
-        <Card.Body className="store-card-body">
-          <Card.Title className="store-card-body-title">{name}</Card.Title>
-        </Card.Body>
-        <ListGroup className="list-group-flush store-card-list-group">
-          {/* <ListGroup.Item className="store-card-list-group-item">
-            <strong>Molienda:</strong> {grinding}
-          </ListGroup.Item> */}
-          <ListGroup.Item className="store-card-list-group-item">
-            <strong>Tostión:</strong> {roastOptions}
-          </ListGroup.Item>
-          <ListGroup.Item className="store-card-list-group-item">
-            <strong>Variedad:</strong> {variety}
-          </ListGroup.Item>
-        </ListGroup>
-        <Card.Body className="store-card-body-button">
-          <Card.Text className="store-card-body-title">$ {price}</Card.Text>
-          <Button
-            onClick={() => navigate(`${URLS.store}/${id}`)}
-            variant="secondary"
-            className="fmc-button"
-            style={{ minWidth: "100%" }}
-            disabled={!stock}
-          >
-            {stock ? "Ver producto" : "AGOTADO"}
-          </Button>
-        </Card.Body>
-      </Card>
+
+        <div className="fmc-product-card__body">
+          <p className="fmc-product-card__origin">
+            {getFilterLabel("origin", props.origin)} · {variety}
+          </p>
+
+          {/* El enlace se estira sobre toda la tarjeta con un `::after`, así que
+              el título es a la vez el nombre y el destino: hay teclado, foco y
+              se puede abrir en otra pestaña, que con un `onClick` no había. */}
+          <h3 className="fmc-product-card__title">
+            <Link to={`${URLS.store}/${id}`} className="fmc-product-card__link">
+              {name}
+            </Link>
+          </h3>
+
+          {origin && (
+            <p className="fmc-product-card__profile">{origin.headline}</p>
+          )}
+
+          <ul className="fmc-product-card__chips">
+            <li>Tostión {roastOptions.toLowerCase()}</li>
+            <li>{sizeLabel}</li>
+          </ul>
+
+          <div className="fmc-product-card__footer">
+            <p className="fmc-product-card__price">
+              ${price} <span>COP</span>
+            </p>
+            <p className="fmc-product-card__meta">
+              {perGram !== undefined && (
+                <span>${perGram.toLocaleString("es-CO")} por gramo</span>
+              )}
+              <span className="fmc-product-card__shipping">
+                {getShippingLabel(props)}
+              </span>
+            </p>
+          </div>
+        </div>
+      </article>
     </Col>
   );
 };
