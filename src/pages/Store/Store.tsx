@@ -87,11 +87,9 @@ export const Store: React.FC = () => {
                 <div ref={ref} className={revealClassName}>
                   <Row xs={1} sm={2} md={2} lg={3} xl={4} className="g-4">
                     {visibleProducts.map((item, index) => (
-                      <StoreCard
-                        {...item}
-                        key={item.id}
-                        revealDelay={(index % 3) + 1}
-                      />
+                      <Col key={item.id} data-fm-delay={(index % 3) + 1}>
+                        <StoreCard {...item} />
+                      </Col>
                     ))}
                   </Row>
                 </div>

@@ -1,0 +1,111 @@
+@use "@/styles/globals.scss" as *;
+
+.fmc-rail {
+  position: relative;
+
+  &__track {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0.5rem 0 1.5rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    // La tarjeta se para bajo la flecha, no debajo de ella.
+    scroll-padding-inline: 0.25rem;
+    // La barra la dibuja el sistema y aquí estorba: el recorrido se ve por las
+    // flechas y por la tarjeta que asoma.
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__item {
+    // Asoma la siguiente para que se vea que la fila continúa; esa pista es lo
+    // que se perdía con las diapositivas de tres.
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+
+    @media screen and (min-width: 576px) {
+      flex-basis: 48%;
+    }
+
+    @media screen and (min-width: 992px) {
+      flex-basis: 31.5%;
+    }
+
+    @media screen and (min-width: 1200px) {
+      flex-basis: 23.5%;
+    }
+  }
+
+  &__arrow {
+    position: absolute;
+    top: 42%;
+    z-index: 2;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid $fm-border-soft;
+    border-radius: 50%;
+    background: $fm-surface-card;
+    box-shadow: $fm-shadow-md;
+    transition:
+      background-color 0.2s ease,
+      opacity 0.2s ease;
+
+    // La punta se dibuja con un borde girado, para no depender de un icono.
+    &::before {
+      content: "";
+      width: 0.6rem;
+      height: 0.6rem;
+      border-top: 2px solid $principal-purple;
+      border-right: 2px solid $principal-purple;
+    }
+
+    &--prev {
+      left: -0.5rem;
+
+      &::before {
+        transform: rotate(-135deg);
+        margin-left: 0.2rem;
+      }
+    }
+
+    &--next {
+      right: -0.5rem;
+
+      &::before {
+        transform: rotate(45deg);
+        margin-right: 0.2rem;
+      }
+    }
+
+    &:hover:not(:disabled) {
+      background: $principal-purple;
+
+      &::before {
+        border-color: $principal-beige;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    // En el celular sobran: ahí se recorre con el dedo y taparían la tarjeta.
+    @media screen and (max-width: 767px) {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__arrow {
+      transition: none;
+    }
+  }
+}

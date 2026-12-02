@@ -1,35 +1,44 @@
 @use "@/styles/globals.scss" as *;
 
-.fmc-carousel-product-section {
-  background-color: transparent;
+// Encabezado de sección de la portada: el título a la izquierda y el enlace a
+// la pantalla completa a la derecha. Antes el título **era** el enlace, un `<a>`
+// sin destino con 64px de relleno, así que ni se leía como encabezado ni se
+// adivinaba que llevaba a algún sitio.
+.fmc-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
 
-  .fmc-carousel-title {
-    background-color: transparent !important;
-    color: $principal-purple;
+  h2 {
+    @include section-title;
+    margin: 0;
+    text-align: left;
+  }
 
-    a {
-      display: block;
-      cursor: pointer;
-      padding-bottom: 60px;
-      text-align: center;
-      font-size: 28px;
-      font-weight: 700;
+  button {
+    padding: 0;
+    border: none;
+    background: none;
+    color: $principal-verde;
+    font-weight: 700;
+    font-size: 0.95rem;
 
-      @media (max-width: 768px) {
-        padding-bottom: 40px;
-      }
+    &::after {
+      content: " →";
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $principal-purple;
+      text-decoration: underline;
     }
   }
+}
 
-  .carousel {
-    padding-bottom: 20px;
-  }
-
-  // Las flechas de Bootstrap son blancas: sobre el lienzo claro hay que
-  // oscurecerlas, no invertirlas.
-  .carousel-control-prev,
-  .carousel-control-next {
-    width: 6%;
-    filter: invert(1) grayscale(1) brightness(0.45);
-  }
+.fmc-carousel-product-section {
+  background-color: transparent;
+  padding: var(--fm-section-gap) 0;
 }

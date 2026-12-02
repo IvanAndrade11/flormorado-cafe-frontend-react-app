@@ -1,21 +1,7 @@
 @use "@/styles/globals.scss" as *;
 
-.fmc-carousel-title {
-  background-color: transparent !important;
-  color: $principal-verde;
-
-  a {
-    display: block;
-    cursor: pointer;
-    padding: 64px;
-    text-align: center;
-    font-size: 28px;
-    font-weight: 700;
-  }
-}
-
-// Banda clara sobre el lienzo: el degradado que había antes solo servía para
-// fundirse con la foto de fondo.
+// Banda clara sobre el lienzo, para separarla del café de arriba.
 .fmc-carousel-category-section {
   background-color: $fm-surface-section;
+  padding: var(--fm-section-gap) 0;
 }

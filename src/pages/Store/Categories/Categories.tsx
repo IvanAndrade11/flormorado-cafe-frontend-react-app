@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from "react";
-import { Row } from "react-bootstrap";
+import { Col, Row } from "react-bootstrap";
 
 import { setLoader } from "@/utils/constants/redux/sets";
 import { Title } from "@/components/ui";
@@ -35,11 +35,9 @@ export const Categories: React.FC = () => {
           <div ref={ref} className={revealClassName}>
             <Row xs={1} sm={2} lg={3} className="g-4 mt-2 mb-5">
               {categoriesList.map((item: ICategory, index: number) => (
-                <CategoryCard
-                  key={item.id}
-                  {...item}
-                  revealDelay={(index % 3) + 1}
-                />
+                <Col key={item.id} data-fm-delay={(index % 3) + 1}>
+                  <CategoryCard {...item} />
+                </Col>
               ))}
             </Row>
           </div>
