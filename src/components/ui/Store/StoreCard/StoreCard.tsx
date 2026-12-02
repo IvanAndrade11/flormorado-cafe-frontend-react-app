@@ -27,16 +27,16 @@ export const StoreCard: React.FC<ICoffeeProduct> = (props) => {
       <div className="fmc-product-card__media">
         <img src={imageUrl} alt={name} loading="lazy" />
 
-        <span className="fmc-product-card__tag">
-          {getFilterLabel("type", props.type)}
-        </span>
+        {origin && (
+          <span className="fmc-product-card__tag">{origin.department}</span>
+        )}
 
         {!stock && <span className="fmc-product-card__sold">Agotado</span>}
       </div>
 
       <div className="fmc-product-card__body">
         <p className="fmc-product-card__origin">
-          {getFilterLabel("origin", props.origin)} · {variety}
+          {origin?.town ?? getFilterLabel("origin", props.origin)} · {variety}
         </p>
 
         {/* El enlace se estira sobre toda la tarjeta con un `::after`, así que

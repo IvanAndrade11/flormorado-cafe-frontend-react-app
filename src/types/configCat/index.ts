@@ -24,6 +24,9 @@ export interface ICoffeeProduct {
   brand: string;
   name: string;
   imageUrl: string;
+  // Fotos adicionales, si el catálogo las trae: la galería cae a `[imageUrl]`
+  // cuando no existen (`getProductImages`).
+  images?: string[];
   shortDescription: string;
   grinding: string;
   roastOptions: string;
@@ -39,6 +42,8 @@ export interface ICoffeeProduct {
   productDescription: string;
   tags: string[];
   category: string;
+  // Ya no se lee: distinguía café de origen de café de especialidad, y todo
+  // el catálogo es de origen. El filtro de departamento sale de `ORIGINS`.
   type: string;
   origin: string;
   quantity?: number;

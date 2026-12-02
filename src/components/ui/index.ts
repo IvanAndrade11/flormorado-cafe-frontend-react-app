@@ -22,6 +22,10 @@ export * from "./Store/Product/ProductInfo/ProductInfo";
 
 export * from "./Store/Product/ProductConfigurator/ProductConfigurator";
 
+export * from "./Store/Product/ProductSpecs/ProductSpecs";
+
+export * from "./Store/Product/ProductOrigin/ProductOrigin";
+
 export * from "./Store/Product/QuantitySelector/QuantitySelector";
 
 export * from "./Store/ShoppingCart/ShoppingCart";

@@ -215,6 +215,48 @@ html {
   }
 }
 
+// Encabezado de sección: el título a la izquierda y el enlace a la pantalla
+// completa a la derecha. Antes el título **era** el enlace, un `<a>` sin
+// destino con 64px de relleno, así que ni se leía como encabezado ni se
+// adivinaba que llevaba a algún sitio.
+//
+// Vive aquí y no en el SCSS del carrusel de la portada porque lo usan tres
+// árboles —café, categorías y «otros cafés» de la ficha— y el CSS se inyecta
+// por chunk: desde allí, la ficha de producto se quedaba sin él.
+.fmc-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+
+  h2 {
+    @include section-title;
+    margin: 0;
+    text-align: left;
+  }
+
+  button {
+    padding: 0;
+    border: none;
+    background: none;
+    color: $principal-verde;
+    font-weight: 700;
+    font-size: 0.95rem;
+
+    &::after {
+      content: " →";
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $principal-purple;
+      text-decoration: underline;
+    }
+  }
+}
+
 .fmc-back-button {
   color: $principal-purple;
   font-weight: 700;

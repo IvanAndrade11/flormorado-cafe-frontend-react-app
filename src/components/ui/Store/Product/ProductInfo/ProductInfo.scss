@@ -1,84 +1,46 @@
 @use "@/styles/globals.scss" as *;
 
-.product-info {
-  animation: fadeIn 0.5s ease 0.2s forwards;
-  opacity: 0;
-  // padding: 1rem 0;
-}
-
-.product-price {
-  font-family: "Economica", sans-serif;
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-top: 0.5rem;
-  color: $principal-cafe;
-
-  .price-per-gram {
-    font-size: 1rem;
-    color: #777;
+.fmc-product-head {
+  // Apilado, el título era lo único suelto entre tarjetas y se leía como algo
+  // que se quedó fuera. En escritorio no: ahí encabeza la página, al lado de
+  // la foto, y una tarjeta más lo encerraría sin motivo.
+  @media screen and (max-width: 991px) {
+    padding: 1.25rem 1.25rem 1.4rem;
+    background: $fm-surface-card;
+    border: 1px solid $fm-border-soft;
+    border-radius: $fm-radius-lg;
+    box-shadow: $fm-shadow-sm;
   }
 
-  span {
-    font-size: 1.2rem;
-    color: #777;
-    margin-left: 6px;
-    font-weight: 400;
+  &__eyebrow {
+    margin: 0 0 0.35rem;
+    color: $principal-verde;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
-  &.is-product-detail {
-    font-size: 1.5rem;
-    margin-top: 3rem;
-  }
-}
-
-.stock-badge {
-  margin-top: 0.5rem;
-  font-size: 0.85rem;
-  padding: 0.5em 1em;
-  background-color: $principal-verde !important;
-  color: white;
-}
-
-.product-description {
-  margin-top: 1.5rem;
-  line-height: 1.8;
-  // color: #4a4a4a;
-  color: $principal-verde;
-  white-space: pre-line;
-  font-size: 1.1rem;
-}
-
-hr {
-  border-color: rgba($principal-purple, 0.2);
-  margin: 2rem 0;
-}
-
-.product-attributes {
-  background-color: $fm-surface-sunken;
-  border: none;
-  padding: 2rem;
-  border-radius: 18px;
-  animation: fadeIn 0.4s ease 0.4s forwards;
-  opacity: 0;
-}
-
-.product-attributes ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.product-attributes li {
-  font-size: 1rem;
-  color: $principal-cafe;
-  margin-bottom: 0.5rem;
-
-  strong {
-    display: block;
+  &__name {
+    margin: 0;
     color: $principal-purple;
-    font-family: "Economica", sans-serif;
-    font-size: 1.4rem;
-    letter-spacing: 0.5px;
-    // margin-bottom: 0.2rem;
+    font-family: $font-economica;
+    font-weight: 700;
+    font-size: 2.8rem;
+    line-height: 1.05;
+
+    @media screen and (max-width: 767px) {
+      font-size: 2.2rem;
+    }
+  }
+
+  // El apodo del origen, que es lo que le da carácter a un nombre que por sí
+  // solo es un código con gramaje.
+  &__nickname {
+    margin: 0.5rem 0 0;
+    color: $principal-cafe;
+    font-family: $font-economica;
+    font-size: 1.6rem;
+    line-height: 1.2;
   }
 }

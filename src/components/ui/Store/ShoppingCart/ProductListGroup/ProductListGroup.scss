@@ -1,3 +1,5 @@
+@use "@/styles/globals.scss" as *;
+
 .fmc-cart-item {
   padding-left: 0 !important;
   position: relative;
@@ -6,6 +8,18 @@
 .fmc-cart-img-product {
   margin-top: 0.5rem;
   width: 5rem;
+}
+
+// El total de la línea. Vivía en `ProductInfo.scss`, de donde el carrito no
+// recibe nada: el panel se pinta en todo el sitio y el CSS se inyecta por
+// chunk, así que hasta entrar a una ficha de producto el precio salía sin
+// estilo.
+.fmc-cart-item .product-price {
+  color: $principal-cafe;
+  font-family: $font-economica;
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin-top: 3rem;
 }
 
 .fmc-cart-delete-btn {

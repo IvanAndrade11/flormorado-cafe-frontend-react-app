@@ -1,65 +1,64 @@
 import "./ProductDetail.scss";
 
-import { Container, Row, Col, Badge } from "react-bootstrap";
+import { useEffect, useMemo } from "react";
+import { Container } from "react-bootstrap";
 import { useParams, Link } from "react-router-dom";
+
 import {
   ProductGallery,
   ProductInfo,
   ProductConfigurator,
+  ProductSpecs,
+  ProductOrigin,
+  Rail,
+  StoreCard,
   Title,
 } from "@/components/ui";
-import { useEffect, useMemo } from "react";
-import { setLoader } from "@/utils/constants/redux/sets";
 import { ICoffeeProduct } from "@/types/configCat";
-import { URLS } from "@/utils/constants";
-import { isMobile } from "react-device-detect";
+import { URLS, getProductImages, getProductOrigin } from "@/utils/constants";
+import { setLoader } from "@/utils/constants/redux/sets";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 import { useAppSelector } from "@/app/providers/redux";
 
-const ProductTitle = ({ product }: { product: ICoffeeProduct }) => (
-  <>
-    {!product.stock && (
-      <div className="text-end">
-        <Badge pill bg="secondary" className="stock-badge">
-          Agotado
-        </Badge>
-      </div>
-    )}
-    <h1 className={`product-title text-center ${isMobile ? "mb-3" : ""}`}>
-      {product.name}
-    </h1>
-  </>
-);
-
-const ProductDescription = ({ product }: { product: ICoffeeProduct }) => (
-  <>
-    <div className="product-tags">
-      <span className="tag-title">Etiquetas relacionadas:</span>
-      <div>
-        {product.tags.map((tag: string) => (
-          <Badge key={tag} className="me-2 product-tag-badge">
-            #{tag}
-          </Badge>
-        ))}
-      </div>
-    </div>
-
-    <section className="product-description-section">
-      <p style={{ whiteSpace: "pre-line" }}>{product.productDescription}</p>
-    </section>
-  </>
-);
+// Los suficientes para que la pista tenga sentido sin convertirse en la tienda.
+const RELATED_LIMIT = 8;
 
 export const ProductDetail = () => {
   const { productId } = useParams();
   const { storeProducts } = useAppSelector((state) => state.main.flags);
 
-  const product = useMemo<ICoffeeProduct | undefined>(() => {
-    if (!storeProducts) return undefined;
-    const { products } = JSON.parse(storeProducts) as {
+  const { ref: relatedRef, revealClassName } = useRevealOnScroll<HTMLElement>();
+
+  const products = useMemo<ICoffeeProduct[]>(() => {
+    if (!storeProducts) return [];
+    const { products: list } = JSON.parse(storeProducts) as {
       products: ICoffeeProduct[];
     };
-    return products.find((item: ICoffeeProduct) => item.id === productId);
-  }, [storeProducts, productId]);
+    return list;
+  }, [storeProducts]);
+
+  const product = products.find((item) => item.id === productId);
+  const origin = product && getProductOrigin(product);
+
+  const related = product
+    ? products
+        .filter(
+          (item) =>
+            item.id !== product.id && item.category === product.category,
+        )
+        .slice(0, RELATED_LIMIT)
+    : [];
+
+  // Sin esto, compartir el enlace de un café daba el título genérico del sitio.
+  useDocumentMeta({
+    title: product && `${product.name} | Flormorado Café`,
+    description:
+      product &&
+      (product.shortDescription?.replace(/\s*\n+\s*/g, " · ").trim() ||
+        origin?.headline),
+    image: product?.imageUrl,
+  });
 
   useEffect(() => {
     setLoader(!storeProducts);
@@ -73,7 +72,7 @@ export const ProductDetail = () => {
     );
 
   return (
-    <Container className="py-3">
+    <Container className="py-3 fmc-product-page">
       <div className="mb-4">
         <Link
           to={URLS.store}
@@ -82,23 +81,54 @@ export const ProductDetail = () => {
           <span className="me-2 fs-4">←</span> Volver a la tienda
         </Link>
       </div>
-      <Row className="fmc-product-detail gy-5">
-        <Col lg={6}>
-          {isMobile && <ProductTitle product={product} />}
+
+      {/* Rejilla y no `Row`/`Col` porque el orden cambia: en el celular el
+          nombre va antes de la foto, y en escritorio la foto ocupa la columna
+          izquierda completa con el nombre y la compra a su derecha. */}
+      <div className="fmc-product-layout">
+        <div className="fmc-product-layout__head">
+          <ProductInfo product={product} />
+        </div>
+
+        <div className="fmc-product-layout__gallery">
           <ProductGallery
-            imageUrl={product.imageUrl}
+            images={getProductImages(product)}
             productName={product.name}
           />
-          {!isMobile && <ProductDescription product={product} />}
-        </Col>
+        </div>
 
-        <Col lg={6}>
-          {!isMobile && <ProductTitle product={product} />}
-          <ProductInfo product={product} />
+        <div className="fmc-product-layout__buy">
           <ProductConfigurator product={product} />
-          {isMobile && <ProductDescription product={product} />}
-        </Col>
-      </Row>
+        </div>
+      </div>
+
+      <ProductSpecs product={product} />
+
+      {origin && <ProductOrigin origin={origin} />}
+
+      {related.length > 0 && (
+        <section
+          id="otros-cafes"
+          ref={relatedRef}
+          className={`fmc-product-related ${revealClassName}`}
+        >
+          <div className="fmc-section-head">
+            <h2>Otros cafés</h2>
+          </div>
+
+          <Rail label="otros cafés">
+            {related.map((item, index) => (
+              <li
+                key={item.id}
+                className="fmc-rail__item"
+                data-fm-delay={(index % 3) + 1}
+              >
+                <StoreCard {...item} />
+              </li>
+            ))}
+          </Rail>
+        </section>
+      )}
     </Container>
   );
 };

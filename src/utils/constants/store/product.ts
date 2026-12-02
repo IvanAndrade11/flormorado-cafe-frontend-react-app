@@ -59,3 +59,22 @@ export const getShippingLabel = (product: ICoffeeProduct): string =>
   parseCopPrice(product.price) >= FREE_SHIPPING_FROM
     ? "Envío gratis"
     : `Envío $${(product.shippingPrice || 0).toLocaleString("es-CO")}`;
+
+/**
+ * Las fotos del producto. El catálogo trae hoy una sola (`imageUrl`), así que
+ * `images` es opcional y esto cae a esa única foto: la galería pinta una lista
+ * sin saber si el flag ya se actualizó.
+ */
+export const getProductImages = (product: ICoffeeProduct): string[] =>
+  product.images?.length ? product.images : [product.imageUrl];
+
+/**
+ * El departamento del producto, con el id que usa el filtro.
+ *
+ * No es un campo del catálogo: sale del origen, porque el departamento es una
+ * propiedad del pueblo y no del lote. Así no hay dos sitios que puedan decir
+ * cosas distintas, y no hay que tocar el flag para que el filtro funcione.
+ */
+export const getProductDepartment = (
+  product: ICoffeeProduct,
+): string | undefined => getProductOrigin(product)?.id;
