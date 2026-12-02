@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { initialState } from "@/utils/constants";
-import { IFeatureFlags } from "@/types/configCat";
+import { ICoffeeProduct, IFeatureFlags } from "@/types/configCat";
 import { CategoryTitle } from "@/types/store";
 
 export const mainSlice = createSlice({
@@ -21,9 +21,22 @@ export const mainSlice = createSlice({
     },
     setShowToast: (state, action) => {
       state.session.toast.show = action.payload;
+      // Al cerrarse se va con él la posibilidad de deshacer: si no, el botón
+      // reaparecería con el aviso siguiente.
+      if (!action.payload) state.session.toast.undoCart = null;
     },
-    setToastMessage: (state, action) => {
-      state.session.toast.message = action.payload;
+    setToast: (
+      state,
+      action: PayloadAction<{
+        message: string;
+        undoCart?: ICoffeeProduct[] | null;
+      }>,
+    ) => {
+      state.session.toast = {
+        show: true,
+        message: action.payload.message,
+        undoCart: action.payload.undoCart ?? null,
+      };
     },
     setCart: (state, action) => {
       state.session.cart = action.payload;

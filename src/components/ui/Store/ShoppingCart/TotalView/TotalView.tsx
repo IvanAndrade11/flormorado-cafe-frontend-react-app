@@ -1,9 +1,13 @@
 import "./TotalView.scss";
 
-import { computeCartTotals, formatPrice } from "@/utils/constants";
-import { ICoffeeProduct } from "@/types/configCat";
 import { useMemo } from "react";
-import { OverlayTrigger, Tooltip } from "react-bootstrap";
+
+import {
+  FREE_SHIPPING_FROM,
+  computeCartTotals,
+  formatPrice,
+} from "@/utils/constants";
+import { ICoffeeProduct } from "@/types/configCat";
 
 export const TotalView = ({
   cart,
@@ -12,52 +16,58 @@ export const TotalView = ({
   cart: ICoffeeProduct[];
   showSub: boolean;
 }) => {
-  const {
-    subtotal: subTotal,
-    shipping: shippingCost,
-    total: finalTotal,
-  } = useMemo(() => computeCartTotals(cart), [cart]);
+  const { subtotal, shipping, total } = useMemo(
+    () => computeCartTotals(cart),
+    [cart],
+  );
+
+  const missing = FREE_SHIPPING_FROM - subtotal;
+  const progress = Math.min(
+    100,
+    Math.round((subtotal / FREE_SHIPPING_FROM) * 100),
+  );
 
   return (
-    <div className="mt-4 pt-3 border-top px-3">
+    <div className="fmc-cart-total">
       {showSub && (
-        <div className="d-flex justify-content-between mb-2">
-          <span className="text-muted fw-bold">Subtotal:</span>
-          <span className="fw-bold fs-5 text-dark">
-            ${formatPrice(subTotal)}
+        <p className="fmc-cart-total__row">
+          <span>Subtotal</span>
+          <span>${formatPrice(subtotal)}</span>
+        </p>
+      )}
+
+      <p className="fmc-cart-total__row">
+        <span>Envío</span>
+        {shipping === 0 ? (
+          <span className="is-free">¡Gratis!</span>
+        ) : (
+          <span>${formatPrice(shipping)}</span>
+        )}
+      </p>
+
+      {/* A la vista y no en un tooltip: es una condición de la compra, y en el
+          celular —donde no hay cursor— no se veía nunca. */}
+      <p className="fmc-cart-total__coverage">
+        Enviamos únicamente a Bogotá y municipios aledaños.
+      </p>
+
+      {missing > 0 && (
+        <div className="fmc-cart-total__progress">
+          <p>
+            Te faltan <strong>${formatPrice(missing)}</strong> para el envío
+            gratis
+          </p>
+          {/* El dato lo da la frase de arriba; la barra solo lo dibuja. */}
+          <span className="fmc-cart-total__bar" aria-hidden="true">
+            <span style={{ width: `${progress}%` }} />
           </span>
         </div>
       )}
-      <div className="d-flex justify-content-between mb-2">
-        <span className="text-muted" style={{ fontSize: "1.1rem" }}>
-          Envío:
-        </span>
-        <span style={{ display: "inline-flex" }}>
-          <OverlayTrigger
-            overlay={
-              <Tooltip
-                id="shipping-tooltip"
-                className="fmc-offcanvas-title fs-5 fw-bold fmc-tooltip"
-              >
-                Envios únicamente a Bogotá y municipios aledaños
-              </Tooltip>
-            }
-          >
-            {/* <span className="fmc-character-alert fw-bold">&#9888;</span> */}
-            {shippingCost === 0 ? (
-              <span className="text-success fw-bold fs-5">¡Gratis!</span>
-            ) : (
-              <span className="text-dark fmc-offcanvas-title fs-5">{`$ ${formatPrice(shippingCost)}`}</span>
-            )}
-          </OverlayTrigger>
-        </span>
-      </div>
-      <div className="d-flex justify-content-between mt-3 mb-2">
-        <span className="text-dark fw-bold fs-5">Total:</span>
-        <span className="fmc-offcanvas-title" style={{ fontSize: "2rem" }}>
-          $ {formatPrice(finalTotal)}
-        </span>
-      </div>
+
+      <p className="fmc-cart-total__row is-total">
+        <span>Total</span>
+        <span>${formatPrice(total)}</span>
+      </p>
     </div>
   );
 };

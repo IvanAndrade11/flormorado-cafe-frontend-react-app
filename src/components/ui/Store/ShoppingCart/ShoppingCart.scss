@@ -1,3 +1,13 @@
 .fmc-cart-icon {
   width: 2rem;
 }
+
+.fmc-cart-empty {
+  margin-top: 2rem;
+  text-align: center;
+
+  p {
+    margin-bottom: 1.25rem;
+    font-size: 1.05rem;
+  }
+}

@@ -1,43 +1,65 @@
 @use "@/styles/globals.scss" as *;
 
-.fmc-cart-item {
-  padding-left: 0 !important;
-  position: relative;
-}
-
-.fmc-cart-img-product {
-  margin-top: 0.5rem;
-  width: 5rem;
-}
-
-// El total de la línea. Vivía en `ProductInfo.scss`, de donde el carrito no
-// recibe nada: el panel se pinta en todo el sitio y el CSS se inyecta por
-// chunk, así que hasta entrar a una ficha de producto el precio salía sin
-// estilo.
-.fmc-cart-item .product-price {
-  color: $principal-cafe;
-  font-family: $font-economica;
-  font-weight: 700;
-  font-size: 1.5rem;
-  margin-top: 3rem;
-}
-
-.fmc-cart-delete-btn {
-  position: absolute;
-  top: 0.2rem;
-  right: 0.5rem;
-  background: none;
-  border: none;
+.fmc-cart-lines {
+  margin: 0;
   padding: 0;
-  cursor: pointer;
-  filter: opacity(0.5);
+  list-style: none;
+}
 
-  img {
-    width: 0.8rem;
-    height: 0.8rem;
+.fmc-cart-line {
+  display: grid;
+  gap: 0.35rem 0.85rem;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "foto info info"
+    "foto cantidad total";
+  align-items: center;
+  padding: 1rem 0;
+
+  & + & {
+    border-top: 1px solid $fm-border-soft;
   }
 
-  &:hover {
-    filter: opacity(1);
+  &__photo {
+    grid-area: foto;
+    width: 4.5rem;
+    height: 4.5rem;
+    object-fit: contain;
+    align-self: start;
+  }
+
+  &__info {
+    grid-area: info;
+    align-self: end;
+  }
+
+  &__name {
+    margin: 0;
+    color: $principal-purple;
+    font-family: $font-economica;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  &__meta {
+    margin: 0.1rem 0 0;
+    color: $fm-text-muted;
+    font-size: 0.82rem;
+  }
+
+  &__qty {
+    grid-area: cantidad;
+  }
+
+  &__total {
+    grid-area: total;
+    margin: 0;
+    color: $principal-cafe;
+    font-family: $font-economica;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
   }
 }

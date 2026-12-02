@@ -10,6 +10,9 @@ export interface ISession {
   toast: {
     show: boolean;
     message: string;
+    // El carrito de antes de la acción, cuando se puede deshacer. Es una copia
+    // serializable y no una función, que no tiene sitio en el store.
+    undoCart?: ICoffeeProduct[] | null;
   };
   cart: ICoffeeProduct[];
 }

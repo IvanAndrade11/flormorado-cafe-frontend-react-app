@@ -7,14 +7,13 @@ import { NavigateFunction } from "react-router-dom";
 
 export const BottomButtons = ({ navigate }: { navigate: NavigateFunction }) => {
   return (
-    <div className="fmc-store-cart-buttons mt-1 pt-4">
+    <div className="fmc-store-cart-buttons">
       <Button
         onClick={() => {
           navigate(URLS.store);
           setShowCart(false);
         }}
         variant="secondary"
-        className="mb-3 mx-3"
       >
         Seguir comprando
       </Button>
@@ -23,7 +22,7 @@ export const BottomButtons = ({ navigate }: { navigate: NavigateFunction }) => {
           setShowCart(false);
           navigate(URLS.checkout);
         }}
-        className="fmc-button mb-3 mx-3"
+        className="fmc-button"
       >
         Finalizar compra
       </Button>

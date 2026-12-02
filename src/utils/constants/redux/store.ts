@@ -8,6 +8,7 @@ export const initialState: IMainState = {
     toast: {
       show: false,
       message: "",
+      undoCart: null,
     },
     cart: [],
   },

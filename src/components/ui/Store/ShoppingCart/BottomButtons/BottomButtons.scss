@@ -1,4 +1,9 @@
+// Sin `border-top`: el bloque de totales ya trae el suyo y se veían dos líneas
+// seguidas. Y en columna a todo el ancho, que es como caen en un panel
+// estrecho; con `inline-grid` quedaban centrados a su propio ancho.
 .fmc-store-cart-buttons {
-  border-top: 1px solid #e9ecef;
-  display: inline-grid;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem 1.25rem;
 }

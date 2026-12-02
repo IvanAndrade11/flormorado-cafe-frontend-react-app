@@ -1,12 +1,81 @@
 @use "@/styles/globals.scss" as *;
 
-.fmc-character-alert {
-  color: $principal-verde;
-  font-size: 1.4rem;
-  margin-left: 5px;
-  cursor: pointer;
-}
+.fmc-cart-total {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem 0;
+  border-top: 1px solid $fm-border-soft;
 
-.fmc-tooltip {
-  z-index: 11115 !important;
+  &__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 0.5rem;
+    color: $fm-text-body;
+    font-size: 1rem;
+
+    .is-free {
+      color: $principal-verde;
+      font-weight: 700;
+    }
+
+    &.is-total {
+      margin: 0.85rem 0 0;
+      padding-top: 0.85rem;
+      border-top: 1px solid $fm-border-soft;
+      color: $principal-cafe;
+      font-weight: 700;
+
+      span:last-child {
+        color: $principal-purple;
+        font-family: $font-economica;
+        font-size: 2rem;
+        line-height: 1;
+      }
+    }
+  }
+
+  &__coverage {
+    margin: 0 0 0.75rem;
+    color: $fm-text-muted;
+    font-size: 0.8rem;
+  }
+
+  // Lo que falta para el envío gratis mueve más que cualquier otra cifra del
+  // resumen, y el carrito ya lo tenía calculado sin decirlo.
+  &__progress {
+    margin-bottom: 0.25rem;
+
+    p {
+      margin: 0 0 0.35rem;
+      color: $fm-text-body;
+      font-size: 0.85rem;
+
+      strong {
+        color: $principal-purple;
+      }
+    }
+  }
+
+  &__bar {
+    display: block;
+    height: 0.35rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: $fm-surface-sunken;
+
+    span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: $principal-verde;
+      transition: width var(--fm-duration) var(--fm-easing);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__bar span {
+      transition: none;
+    }
+  }
 }

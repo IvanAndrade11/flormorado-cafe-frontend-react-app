@@ -9,7 +9,7 @@ import { CartFloatButton } from "./CartFloatButton/CartFloatButton";
 import { ProductListGroup } from "./ProductListGroup/ProductListGroup";
 import { WithoutProductsMsj } from "./WithoutProductsMsj/WithoutProductsMsj";
 
-import store from "@/app/providers/redux/store";
+import { useAppSelector } from "@/app/providers/redux";
 import { BottomButtons } from "./BottomButtons/BottomButtons";
 import { TotalView } from "./TotalView/TotalView";
 
@@ -17,7 +17,10 @@ export const ShoppingCart = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  const { cart, showCart } = store.getState().main.session;
+  // Suscrito, no una foto del momento: es el panel que tiene que reaccionar a
+  // cada cambio del carrito, y con `store.getState()` dependía de que otro
+  // componente repintara la app.
+  const { cart, showCart } = useAppSelector((state) => state.main.session);
 
   const totalItems = cart.reduce(
     (acc: number, item: ICoffeeProduct) => acc + (item.quantity || 1),
@@ -37,14 +40,14 @@ export const ShoppingCart = () => {
       >
         <Offcanvas.Header closeButton>
           <Offcanvas.Title>
-            <h1 className="fmc-offcanvas-title">
+            <h2 className="fmc-offcanvas-title">
               <Image
                 src={icons.CoffeeBag}
                 className="fmc-cart-icon me-3"
                 alt="Carrito de compras Flormorado Café"
               />
               {totalItems} producto{totalItems !== 1 ? "s" : ""}
-            </h1>
+            </h2>
           </Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body>
