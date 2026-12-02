@@ -1,13 +1,12 @@
 import "./ProductCarousel.scss";
 
 import React, { useMemo } from "react";
-import { isDesktop } from "react-device-detect";
-import { Row, Carousel, Container } from "react-bootstrap";
+import { Container } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 
 import { URLS } from "@/utils/constants";
 import { ICoffeeProduct } from "@/types/configCat";
-import { StoreCard } from "@/components/ui";
+import { Rail, StoreCard } from "@/components/ui";
 import { setCategoryTitle } from "@/utils/constants/redux/sets";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 import { useAppSelector } from "@/app/providers/redux";
@@ -27,16 +26,6 @@ export const ProductCarousel: React.FC = () => {
     return products.filter((item) => item.category === "CAFÉ");
   }, [storeProducts]);
 
-  const chunkSize = isDesktop ? 3 : 1;
-
-  const productChunks = useMemo(() => {
-    const chunks = [];
-    for (let i = 0; i < productsList.length; i += chunkSize) {
-      chunks.push(productsList.slice(i, i + chunkSize));
-    }
-    return chunks;
-  }, [productsList, chunkSize]);
-
   if (productsList.length === 0) {
     return null;
   }
@@ -49,28 +38,25 @@ export const ProductCarousel: React.FC = () => {
   return (
     <section id="product-carousel" ref={ref} className={revealClassName}>
       <div className="fmc-carousel-product-section">
-        <Container className="pb-5">
-          <div className="fmc-carousel-title">
-            <a onClick={navigateToStore}>Explora Nuestro Café</a>
+        <Container>
+          <div className="fmc-section-head">
+            <h2>Explora nuestro café</h2>
+            <button type="button" onClick={navigateToStore}>
+              Ver la tienda
+            </button>
           </div>
 
-          <Carousel id="fmc-carousel-product" indicators={false}>
-            {productChunks.map((chunk, index) => (
-              <Carousel.Item key={index} interval={2500}>
-                <div className="d-flex justify-content-center px-4 px-md-5">
-                  <Row
-                    xs={chunkSize}
-                    md={chunkSize}
-                    className="g-4 w-100 justify-content-center"
-                  >
-                    {chunk.map((item: ICoffeeProduct) => (
-                      <StoreCard key={item.id} {...item} />
-                    ))}
-                  </Row>
-                </div>
-              </Carousel.Item>
+          <Rail label="nuestro café">
+            {productsList.map((item, index) => (
+              <li
+                key={item.id}
+                className="fmc-rail__item"
+                data-fm-delay={(index % 3) + 1}
+              >
+                <StoreCard {...item} />
+              </li>
             ))}
-          </Carousel>
+          </Rail>
         </Container>
       </div>
     </section>

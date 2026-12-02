@@ -22,6 +22,10 @@
   --fm-navbar-h: 84px;
   --fm-header-h: calc(var(--fm-ticker-h) + var(--fm-navbar-h));
 
+  // Aire entre las bandas de la portada. Va en un token porque el ritmo solo
+  // se lee como ritmo si las tres secciones respiran igual.
+  --fm-section-gap: 5rem;
+
   --fm-duration: 0.45s;
   --fm-easing: cubic-bezier(0.2, 0.6, 0.2, 1);
   --fm-radius: 12px;
@@ -59,6 +63,12 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  :root {
+    --fm-section-gap: 3.25rem;
   }
 }
 

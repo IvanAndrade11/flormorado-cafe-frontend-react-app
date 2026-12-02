@@ -2,6 +2,8 @@ export * from "./ListItemWithIcon/ListItemWithIcon";
 
 export * from "./Title/Title";
 
+export * from "./Rail/Rail";
+
 export * from "./Wordmark/Wordmark";
 
 export * from "./Wordmark/Isotype";
