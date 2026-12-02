@@ -78,7 +78,10 @@ export const Footer: React.FC = () => {
           </ul>
         </nav>
 
+        {/* `id` para `useFooterOnScreen`: es el bloque que los botones
+            flotantes no pueden tapar, porque lleva el enlace a la SIC. */}
         <nav
+          id="footer-legal"
           className="footer-fm__col footer-fm__col--legal"
           aria-label="Legal"
         >

@@ -26,6 +26,13 @@ export interface IScrollState {
  *
  * No hace falta reaccionar al cambio de ruta: `ScrollToTop` sube la página en
  * cada navegación y ese movimiento hacia arriba ya muestra la barra.
+ *
+ * La posición se mide contra `clientHeight` y acotada al documento. Antes se
+ * descartaba toda lectura que diera "al final", y esa cuenta usaba
+ * `innerHeight`, que en el celular incluye la franja de la barra del navegador
+ * cuando se repliega mientras `scrollHeight` no: daba "al final" hasta 120 px
+ * antes de tiempo y, en esa zona, la barra se quedaba escondida porque ya no se
+ * medía nada.
  */
 export const useHideOnScroll = (resetKey?: string): IScrollState => {
   const [state, setState] = useState<IScrollState>({
@@ -55,17 +62,14 @@ export const useHideOnScroll = (resetKey?: string): IScrollState => {
     const measure = () => {
       frame = 0;
 
-      const current = window.scrollY;
-      const atBottom =
-        current + window.innerHeight >=
-        document.documentElement.scrollHeight - 2;
-
-      // El rebote elástico de iOS da lecturas negativas al principio del
-      // documento y ascendentes al final: las dos parecen "subiendo" sin serlo.
-      if (current < 0 || atBottom) {
-        previous = current;
-        return;
-      }
+      // El rebote elástico se acota en vez de descartarse: descartando esas
+      // lecturas, la barra dejaba de medir cerca del final y no volvía.
+      const viewport = document.documentElement.clientHeight;
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - viewport,
+      );
+      const current = Math.min(Math.max(window.scrollY, 0), maxScroll);
 
       const delta = current - previous;
       const scrolled = current > SCROLLED_FROM;

@@ -1,14 +1,19 @@
 import { useEffect, useState } from "react";
 
 /**
- * Dice si el pie de página está a la vista, para esconder los botones
- * flotantes mientras lo esté.
+ * Dice si la parte del pie que los botones flotantes no pueden tapar está a la
+ * vista, para apartarlos mientras tanto.
  *
- * Los botones flotan sobre el contenido, así que al final de la página tapaban
- * los enlaces del pie. La alternativa era reservarles una franja vacía abajo de
- * cada página —unos 140 px con los dos botones apilados—, que es espacio muerto
- * permanente para evitar un choque que solo ocurre al final. Esconderlos cuando
- * el pie entra en pantalla resuelve lo mismo sin regalar ese espacio.
+ * Lo que se observa es la **columna legal** (`#footer-legal`) y no el pie
+ * entero. Observando el pie entero bastaba con que asomara su borde: en el
+ * celular mide unos 590 px de una pantalla de 810, así que los botones
+ * desaparecían durante el último tercio de cualquier página, con contenido
+ * todavía por leer, que es como se vio el fallo. La columna legal es el último
+ * bloque del pie y lleva el enlace a la SIC, que la Ley 1480 obliga a mantener
+ * visible: es exactamente lo que no puede quedar debajo de un botón.
+ *
+ * En escritorio las dos reglas coinciden casi siempre, porque esa columna entra
+ * en pantalla con el resto del pie.
  *
  * Si el navegador no tiene `IntersectionObserver` (o no hay pie, como en las
  * pruebas) devuelve `false` y los botones se quedan visibles: el pie conserva
@@ -18,13 +23,15 @@ export const useFooterOnScreen = (): boolean => {
   const [onScreen, setOnScreen] = useState(false);
 
   useEffect(() => {
-    const footer = document.getElementById("footer");
-    if (!footer || typeof IntersectionObserver === "undefined") return;
+    const target =
+      document.getElementById("footer-legal") ??
+      document.getElementById("footer");
+    if (!target || typeof IntersectionObserver === "undefined") return;
 
     const observer = new IntersectionObserver(([entry]) =>
       setOnScreen(entry.isIntersecting),
     );
-    observer.observe(footer);
+    observer.observe(target);
 
     return () => observer.disconnect();
   }, []);
