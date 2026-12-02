@@ -33,7 +33,7 @@ export const Categories: React.FC = () => {
           <Title title="CATEGORIAS" />
 
           <div ref={ref} className={revealClassName}>
-            <Row xs={2} md={2} lg={3} className="g-4 mt-2 mb-5">
+            <Row xs={1} sm={2} lg={3} className="g-4 mt-2 mb-5">
               {categoriesList.map((item: ICategory, index: number) => (
                 <CategoryCard
                   key={item.id}

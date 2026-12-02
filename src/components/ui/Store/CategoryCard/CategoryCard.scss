@@ -1,20 +1,93 @@
 @use "@/styles/globals.scss" as *;
 
-.categories-card {
+// La imagen a todo el ancho con el nombre encima, en vez de la tarjeta plana
+// con la foto pequeña y el título debajo: la foto es lo que distingue una
+// categoría de otra, así que se le da el sitio.
+.fmc-category-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: $fm-radius-md;
+  box-shadow: $fm-shadow-sm;
   cursor: pointer;
-  background-color: $fm-surface-card;
-  color: $principal-purple;
-  font-family: $font-economica;
-  border: 1px solid $fm-border-soft;
-  transition: all 0.3s ease-in-out;
+  transition:
+    transform var(--fm-duration) var(--fm-easing),
+    box-shadow var(--fm-duration) var(--fm-easing);
 
-  &:hover {
-    background-color: $principal-purple;
-    color: $principal-beige;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--fm-duration) var(--fm-easing);
   }
 
-  @media screen and (max-width: 990px) {
-    background-color: $principal-verde;
+  &__veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(43, 15, 28, 0.05) 0%,
+      rgba(43, 15, 28, 0.35) 55%,
+      rgba(43, 15, 28, 0.82) 100%
+    );
+    transition: background var(--fm-duration) var(--fm-easing);
+  }
+
+  &__title {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 0 1rem 1rem;
     color: $principal-beige;
+    font-family: $font-economica;
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1.1;
+    text-align: left;
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: $fm-shadow-md;
+
+    img {
+      transform: scale(1.06);
+    }
+
+    .fmc-category-card__veil {
+      background: linear-gradient(
+        180deg,
+        rgba(109, 38, 73, 0.2) 0%,
+        rgba(109, 38, 73, 0.55) 55%,
+        rgba(109, 38, 73, 0.9) 100%
+      );
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid $principal-purple;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    img,
+    .fmc-category-card__veil {
+      transition: none;
+    }
+
+    &:hover,
+    &:focus-visible {
+      transform: none;
+
+      img {
+        transform: none;
+      }
+    }
   }
 }
