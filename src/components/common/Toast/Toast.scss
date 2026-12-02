@@ -16,4 +16,25 @@
     background-color: $principal-beige !important;
     color: $principal-purple !important;
   }
+
+  &__undo {
+    padding-top: 0;
+    text-align: right;
+
+    button {
+      padding: 0.25rem 0.75rem;
+      border: 1px solid $principal-purple;
+      border-radius: 999px;
+      background: transparent;
+      color: $principal-purple;
+      font-weight: 700;
+      font-size: 0.9rem;
+
+      &:hover,
+      &:focus-visible {
+        background: $principal-purple;
+        color: $principal-beige;
+      }
+    }
+  }
 }

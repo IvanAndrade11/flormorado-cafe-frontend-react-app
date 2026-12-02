@@ -11,12 +11,7 @@ import {
   getShippingLabel,
   pricePerGram,
 } from "@/utils/constants";
-import {
-  setCart,
-  setShowCart,
-  setShowToast,
-  setToastMessage,
-} from "@/utils/constants/redux/sets";
+import { setCart, setShowCart, setToast } from "@/utils/constants/redux/sets";
 import { ICoffeeProduct } from "@/types/configCat";
 import { useAppSelector } from "@/app/providers/redux";
 
@@ -64,8 +59,7 @@ export const ProductConfigurator = ({
 
     setCart(newCart);
     setShowCart(true);
-    setShowToast(true);
-    setToastMessage("Producto agregado al carrito");
+    setToast({ message: "Producto agregado al carrito" });
   };
 
   return (

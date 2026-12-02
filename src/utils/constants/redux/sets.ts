@@ -19,9 +19,10 @@ export const setShowCart = createSetter<boolean>(mainSlice.actions.setShowCart);
 export const setShowToast = createSetter<boolean>(
   mainSlice.actions.setShowToast,
 );
-export const setToastMessage = createSetter<string>(
-  mainSlice.actions.setToastMessage,
-);
+export const setToast = createSetter<{
+  message: string;
+  undoCart?: ICoffeeProduct[] | null;
+}>(mainSlice.actions.setToast);
 export const setCart = createSetter<ICoffeeProduct[]>(
   mainSlice.actions.setCart,
 );
