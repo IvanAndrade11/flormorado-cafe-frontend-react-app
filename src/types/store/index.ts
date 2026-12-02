@@ -27,6 +27,9 @@ export type OrderId =
   | "older" // Más antiguos
   | "newer"; // Más recientes
 
-export type FilterGroupId = "type" | "brand" | "size" | "origin" | "variety";
+// `department` no es un campo del catálogo: sale del origen del producto
+// (`getProductDepartment`). Los demás sí son campos de `ICoffeeProduct`.
+export type FilterGroupId =
+  "department" | "brand" | "size" | "origin" | "variety";
 
 export type SelectedFilters = Record<FilterGroupId, Set<string>>;

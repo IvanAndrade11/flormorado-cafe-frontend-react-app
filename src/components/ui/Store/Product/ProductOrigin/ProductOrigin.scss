@@ -1,0 +1,99 @@
+@use "@/styles/globals.scss" as *;
+
+.fmc-product-origin {
+  margin-top: 2rem;
+  padding: 2.5rem 2rem;
+  background: $fm-surface-section;
+  border-radius: $fm-radius-lg;
+
+  @media screen and (max-width: 767px) {
+    padding: 1.75rem 1.25rem;
+  }
+
+  &__eyebrow {
+    margin: 0 0 0.35rem;
+    color: $principal-verde;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    @include section-title;
+    margin: 0 0 1rem;
+    text-align: left;
+  }
+
+  &__lead {
+    max-width: 48rem;
+    margin: 0 0 1rem;
+    color: $principal-purple;
+    font-family: $font-economica;
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+
+  &__profile {
+    max-width: 48rem;
+    margin: 0;
+    color: $fm-text-body;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  // Dos datos que en una viñeta más quedaban perdidos: cada uno con su regla
+  // morada, como en el explorador de orígenes.
+  &__facts {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: 0.9rem 1.1rem;
+      border-left: 3px solid $principal-purple;
+      background: $fm-surface-card;
+      border-radius: 0 $fm-radius-md $fm-radius-md 0;
+      color: $fm-text-body;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    span {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: $principal-verde;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  }
+
+  &__note {
+    margin: 1.5rem 0 0;
+    color: $fm-text-muted;
+    font-size: 0.88rem;
+  }
+
+  &__link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: $principal-purple;
+    font-weight: 700;
+    text-decoration: none;
+
+    &::after {
+      content: " →";
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $principal-verde;
+      text-decoration: underline;
+    }
+  }
+}

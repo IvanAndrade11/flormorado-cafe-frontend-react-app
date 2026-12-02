@@ -1,66 +1,42 @@
-import { Card, Row, Col } from "react-bootstrap";
 import "./ProductInfo.scss";
+
+import React from "react";
+
 import { ICoffeeProduct } from "@/types/configCat";
+import { getFilterLabel, getProductOrigin } from "@/utils/constants";
 
-export const ProductInfo = ({ product }: { product: ICoffeeProduct }) => {
-  const { process } = product;
+/**
+ * Lo que identifica al café: departamento, pueblo y variedad, el nombre y la
+ * descripción corta del catálogo.
+ *
+ * El precio, el gramaje y el envío no están aquí: viven en la caja de compra,
+ * con la molienda y el botón, que es donde se usan. Arriba competían con el
+ * nombre y dejaban la columna partida en dos bloques sin relación. Las dos
+ * descripciones del catálogo tampoco: bajan con la ficha técnica, porque vienen
+ * de ConfigCat y una larga empujaba toda la compra fuera de pantalla.
+ */
+export const ProductInfo: React.FC<{ product: ICoffeeProduct }> = ({
+  product,
+}) => {
+  const origin = getProductOrigin(product);
+
+  // El departamento sale del origen y no del campo `type` del catálogo, que ya
+  // no distingue nada: todo el café es de origen.
+  const eyebrow = [
+    origin?.department,
+    origin?.town ?? getFilterLabel("origin", product.origin),
+    product.variety,
+  ].filter(Boolean);
+
   return (
-    <div className="product-info">
-      <Row className="mt-1">
-        <Col>
-          <div className="product-price text-center mt-3">
-            ${product.price} <span>COP</span>
-            <div className="price-per-gram">
-              Precio por gramo $
-              {(
-                Number(product.price.replace(/\./g, "")) / Number(product.size)
-              ).toFixed(1)}
-            </div>
-          </div>
-        </Col>
-        <Col>
-          <p className="product-description">{product.shortDescription}</p>
-        </Col>
-      </Row>
+    <header className="fmc-product-head">
+      <p className="fmc-product-head__eyebrow">{eyebrow.join(" · ")}</p>
 
-      <Card className="product-attributes mt-2">
-        <Row>
-          <Col>
-            <ul>
-              <li>
-                <strong>Beneficio:</strong> {process.benefit}
-              </li>
-              <li>
-                <strong>Secado:</strong> {process.drying}
-              </li>
-            </ul>
-          </Col>
-          <Col>
-            <ul>
-              <li>
-                <strong>Origen:</strong> {product.origin}
-              </li>
-              <li>
-                <strong>Variedad:</strong> {product.variety}
-              </li>
-            </ul>
-          </Col>
+      <h1 className="fmc-product-head__name">{product.name}</h1>
 
-          <Col>
-            <ul>
-              <li>
-                <strong>Fermentación:</strong> {process.controlledFermentation}{" "}
-                (controlada)
-              </li>
-              <li>
-                <strong>Tostión:</strong> {product.roastOptions}
-              </li>
-            </ul>
-          </Col>
-        </Row>
-      </Card>
-
-      {/* <hr /> */}
-    </div>
+      {origin && (
+        <p className="fmc-product-head__nickname">{origin.nickname}</p>
+      )}
+    </header>
   );
 };

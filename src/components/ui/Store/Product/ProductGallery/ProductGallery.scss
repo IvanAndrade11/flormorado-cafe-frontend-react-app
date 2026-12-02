@@ -1,23 +1,76 @@
 @use "@/styles/globals.scss" as *;
 
-.product-gallery {
-  overflow: hidden;
-  border-radius: 18px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-  animation: fadeInUp 0.5s ease forwards;
-}
+.fmc-gallery {
+  // En escritorio la foto ocupa la columna entera, así que su tarjeta termina a
+  // la misma altura que la caja de compra: con alto propio quedaban disparejas.
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 
-.product-image {
-  width: 100%;
-  transition: transform 0.4s ease;
-}
+  &__main {
+    margin: 0;
+    flex: 1;
+    aspect-ratio: 1 / 1;
+    // La foto va posicionada dentro, así que no es ella quien decide el alto de
+    // la caja: con `height: 100%` sobre una caja sin alto definido, el navegador
+    // caía al alto natural de la imagen y la columna crecía con la foto en vez
+    // de con la compra.
+    position: relative;
 
-.product-gallery:hover .product-image {
-  transform: scale(1.05);
-}
+    @media screen and (min-width: 992px) {
+      aspect-ratio: auto;
+      // Suelo, para que una ficha corta no la deje achatada.
+      min-height: 26rem;
+    }
+    overflow: hidden;
+    background: $fm-surface-card;
+    border: 1px solid $fm-border-soft;
+    border-radius: $fm-radius-lg;
+    box-shadow: $fm-shadow-sm;
 
-.fmc-product-gallery-carousel {
-  @media screen and (max-width: 1024px) {
-    margin-bottom: -3rem;
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      // `contain` y no `cover`: son bolsas recortadas sobre fondo claro, y
+      // recortarlas les corta la etiqueta.
+      object-fit: contain;
+      padding: 1.5rem;
+    }
+  }
+
+  &__thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__thumb {
+    width: 4.5rem;
+    height: 4.5rem;
+    padding: 0.35rem;
+    background: $fm-surface-card;
+    border: 1px solid $fm-border-soft;
+    border-radius: $fm-radius-sm;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    &[aria-current="true"] {
+      border-color: $principal-purple;
+      box-shadow: 0 0 0 1px $principal-purple;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: $principal-purple;
+    }
   }
 }

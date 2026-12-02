@@ -1,41 +1,163 @@
 @use "@/styles/globals.scss" as *;
 
-.form-label {
-  font-family: "Economica", sans-serif;
-  font-size: 1.5rem;
-  color: $principal-cafe;
-  margin-bottom: 0.5rem;
-  font-weight: 700;
-}
-
-.form-select {
-  border: 1px solid rgba($principal-cafe, 0.2);
-  border-radius: 8px;
-  padding: 0.75rem 1rem;
-  font-size: 1rem;
-  color: $principal-cafe;
-  background-color: #fafafa;
-
-  &:focus {
-    border-color: $principal-purple;
-    box-shadow: 0 0 0 0.25rem rgba($principal-purple, 0.25);
-  }
-}
-
 .configurator-controls {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   margin-top: 1.5rem;
   padding: 1.5rem;
-  background-color: #ffffff;
-  border: 1px solid rgba($principal-cafe, 0.1);
-  border-radius: 15px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  background: $fm-surface-card;
+  border: 1px solid $fm-border-soft;
+  border-radius: $fm-radius-lg;
+  box-shadow: $fm-shadow-sm;
+
+  // Acotado a la tarjeta: es una clase de Bootstrap, y suelta se la llevaba
+  // también el checkout y los filtros de la tienda en cuanto se cargaba este
+  // chunk.
+  .form-label,
+  legend {
+    margin-bottom: 0.6rem;
+    color: $principal-cafe;
+    font-family: $font-economica;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+}
+
+.fmc-buy-price {
+  &__amount {
+    margin: 0;
+    color: $principal-purple;
+    font-family: $font-economica;
+    font-weight: 700;
+    font-size: 2.6rem;
+    line-height: 1;
+
+    span {
+      font-family: $font-flormorado;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: $fm-text-muted;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0.45rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: $fm-text-muted;
+    font-size: 0.88rem;
+
+    .is-shipping {
+      color: $principal-verde;
+      font-weight: 600;
+    }
+  }
+}
+
+.fmc-buy-sold {
+  margin: -0.5rem 0 0;
+  padding: 0.6rem 0.9rem;
+  border-left: 3px solid $principal-cafe;
+  background: $fm-surface-sunken;
+  border-radius: 0 $fm-radius-sm $fm-radius-sm 0;
+  color: $principal-cafe;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.fmc-grinding {
+  border: none;
+  padding: 0;
+
+  legend {
+    float: none;
+    width: auto;
+  }
+
+  &__options {
+    display: grid;
+    gap: 0.5rem;
+    // Cuatro en fila donde caben, y de dos en dos cuando no.
+    grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  }
+
+  &__option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.7rem 0.4rem 0.6rem;
+    background: $fm-surface-page;
+    border: 1px solid $fm-border-soft;
+    border-radius: $fm-radius-md;
+    color: $principal-cafe;
+    cursor: pointer;
+    text-align: center;
+    transition:
+      border-color var(--fm-duration) var(--fm-easing),
+      background-color var(--fm-duration) var(--fm-easing),
+      color var(--fm-duration) var(--fm-easing);
+
+    // El radio sigue ahí —teclado y lectores de pantalla lo necesitan—, solo
+    // que el que se ve es el botón.
+    input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &:hover {
+      border-color: $principal-purple;
+    }
+
+    // La clase la pone React y no `:has(input:checked)`: el estado ya está en
+    // el componente, así que no hace falta pedirle al selector que lo deduzca.
+    &.is-selected {
+      background: $principal-purple;
+      border-color: $principal-purple;
+      // El icono se pinta con `currentColor`, así que cambia con el texto.
+      color: $principal-beige;
+    }
+
+    &:focus-within {
+      outline: 2px solid $principal-purple;
+      outline-offset: 2px;
+    }
+  }
+
+  &__icon {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  &__name {
+    font-family: $font-economica;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  &__for {
+    margin: 0.6rem 0 0;
+    color: $fm-text-muted;
+    font-size: 0.85rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__option {
+      transition: none;
+    }
+  }
 }
 
 .add-to-cart-wrapper {
-  margin-top: 1rem;
+  margin-top: 0.25rem;
 }
 
 .add-to-cart-btn {
@@ -44,11 +166,11 @@
   border-radius: 12px;
   font-size: 1.3rem;
   font-weight: 700;
-  font-family: "Economica", sans-serif;
+  font-family: $font-economica;
   letter-spacing: 1px;
   background-color: $principal-purple;
   border: none;
-  color: white;
+  color: $principal-beige;
   transition: all 0.3s ease;
 
   &:hover {
@@ -66,5 +188,13 @@
     cursor: not-allowed;
     box-shadow: none;
     transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
   }
 }

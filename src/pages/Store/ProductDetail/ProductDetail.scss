@@ -1,75 +1,49 @@
 @use "@/styles/globals.scss" as *;
 
-.fmc-product-detail {
-  background: $fm-surface-card;
-  box-shadow: $fm-shadow-sm;
-  margin-top: 1rem;
-  margin-bottom: 2rem;
-  padding: 2rem;
-  border-radius: 16px;
+.fmc-product-page {
+  padding-bottom: 3rem;
+}
 
-  @media screen and (max-width: 1024px) {
-    margin-top: 0;
-    margin-bottom: 0;
-    padding: 0;
+.fmc-product-layout {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-areas:
+    "head"
+    "gallery"
+    "buy";
+
+  @media screen and (min-width: 992px) {
+    gap: 1.5rem 2.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    // La segunda fila se queda con el alto que sobra, que es el de la foto: así
+    // el sobrante cae debajo de la compra y no entre el nombre y ella.
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "gallery head"
+      "gallery buy";
+  }
+
+  // Más sitio para la foto, que es lo que se mira primero —y lo que hacen las
+  // tiendas de café que miramos—. Solo desde 1200px: por debajo, quitarle ancho
+  // a la compra parte las cuatro moliendas en dos filas.
+  @media screen and (min-width: 1200px) {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  &__head {
+    grid-area: head;
+  }
+
+  &__gallery {
+    grid-area: gallery;
+  }
+
+  &__buy {
+    grid-area: buy;
+    align-self: start;
   }
 }
 
-.product-title {
-  font-family: "Economica", sans-serif;
-  font-weight: 700;
-  font-size: 3rem;
-  color: $principal-purple;
-  letter-spacing: 1px;
-  margin-bottom: 0px;
-
-  @media screen and (max-width: 1024px) {
-    font-size: 2rem;
-    margin-bottom: 2rem !important;
-  }
-}
-
-.product-description-section {
-  margin-top: 2rem;
-  max-width: 800px;
-}
-
-.product-description-section p {
-  font-size: 1.25rem;
-  color: #495057;
-  font-weight: 400;
-  line-height: 1.7;
-  margin-bottom: 2.5rem;
-  font-style: italic;
-  border-left: 4px solid $principal-purple;
-  padding-left: 1.5rem;
-}
-
-.product-tags {
+.fmc-product-related {
   margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid #e9ecef;
-
-  .tag-title {
-    font-weight: 600;
-    color: $principal-cafe;
-    margin-bottom: 1rem;
-    display: block;
-    font-size: 1.1rem;
-  }
-
-  .product-tag-badge {
-    background-color: #f8f9fa !important;
-    color: #495057 !important;
-    border: 1px solid #dee2e6;
-    font-weight: 500;
-    padding: 0.5em 1em;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    transition: all 0.2s ease;
-
-    &:hover {
-      background-color: #e9ecef !important;
-    }
-  }
 }

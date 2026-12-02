@@ -42,7 +42,7 @@ describe("createEmptyFilters", () => {
     const filters = createEmptyFilters();
 
     expect(Object.keys(filters).sort()).toEqual(
-      ["brand", "origin", "size", "type", "variety"].sort(),
+      ["brand", "department", "origin", "size", "variety"].sort(),
     );
     Object.values(filters).forEach((group) => {
       expect(group.size).toBe(0);

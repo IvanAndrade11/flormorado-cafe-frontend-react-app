@@ -49,9 +49,7 @@ export const ProductListGroup = ({ cart }: { cart: ICoffeeProduct[] }) => {
               isCart={true}
             />
           </div>
-          <div className="product-price is-product-detail">
-            $ {getProductPrice(item)}
-          </div>
+          <div className="product-price">$ {getProductPrice(item)}</div>
           <button
             className="fmc-cart-delete-btn"
             onClick={() => deleteItem(item)}
