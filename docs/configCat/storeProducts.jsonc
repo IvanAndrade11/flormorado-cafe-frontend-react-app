@@ -23,6 +23,7 @@
       "brand": "flormorado", // Usado para el filtro "Marca" de la tienda; debe coincidir exacto con un option.id de CAFE_FILTERS
       "name": "FLORMORADO CAFÉ 500 G", // Usado para el título de la tarjeta, el h1 del detalle, el alt de la imagen y la línea del carrito
       "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773372874/FMC-item-1_jb6cu4.png", // Usado para la imagen de la tarjeta, la galería del detalle y la miniatura del carrito (Cloudinary)
+      // "images": ["https://...jpg", "https://...jpg"], // OPCIONAL y hoy ausente: fotos de la galería del detalle. Si no viene, la galería usa [imageUrl] (getProductImages)
       "shortDescription": "Café de origen 100% Colombiano\nRegión Boyacá\nPresentación 500 g", // Usado para el bloque corto del detalle; los \n SÍ se ven como saltos de línea (white-space: pre-line)
       "grinding": "Gruesa", // Usado sólo como valor por defecto del catálogo; el configurador lo reemplaza por la molienda que elige el cliente
       "roastOptions": "Media", // Usado para la fila "Tostión" de la tarjeta y del detalle
@@ -38,11 +39,11 @@
       "productDescription": "xxxxx", // Usado para la descripción larga del detalle; también respeta saltos de línea (whiteSpace: pre-line)
       "tags": ["Café de origen", "Caficultor", "Flormorado Café", "Boyacá"], // Usado para los badges "Etiquetas relacionadas" del detalle; texto libre, no filtran nada
       "category": "CAFÉ", // Usado para filtrar la tienda por categoría; debe coincidir exacto con un `name` del flag storeCategories
-      "type": "origin", // Usado para el filtro "Tipo de café" (origin | specialty)
+      "type": "origin", // YA NO SE USA (FMC-0041): distinguía origen de especialidad, y todo el catálogo es de origen. Se puede quitar del flag
       "origin": "somondoco" // Usado para la fila "Origen" del detalle y para el filtro "Origen"
     },
     {
-      "...": "los demás productos tienen exactamente los mismos campos, ninguno opcional"
+      "...": "los demás productos tienen exactamente los mismos campos; los opcionales son images y createdAt, y no vienen en ninguno"
     }
   ]
 }
@@ -69,8 +70,8 @@
 //    "gruesa", "grano". Por eso el carrito muestra "Molienda: gruesa" y no
 //    "Gruesa" como dice el catálogo.
 //
-// 5. Los valores que alimentan filtros (`type`, `brand`, `size`, `origin`,
-//    `variety`) se comparan por igualdad EXACTA de string contra las opciones
+// 5. Los valores que alimentan filtros (`brand`, `size`, `origin`, `variety`)
+//    se comparan por igualdad EXACTA de string contra las opciones
 //    hardcodeadas en CAFE_FILTERS (src/utils/constants/store/data.ts). Son
 //    sensibles a mayúsculas y a tildes: "Arábico" con tilde filtra, "arabico"
 //    no. Agregar un valor nuevo en ConfigCat sin agregar la opción en
@@ -104,3 +105,21 @@
 //
 // 9. Al 2026-09-15 el catálogo tiene 5 productos, todos de categoría CAFÉ:
 //    FLORMORADO500, FLORMORADO340 (agotado), OCA250, OCA500 y OCA3000.
+
+// 10. `images` (FMC-0041) es opcional y hoy no está en ningún producto. Es la
+//     lista de fotos de la galería del detalle:
+//     `getProductImages` (src/utils/constants/store/product.ts) cae a
+//     `[imageUrl]` cuando no viene, así que el flag puede seguir igual. Con una
+//     sola foto la galería no pinta miniaturas; con varias, la primera es la
+//     que se ve al entrar. Conviene que todas vengan con la misma
+//     transformación de Cloudinary, porque comparten caja.
+
+// 11. El filtro "Departamento" (FMC-0041) NO sale de ningún campo del catálogo:
+//     se resuelve desde `origin` contra ORIGINS
+//     (src/utils/constants/common/origins.ts), cuyo `id` es el departamento
+//     (boyaca | caldas | tolima). Reemplazó al filtro "Tipo de café", que
+//     usaba el campo `type`, porque ya no hay café de especialidad. La
+//     consecuencia a tener presente: un producto cuyo `origin` no coincida con
+//     el pueblo de un origen de esa lista —la comparación ignora tildes,
+//     espacios y mayúsculas— se queda sin departamento, así que no aparece al
+//     filtrar por ninguno y su tarjeta no muestra la insignia.
