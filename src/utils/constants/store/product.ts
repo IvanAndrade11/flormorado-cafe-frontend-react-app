@@ -1,24 +1,23 @@
 import { ICoffeeProduct } from "@/types/configCat";
 import { IOrigin } from "@/types/components";
 import { ORIGINS } from "../common/origins";
-import { CAFE_FILTERS } from "./data";
 import { parseCopPrice, FREE_SHIPPING_FROM } from "./cart";
 
-// Sin tildes, sin espacios y en minúscula, para comparar lo que escribe el
-// catálogo con lo que escriben las constantes.
-const normalize = (value: string) =>
+/**
+ * Sin tildes, sin espacios y en minúscula: es la llave con la que se comparan
+ * los valores del catálogo, así que una opción del filtro no depende de cómo
+ * esté escrito el valor en ConfigCat («San José», «san jose» y «sanjose» son el
+ * mismo origen).
+ */
+export const normalizeFilterValue = (value: string): string =>
   value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, "");
 
-/**
- * La etiqueta que el filtro le da a un valor del catálogo: el producto guarda
- * `"origin"` o `"somondoco"` y la tienda tiene que mostrar «Origen» y
- * «Somondoco». Sin coincidencia devuelve el valor tal cual, que es mejor que
- * dejar el hueco.
- */
-export const getFilterLabel = (group: string, value: string): string => {
-  const options = CAFE_FILTERS.find((filter) => filter.id === group)?.options;
-  return options?.find((option) => option.id === value)?.value ?? value;
-};
+/** «flormorado» -> «Flormorado»: el catálogo guarda el valor, no la etiqueta. */
+const toTitleCase = (value: string): string =>
+  value
+    .split(" ")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
 
 /** "500" -> "500 g"; "3000" -> "3 kg"; "2500" -> "2,5 kg". */
 export const formatSize = (size: string): string => {
@@ -27,6 +26,31 @@ export const formatSize = (size: string): string => {
   if (grams < 1000) return `${grams} g`;
 
   return `${(grams / 1000).toLocaleString("es-CO")} kg`;
+};
+
+const findOriginByTown = (town: string): IOrigin | undefined =>
+  ORIGINS.find(
+    (origin) =>
+      normalizeFilterValue(origin.town) === normalizeFilterValue(town),
+  );
+
+/**
+ * La etiqueta que lee el cliente para un valor del catálogo: el producto guarda
+ * `"somondoco"` o `"flormorado"` y la tienda muestra «Somondoco» y
+ * «Flormorado». El pueblo y el departamento salen de `ORIGINS`, que es donde
+ * están escritos; lo demás se capitaliza, que es mejor que dejar el hueco.
+ */
+export const getFilterLabel = (group: string, value: string): string => {
+  if (group === "size") return formatSize(value);
+  if (group === "department")
+    return (
+      ORIGINS.find((origin) => origin.id === value)?.department ??
+      toTitleCase(value)
+    );
+  if (group === "origin")
+    return findOriginByTown(value)?.town ?? toTitleCase(value);
+
+  return toTitleCase(value);
 };
 
 /**
@@ -49,10 +73,7 @@ export const pricePerGram = (product: ICoffeeProduct): number | undefined => {
  */
 export const getProductOrigin = (
   product: ICoffeeProduct,
-): IOrigin | undefined =>
-  ORIGINS.find(
-    (origin) => normalize(origin.town) === normalize(product.origin),
-  );
+): IOrigin | undefined => findOriginByTown(product.origin);
 
 /** El envío que anuncia la tarjeta, con las mismas reglas que el carrito. */
 export const getShippingLabel = (product: ICoffeeProduct): string =>

@@ -1,4 +1,4 @@
-import { OrderId, SelectedFilters } from "../store";
+import { IFilterGroup, OrderId, SelectedFilters } from "../store";
 
 export interface ILoader {
   show: boolean;
@@ -9,6 +9,8 @@ export interface INavbarStore {
   filter: (id: string) => void;
   clearFilters: () => void;
   selected: SelectedFilters;
+  // Las opciones las deriva del catálogo quien lo tiene, que es la tienda.
+  groups: IFilterGroup[];
 }
 
 export interface NavbarMenuItem {

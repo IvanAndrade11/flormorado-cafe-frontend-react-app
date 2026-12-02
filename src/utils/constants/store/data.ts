@@ -1,4 +1,4 @@
-import { OrderId } from "@/types/store";
+import { FilterGroupId, OrderId } from "@/types/store";
 
 export const STORE_ORDER_BY: { id: OrderId; value: string }[] = [
   {
@@ -27,113 +27,30 @@ export const STORE_ORDER_BY: { id: OrderId; value: string }[] = [
   },
 ];
 
-export const CAFE_FILTERS = [
-  // Los ids son los de `ORIGINS`, que es de donde sale el departamento de cada
-  // producto: no hay un campo `department` en el catálogo.
+// Aquí va el título de cada grupo de filtros y nada más: las opciones las deriva
+// `buildFilterGroups` del catálogo, porque una lista escrita a mano se
+// desincroniza del flag y acaba ofreciendo opciones que no filtran nada.
+export const CAFE_FILTER_GROUPS: { id: FilterGroupId; value: string }[] = [
   {
     id: "department",
     value: "Departamento",
-    options: [
-      {
-        id: "boyaca",
-        value: "Boyacá",
-      },
-      {
-        id: "caldas",
-        value: "Caldas",
-      },
-      {
-        id: "tolima",
-        value: "Tolima",
-      },
-    ],
   },
   {
     id: "brand",
     value: "Marca",
-    options: [
-      {
-        id: "flormorado",
-        value: "Flormorado",
-      },
-    ],
   },
   {
     id: "size",
     value: "Tamaño",
-    options: [
-      {
-        id: "250",
-        value: "250 g",
-      },
-      {
-        id: "340",
-        value: "340 g",
-      },
-      {
-        id: "500",
-        value: "500 g",
-      },
-      {
-        id: "3000",
-        value: "3000 g",
-      },
-    ],
   },
   {
     id: "origin",
     value: "Origen",
-    options: [
-      {
-        id: "somondoco",
-        value: "Somondoco",
-      },
-    ],
   },
   {
     id: "variety",
     value: "Variedad",
-    options: [
-      {
-        id: "Castillo",
-        value: "Castillo",
-      },
-      {
-        id: "Arábico",
-        value: "Arábico",
-      },
-      {
-        id: "Caturra",
-        value: "Caturra",
-      },
-      {
-        id: "Blend",
-        value: "Blend",
-      },
-      {
-        id: "Otros",
-        value: "Otros",
-      },
-    ],
   },
-  // {
-  //   id: "profile",
-  //   value: "Perfil de taza",
-  //   options: [
-  //     {
-  //       id: "balanced",
-  //       value: "Balanceado",
-  //     },
-  //     {
-  //       id: "strong",
-  //       value: "Fuerte",
-  //     },
-  //     {
-  //       id: "soft",
-  //       value: "Suave",
-  //     },
-  //   ],
-  // },
 ];
 
 // El `hint` dice para qué sirve cada molienda: es la pregunta que se hace quien

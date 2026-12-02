@@ -36,3 +36,19 @@ export type FilterGroupId =
   "department" | "brand" | "size" | "origin" | "variety";
 
 export type SelectedFilters = Record<FilterGroupId, Set<string>>;
+
+// El `id` de la opción es el valor normalizado del catálogo y el `value` es la
+// etiqueta que lee el cliente, que no siempre coincide («sanjose» / «San José»).
+// El `count` es cuántos productos dejaría marcarla, contando los demás filtros
+// ya puestos: en cero se pinta deshabilitada en vez de esconderse.
+export interface IFilterOption {
+  id: string;
+  value: string;
+  count: number;
+}
+
+export interface IFilterGroup {
+  id: FilterGroupId;
+  value: string;
+  options: IFilterOption[];
+}
