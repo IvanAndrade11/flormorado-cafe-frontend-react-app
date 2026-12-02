@@ -3,7 +3,7 @@ import "./NavbarStore.scss";
 import { useState } from "react";
 import { INavbarStore } from "@/types/components";
 import { FilterGroupId } from "@/types/store";
-import { CAFE_FILTERS, icons, STORE_ORDER_BY } from "@/utils/constants";
+import { icons, STORE_ORDER_BY } from "@/utils/constants";
 import {
   Button,
   Container,
@@ -27,6 +27,7 @@ export const NavbarStore: React.FC<INavbarStore> = ({
   filter,
   clearFilters,
   selected,
+  groups,
 }) => {
   const [show, setShow] = useState(false);
   const [openGroups, setOpenGroups] = useState<Set<FilterGroupId>>(
@@ -44,23 +45,26 @@ export const NavbarStore: React.FC<INavbarStore> = ({
   return (
     <Navbar expand="false">
       <Container fluid>
-        <Navbar.Brand>
-          <Button
-            variant="link"
-            onClick={toggleShow}
-            className="fmc-navbar-store-show"
-          >
-            <>
-              <img
-                src={icons.FilterPurple}
-                alt="Tienda - Flormorado Café"
-                width="25"
-                className="d-inline-block align-top me-2"
-              />
-              <span className="fmc-store-filter-text">Filtros</span>
-            </>
-          </Button>
-        </Navbar.Brand>
+        {/* Sin grupos no hay nada que filtrar, y el panel abriría en blanco. */}
+        {groups.length > 0 && (
+          <Navbar.Brand>
+            <Button
+              variant="link"
+              onClick={toggleShow}
+              className="fmc-navbar-store-show"
+            >
+              <>
+                <img
+                  src={icons.FilterPurple}
+                  alt="Tienda - Flormorado Café"
+                  width="25"
+                  className="d-inline-block align-top me-2"
+                />
+                <span className="fmc-store-filter-text">Filtros</span>
+              </>
+            </Button>
+          </Navbar.Brand>
+        )}
 
         <Navbar.Offcanvas
           id={`navbar-filter-store`}
@@ -77,45 +81,68 @@ export const NavbarStore: React.FC<INavbarStore> = ({
 
           <Offcanvas.Body>
             <Nav className="justify-content-end flex-grow-1 pe-3">
-              {CAFE_FILTERS.map((item) => {
-                const groupId = item.id as FilterGroupId;
-                return (
-                  <Accordion
-                    key={item.id}
-                    activeKey={openGroups.has(groupId) ? item.id : null}
-                    onSelect={(key) =>
-                      setOpenGroups((prev) => {
-                        const next = new Set(prev);
-                        if (key) next.add(groupId);
-                        else next.delete(groupId);
-                        return next;
-                      })
-                    }
-                    className="my-2"
-                  >
-                    <Accordion.Item eventKey={item.id}>
-                      <Accordion.Header>{item.value}</Accordion.Header>
+              {groups.map((item) => (
+                <Accordion
+                  key={item.id}
+                  activeKey={openGroups.has(item.id) ? item.id : null}
+                  onSelect={(key) =>
+                    setOpenGroups((prev) => {
+                      const next = new Set(prev);
+                      if (key) next.add(item.id);
+                      else next.delete(item.id);
+                      return next;
+                    })
+                  }
+                  className="my-2"
+                >
+                  <Accordion.Item eventKey={item.id}>
+                    <Accordion.Header>{item.value}</Accordion.Header>
 
-                      {item.options.map(({ id, value }) => (
+                    {item.options.map(({ id, value, count }) => {
+                      const checked = selected[item.id].has(id);
+                      // Una opción marcada no se deshabilita aunque esté en
+                      // cero, o no habría forma de quitarla.
+                      const unavailable = count === 0 && !checked;
+
+                      return (
                         <Accordion.Body
                           key={id}
-                          className="fmc-store-offcanvas-accordion"
+                          className={`fmc-store-offcanvas-accordion${
+                            unavailable ? " is-unavailable" : ""
+                          }`}
                         >
                           <Form.Check
-                            className="me-2"
-                            aria-label={value}
-                            checked={selected[groupId].has(id)}
+                            // La etiqueta va como `label` de la casilla y no en
+                            // un `span` aparte, para que marcar sea tocar el
+                            // nombre y no apuntar al cuadrito.
+                            id={`filtro-${item.id}-${id}`}
+                            label={
+                              <>
+                                {value}
+                                {/* El número ya va en el `aria-label`. */}
+                                <span
+                                  className="fmc-store-filter-count"
+                                  aria-hidden="true"
+                                >
+                                  ({count})
+                                </span>
+                              </>
+                            }
+                            aria-label={`${value}, ${count} ${
+                              count === 1 ? "producto" : "productos"
+                            }`}
+                            checked={checked}
+                            disabled={unavailable}
                             onChange={() => {
                               filter(`${item.id}:${id}`);
                             }}
                           />
-                          <span>{value}</span>
                         </Accordion.Body>
-                      ))}
-                    </Accordion.Item>
-                  </Accordion>
-                );
-              })}
+                      );
+                    })}
+                  </Accordion.Item>
+                </Accordion>
+              ))}
             </Nav>
           </Offcanvas.Body>
 

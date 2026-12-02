@@ -20,6 +20,41 @@
 }
 
 .fmc-store-offcanvas-accordion {
-  display: flex;
   color: $principal-purple;
+
+  // El nombre es el `label` de la casilla y ocupa la fila, así que se marca
+  // tocando el texto y no apuntando al cuadrito.
+  .form-check-label {
+    display: block;
+    cursor: pointer;
+  }
+
+  .form-check-input {
+    cursor: pointer;
+  }
+
+  // Una opción sin productos se queda en su sitio, atenuada: esconderla
+  // reordenaba el panel bajo el dedo al marcar otra casilla.
+  &.is-unavailable {
+    .form-check-input {
+      cursor: not-allowed;
+    }
+
+    .form-check-input:disabled ~ .form-check-label {
+      // El apagado lo da el color y no la opacidad con la que Bootstrap atenúa
+      // un label deshabilitado: un 50 % sobre el morado deja un violeta lavado
+      // que casi no se lee sobre el beige.
+      opacity: 1;
+      color: $fm-text-muted;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// El surtido que deja cada opción, al lado de su nombre: dice dónde hay café
+// antes de gastar un clic.
+.fmc-store-filter-count {
+  margin-left: 0.35rem;
+  color: $fm-text-muted;
+  font-size: 0.85rem;
 }

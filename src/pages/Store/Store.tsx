@@ -5,13 +5,13 @@ import { setLoader } from "@/utils/constants/redux/sets";
 import { OrderId, SelectedFilters } from "@/types/store";
 import { ICoffeeProduct } from "@/types/configCat";
 import {
+  buildFilterGroups,
   createEmptyFilters,
   filterProducts,
   productsByCategory,
   orderProducts,
   parseFilterId,
 } from "@/utils/constants";
-import store from "@/app/providers/redux/store";
 import { useAppSelector } from "@/app/providers/redux";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 
@@ -22,7 +22,11 @@ export const Store: React.FC = () => {
   const [selected, setSelected] =
     useState<SelectedFilters>(createEmptyFilters());
 
-  const { categoryTitle } = store.getState().main.session;
+  // Con `store.getState()` la tienda se quedaba con la categoría que hubiera al
+  // montar, igual que los flags en `FMC-0037`.
+  const categoryTitle = useAppSelector(
+    (state) => state.main.session.categoryTitle,
+  );
   const { storeProducts } = useAppSelector((state) => state.main.flags);
 
   const allProducts = useMemo<ICoffeeProduct[]>(() => {
@@ -36,6 +40,24 @@ export const Store: React.FC = () => {
   useEffect(() => {
     setLoader(!storeProducts);
   }, [storeProducts]);
+
+  // Otro catálogo —otra categoría, u otro valor del flag— trae otras opciones,
+  // y una selección de las anteriores seguiría filtrando sin que se vea ninguna
+  // casilla marcada. Se ajusta en el render, que es el patrón de React para
+  // esto y además esquiva `set-state-in-effect`.
+  const [filteredCatalog, setFilteredCatalog] = useState(allProducts);
+  if (filteredCatalog !== allProducts) {
+    setFilteredCatalog(allProducts);
+    setSelected(createEmptyFilters());
+  }
+
+  // Los filtros los arma la tienda porque es quien tiene el catálogo: sus
+  // opciones son los valores que de verdad están en los productos, y los de un
+  // grupo salen de lo que dejan los demás.
+  const filterGroups = useMemo(
+    () => buildFilterGroups(allProducts, selected),
+    [allProducts, selected],
+  );
 
   const visibleProducts = useMemo(() => {
     const filtered = filterProducts(allProducts, selected);
@@ -77,6 +99,7 @@ export const Store: React.FC = () => {
                 filter={filter}
                 clearFilters={clearFilters}
                 selected={selected}
+                groups={filterGroups}
               />
             </Col>
           </Row>
