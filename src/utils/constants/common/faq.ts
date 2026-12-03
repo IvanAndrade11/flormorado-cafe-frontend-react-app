@@ -216,29 +216,11 @@ export const FAQ_GROUPS: IFaqGroup[] = [
         id: "cambio-de-cafe",
         question: "¿Si quiero cambiar mi café por otro, lo puedo hacer?",
         paragraphs: [
-          ["Sí, según el caso. Revisa cuál de estos tres escenarios aplica:"],
-        ],
-        points: [
-          {
-            id: "cambio-sellado",
-            title:
-              "Cambio por gusto dentro de los 5 días hábiles, con el empaque sellado",
-            description:
-              "Podemos hacer el cambio siempre que la bolsa esté completamente sellada, en su empaque original y sin señales de apertura o manipulación, por tratarse de un alimento. En cambios voluntarios por preferencia, los costos de envío de devolución y reenvío corren por tu cuenta. Si es tu caso, envíanos una foto del empaque sellado y te indicamos los pasos para coordinar el envío.",
-          },
-          {
-            id: "cambio-abierto",
-            title:
-              "Cambio por gusto con la bolsa abierta, o pasados más de 5 días hábiles",
-            description:
-              "Por normatividad sanitaria, inocuidad alimentaria y las excepciones para bienes perecederos del Estatuto del Consumidor, no realizamos cambios ni devoluciones si el empaque ya fue abierto o perdió su sello. Sin embargo, podemos orientarte en la preparación (molienda, proporción o temperatura) para que disfrutes mejor tu café.",
-          },
-          {
-            id: "cambio-error",
-            title: "Error de despacho o empaque averiado",
-            description:
-              "Si enviamos una referencia distinta o el paquete llegó dañado, hacemos el cambio de inmediato sin costo adicional para ti. Si es tu caso, envíanos una foto del producto recibido y tu número de pedido para gestionar la recolección y el envío correcto.",
-          },
+          [
+            "Por tratarse de alimentos, las condiciones de cambio o devolución dependen del estado del producto y del motivo. Consulta nuestros ",
+            { text: "términos y condiciones", url: URLS.terms },
+            " para ver todos los detalles legales y operativos.",
+          ],
         ],
       },
       {

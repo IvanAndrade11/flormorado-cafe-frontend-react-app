@@ -5,8 +5,8 @@
 // tocar un archivo.
 const CLOUDINARY_VIDEO = "https://res.cloudinary.com/dcbnyk8uk/video/upload";
 
-const PORTRAIT_ID = "v1795653132/22-11-2026-1795623410_3440340_1_pqmkxg";
-const LANDSCAPE_ID = "v1795707928/desktop_wdnmsi";
+const PORTRAIT_ID = "v1796242599/mobile_wescqd";
+const LANDSCAPE_ID = "v1796242557/desktop_1_npoezx";
 
 export interface IHeroMedia {
   // Sin video se ve solo el póster.

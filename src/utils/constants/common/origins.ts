@@ -1,16 +1,16 @@
 import { IOrigin, IStoryImage, IStorySection } from "@/types/components";
 
 // Fuera de `media/images.ts`: el pie usa ese objeto y la ataría al chunk inicial.
-import GirlStandingTwo from "@/assets/images/illustrations/girl_standing_two.svg";
+import CoffeePlantHarvestingRight from "@/assets/images/illustrations/plants/coffee-plant-harvesting-right.svg";
 
 export const ORIGINS_LEAD = "El alma de nuestra tierra en tu taza";
 
-const GIRL_STANDING: IStoryImage = {
-  src: GirlStandingTwo,
-  alt: "Ilustración de una campesina sosteniendo una bandeja con cerezas de café",
+const ORIGINS_SECTION_IMAGE: IStoryImage = {
+  src: CoffeePlantHarvestingRight,
+  alt: "Ilustración de una mano recolectando una cereza de una rama de café",
 };
 
-export const ORIGINS_SHARE_IMAGE = GIRL_STANDING.src;
+export const ORIGINS_SHARE_IMAGE = ORIGINS_SECTION_IMAGE.src;
 
 export const ORIGINS_SECTIONS: IStorySection[] = [
   {
@@ -18,10 +18,10 @@ export const ORIGINS_SECTIONS: IStorySection[] = [
     question: "Cafés de origen",
     paragraphs: [
       "En Colombia, el café no es solo agricultura; es historia, cultura y unión familiar. Detrás de cada grano hay más de 540.000 familias caficultoras —un 96 % pequeños productores— que sostienen con orgullo la tradición de nuestro campo.",
-      "Vivimos una nueva era en el consumo del café. Los amantes de esta bebida son cada vez más conscientes y exigentes, buscando conocer el origen, la altura y los matices sensoriales de lo que consumen.",
-      "En FLORMORADO asumimos este reto con pasión: cuidamos cada eslabón de la cadena para que todo el esfuerzo y amor del caficultor se convierta en una taza limpia, sin defectos y digna de disfrutarse en casa.",
+      "Vivimos una nueva era en el consumo del café. Sabemos que quienes disfrutan esta bebida son cada vez más conscientes y exigentes, y buscan conocer el origen, la trazabilidad y los matices sensoriales detrás de cada taza.",
+      "En FLORMORADO asumimos este reto con pasión: cuidamos cada eslabón de la cadena para que todo el esfuerzo y amor del caficultor se transforme en una taza limpia, equilibrada y digna de disfrutarse en casa.",
     ],
-    image: GIRL_STANDING,
+    image: ORIGINS_SECTION_IMAGE,
   },
 ];
 
