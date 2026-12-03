@@ -7,13 +7,6 @@ import LogoNombre from "@/assets/images/logos/logo-nombre.png";
 // este archivo.
 import BreBQr from "@/assets/images/payments/breb-qr.png";
 
-import GirlCollecting from "@/assets/images/illustrations/girl_collecting.svg";
-import GirlStanding from "@/assets/images/illustrations/girl_standing.svg";
-import CoffeePlant from "@/assets/images/illustrations/coffee_plant.svg";
-import Bird from "@/assets/images/illustrations/bird.svg";
-import CoffeeGrains from "@/assets/images/illustrations/coffee_grains.svg";
-import FlowerOne from "@/assets/images/illustrations/flower_one.svg";
-
 import LogoLoading from "@/assets/images/animations/logo-loading.gif";
 import LogoLoading1 from "@/assets/images/animations/logo-loading1.gif";
 
@@ -21,17 +14,7 @@ const logos = {
   LogoNombre,
 };
 
-const illustrations = {
-  GirlCollecting,
-  GirlStanding,
-  CoffeePlant,
-  Bird,
-  CoffeeGrains,
-  FlowerOne,
-};
-
 export const images = {
-  ...illustrations,
   ...logos,
   LogoLoading,
   LogoLoading1,
