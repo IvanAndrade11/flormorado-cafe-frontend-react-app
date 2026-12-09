@@ -25,7 +25,6 @@ const catalogProduct: ICoffeeProduct = {
   productDescription: "",
   tags: [],
   category: "CAFÉ",
-  type: "origin",
   origin: "somondoco",
 };
 

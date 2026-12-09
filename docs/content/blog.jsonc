@@ -1,0 +1,51 @@
+// src/content/blog.json — entradas del blog. Tipo: IBlogFlormorado / IBlog /
+// IBlogEntry, en src/types/configCat/index.ts.
+//
+// - La clave de nivel superior es "blogFlormorado", no "blog".
+// - seo.metaTitle/metaDescription/metaImage se usan si vienen; si no, cae a
+//   title/excerpt/featuredImage.url (useDocumentMeta).
+// - content.body se sanitiza con DOMPurify antes de pintarse (dangerouslySetInnerHTML).
+
+{
+  "blogFlormorado": {
+    "title": "Blog de Café de Origen",
+    "description": "Historias, procesos y conocimiento sobre café de especialidad",
+    "language": "es",
+    "entries": [
+      {
+        "id": "origen-cafe-huila",
+        "slug": "origen-del-cafe-en-el-huila", // URL: /blog/:slug
+        "status": "published", // "draft" no se filtra en Blog.tsx hoy, solo es informativo
+        "title": "El origen del café en el Huila",
+        "excerpt": "Descubre por qué el Huila produce uno de los cafés más reconocidos del mundo.",
+        "content": {
+          "type": "html",
+          "body": "<p>El Huila es una región privilegiada...</p>"
+        },
+        "featuredImage": {
+          "url": "https://cdn.tusitio.com/blog/huila-cafe.jpg",
+          "alt": "Cultivos de café en el Huila",
+          "caption": "Café de altura cultivado en el Huila"
+        },
+        "author": {
+          "name": "Juan Pérez",
+          "role": "Catador Q-Grader",
+          "avatarUrl": "https://cdn.tusitio.com/authors/juan.jpg"
+        },
+        "categories": ["origen", "regiones"],
+        "tags": ["huila", "café de especialidad", "origen"],
+        "readingTimeMinutes": 5,
+        "publishedAt": "2026-03-15T10:00:00Z",
+        "updatedAt": "2026-03-20T14:30:00Z",
+        "seo": {
+          "metaTitle": "Café del Huila: origen y características",
+          "metaDescription": "Conoce el origen, clima y perfil sensorial del café de Huila.",
+          "metaImage": "https://cdn.tusitio.com/seo/huila.jpg"
+        }
+      },
+      {
+        "...": "las demás entradas tienen los mismos campos"
+      }
+    ]
+  }
+}

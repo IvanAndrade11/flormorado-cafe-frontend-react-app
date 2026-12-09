@@ -49,7 +49,7 @@ export const InfiniteCarousel: React.FC = () => {
           >
             {track.map((grower, index) => (
               <li
-                key={`${grower.id}-${index}`}
+                key={index}
                 className="fmc-growers__item"
                 // La segunda vuelta es la misma gente: para un lector de
                 // pantalla sería repetir la lista entera.

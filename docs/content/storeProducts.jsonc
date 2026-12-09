@@ -1,0 +1,43 @@
+// src/content/products.json — catálogo completo de la tienda (no hay backend de
+// productos). Tipo: ICoffeeProduct, en src/types/configCat/index.ts.
+//
+// - price es string en formato colombiano ("45.000"); shippingPrice es number.
+// - category debe coincidir exacto con un `name` de categories.json.
+// - brand/size/origin/variety alimentan los filtros (buildFilterGroups): una
+//   opción nueva aparece sola con que algún producto la tenga.
+// - grinding es solo el valor inicial; el configurador lo reemplaza al elegir.
+// - images y createdAt son opcionales; hoy ningún producto los trae.
+// - El departamento del filtro se deriva de origin contra ORIGINS, no es un
+//   campo del catálogo.
+// - El envío del carrito sale del primer producto del carrito, no de la suma.
+
+{
+  "products": [
+    {
+      "id": "FLORMORADO500", // URL de detalle y base del id del carrito
+      "stock": true, // false = "AGOTADO"
+      "brand": "flormorado",
+      "name": "FLORMORADO CAFÉ 500 G",
+      "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773372874/FMC-item-1_jb6cu4.png",
+      "shortDescription": "Café de origen 100% Colombiano\nRegión Boyacá\nPresentación 500 g",
+      "grinding": "Gruesa",
+      "roastOptions": "Media",
+      "variety": "Blend",
+      "size": "500", // gramos, sin unidad
+      "price": "45.000",
+      "shippingPrice": 7000,
+      "process": {
+        "benefit": "Lavado",
+        "drying": "Marquesina - Sol",
+        "controlledFermentation": "14 horas"
+      },
+      "productDescription": "xxxxx",
+      "tags": ["Café de origen", "Caficultor", "Flormorado Café", "Boyacá"],
+      "category": "CAFÉ",
+      "origin": "somondoco"
+    },
+    {
+      "...": "los demás productos tienen los mismos campos"
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "blogFlormorado": {
+    "title": "Blog de Café de Origen",
+    "description": "Historias, procesos y conocimiento sobre café de especialidad",
+    "language": "es",
+    "entries": [
+      {
+        "id": "origen-cafe-huila",
+        "slug": "origen-del-cafe-en-el-huila",
+        "status": "published",
+        "title": "El origen del café en el Huila",
+        "excerpt": "Descubre por qué el Huila produce uno de los cafés más reconocidos del mundo.",
+        "content": {
+          "type": "html",
+          "body": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas scelerisque urna quis arcu bibendum porta. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus...</p>"
+        },
+        "featuredImage": {
+          "url": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_1200,c_limit/v1775693368/IMG_4760_y74yms.heic",
+          "alt": "",
+          "caption": "Café del huila"
+        },
+        "author": {
+          "name": "Denys Andrade",
+          "role": "Administradora de Empresas - Fundadora Flormorado Café",
+          "avatarUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_1200,c_limit/v1773696865/denys-andrade_nveokm.jpg"
+        },
+        "categories": ["origen", "regiones"],
+        "tags": ["huila", "café de especialidad", "origen"],
+        "readingTimeMinutes": 5,
+        "publishedAt": "2026-03-15T10:00:00Z",
+        "updatedAt": "2026-03-20T14:30:00Z",
+        "seo": {
+          "metaTitle": "Café del Huila: origen y características",
+          "metaDescription": "Conoce el origen, clima y perfil sensorial del café de Huila.",
+          "metaImage": ""
+        }
+      },
+      {
+        "id": "cafe-de-especialidad",
+        "slug": "cafe-de-especialidad",
+        "status": "published",
+        "title": "Café de especialidad",
+        "excerpt": "Acompáñanos a descubrir qué hace único a nuestro café de especialidad.",
+        "content": {
+          "type": "html",
+          "body": "<p>El café de especialidad se caracteriza por su trazabilidad, calidad y cuidado en cada etapa del proceso. Desde la selección del grano hasta la preparación en taza, cada detalle importa...</p>"
+        },
+        "featuredImage": {
+          "url": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_1200,c_limit/v1775693369/IMG_1166_nbc3ha.heic",
+          "alt": "",
+          "caption": "Café de especialidad"
+        },
+        "author": {
+          "name": "Denys Andrade",
+          "role": "Administradora de Empresas - Fundadora Flormorado Café",
+          "avatarUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_1200,c_limit/v1773696865/denys-andrade_nveokm.jpg"
+        },
+        "categories": ["café", "especialidad"],
+        "tags": ["flormorado", "café de especialidad"],
+        "readingTimeMinutes": 5,
+        "publishedAt": "2026-03-18T10:00:00Z",
+        "updatedAt": "2026-03-18T10:00:00Z",
+        "seo": {
+          "metaTitle": "¿Qué es el café de especialidad?",
+          "metaDescription": "Descubre qué define al café de especialidad y por qué marca la diferencia.",
+          "metaImage": ""
+        }
+      },
+      {
+        "id": "metodos-de-preparacion",
+        "slug": "metodos-de-preparacion",
+        "status": "published",
+        "title": "Métodos de preparación",
+        "excerpt": "Cada método resalta diferentes atributos del café. Conoce cuál se adapta mejor a tu ritual.",
+        "content": {
+          "type": "html",
+          "body": "<p>Existen múltiples métodos de preparación de café, como prensa francesa, V60, Chemex y espresso. Cada uno influye en el cuerpo, aroma y sabor de la bebida final...</p>"
+        },
+        "featuredImage": {
+          "url": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_1200,c_limit/v1775693383/IMG_6978_vxfdhl.heic",
+          "alt": "Métodos de preparación",
+          "caption": ""
+        },
+        "author": {
+          "name": "Denys Andrade",
+          "role": "Administradora de Empresas - Fundadora Flormorado Café",
+          "avatarUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_1200,c_limit/v1773696865/denys-andrade_nveokm.jpg"
+        },
+        "categories": ["preparación"],
+        "tags": ["métodos", "café en casa"],
+        "readingTimeMinutes": 6,
+        "publishedAt": "2026-03-22T09:00:00Z",
+        "updatedAt": "2026-03-22T09:00:00Z",
+        "seo": {
+          "metaTitle": "Métodos de preparación de café",
+          "metaDescription": "Conoce los principales métodos para preparar café y sus diferencias.",
+          "metaImage": ""
+        }
+      },
+      {
+        "id": "filtros-de-tela",
+        "slug": "filtros-de-tela-tu-mejor-opcion",
+        "status": "published",
+        "title": "Filtros de tela, tu mejor opción",
+        "excerpt": "Una alternativa sostenible y tradicional para preparar café con más cuerpo.",
+        "content": {
+          "type": "html",
+          "body": "<p>Los filtros de tela permiten el paso de aceites naturales del café, logrando una taza más intensa y aromática. Además, son reutilizables y amigables con el medio ambiente...</p>"
+        },
+        "featuredImage": {
+          "url": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_1200,c_limit/v1772672178/metodos_nhmule.jpg",
+          "alt": "",
+          "caption": ""
+        },
+        "author": {
+          "name": "Denys Andrade",
+          "role": "Administradora de Empresas - Fundadora Flormorado Café",
+          "avatarUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_1200,c_limit/v1773696865/denys-andrade_nveokm.jpg"
+        },
+        "categories": ["preparación", "sostenibilidad"],
+        "tags": ["filtros", "consumo responsable"],
+        "readingTimeMinutes": 4,
+        "publishedAt": "2026-03-24T09:00:00Z",
+        "updatedAt": "2026-03-24T09:00:00Z",
+        "seo": {
+          "metaTitle": "Filtros de tela para café",
+          "metaDescription": "Descubre por qué los filtros de tela son una excelente opción para tu café.",
+          "metaImage": ""
+        }
+      },
+      {
+        "id": "usos-residuos-cafe",
+        "slug": "usos-residuos-del-cafe",
+        "status": "published",
+        "title": "Usos de los residuos del café",
+        "excerpt": "El café también puede ser reutilizado. Aprende cómo aprovechar sus residuos.",
+        "content": {
+          "type": "html",
+          "body": "<p>Los residuos del café pueden utilizarse como abono, exfoliante natural o incluso desodorizante. Reutilizarlos es una forma sencilla de reducir el impacto ambiental...</p>"
+        },
+        "featuredImage": {
+          "url": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_1200,c_limit/v1775693639/IMG_7331_n7bfwu.heic",
+          "alt": "",
+          "caption": ""
+        },
+        "author": {
+          "name": "Denys Andrade",
+          "role": "Administradora de Empresas - Fundadora Flormorado Café",
+          "avatarUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_1200,c_limit/v1773696865/denys-andrade_nveokm.jpg"
+        },
+        "categories": ["sostenibilidad"],
+        "tags": ["economía circular", "café"],
+        "readingTimeMinutes": 4,
+        "publishedAt": "2026-03-26T09:00:00Z",
+        "updatedAt": "2026-03-26T09:00:00Z",
+        "seo": {
+          "metaTitle": "Usos de los residuos del café",
+          "metaDescription": "Ideas prácticas para reutilizar los residuos del café.",
+          "metaImage": ""
+        }
+      },
+      {
+        "id": "ritual-del-cafe",
+        "slug": "ritual-del-cafe",
+        "status": "published",
+        "title": "Ritual de café",
+        "excerpt": "El café como un momento de conexión, calma y disfrute.",
+        "content": {
+          "type": "html",
+          "body": "<p>Preparar café puede convertirse en un ritual personal. Desde moler el grano hasta servir la bebida, cada paso invita a disfrutar el presente...</p>"
+        },
+        "featuredImage": {
+          "url": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_1200,c_limit/v1775693382/IMG_6771_lp4tfa.heic",
+          "alt": "",
+          "caption": ""
+        },
+        "author": {
+          "name": "Denys Andrade",
+          "role": "Administradora de Empresas - Fundadora Flormorado Café",
+          "avatarUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_1200,c_limit/v1773696865/denys-andrade_nveokm.jpg"
+        },
+        "categories": ["cultura", "bienestar"],
+        "tags": ["ritual", "café consciente"],
+        "readingTimeMinutes": 3,
+        "publishedAt": "2026-03-28T09:00:00Z",
+        "updatedAt": "2026-03-28T09:00:00Z",
+        "seo": {
+          "metaTitle": "El ritual del café",
+          "metaDescription": "Descubre cómo convertir el café en un ritual diario.",
+          "metaImage": ""
+        }
+      },
+      {
+        "id": "tips-esenciales",
+        "slug": "tips-esenciales-para-un-buen-cafe",
+        "status": "published",
+        "title": "Tips esenciales",
+        "excerpt": "Consejos prácticos para preparar una mejor taza de café en casa.",
+        "content": {
+          "type": "html",
+          "body": "<p>Usar café fresco, moler al momento, cuidar la temperatura del agua y respetar las proporciones son claves para lograr una taza equilibrada...</p>"
+        },
+        "featuredImage": {
+          "url": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_1200,c_limit/v1775693381/IMG_6759_u6kxzz.heic",
+          "alt": "",
+          "caption": "Tips"
+        },
+        "author": {
+          "name": "Denys Andrade",
+          "role": "Administradora de Empresas - Fundadora Flormorado Café",
+          "avatarUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_1200,c_limit/v1773696865/denys-andrade_nveokm.jpg"
+        },
+        "categories": ["preparación"],
+        "tags": ["tips", "café en casa"],
+        "readingTimeMinutes": 4,
+        "publishedAt": "2026-03-30T09:00:00Z",
+        "updatedAt": "2026-03-30T09:00:00Z",
+        "seo": {
+          "metaTitle": "Tips esenciales para preparar café",
+          "metaDescription": "Mejora tu preparación con estos tips esenciales.",
+          "metaImage": ""
+        }
+      },
+      {
+        "id": "tostion-media",
+        "slug": "tostion-media",
+        "status": "published",
+        "title": "Tostión media",
+        "excerpt": "Equilibrio perfecto entre aroma, acidez y cuerpo.",
+        "content": {
+          "type": "html",
+          "body": "<p>La tostión media resalta las notas naturales del café, ofreciendo una taza balanceada con buena acidez y dulzor. Es ideal para apreciar el origen del grano...</p>"
+        },
+        "featuredImage": {
+          "url": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_1200,c_limit/v1772672178/coffee_trgnjj.jpg",
+          "alt": "",
+          "caption": ""
+        },
+        "author": {
+          "name": "Denys Andrade",
+          "role": "Administradora de Empresas - Fundadora Flormorado Café",
+          "avatarUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_1200,c_limit/v1773696865/denys-andrade_nveokm.jpg"
+        },
+        "categories": ["tostión"],
+        "tags": ["tostión media", "perfil de sabor"],
+        "readingTimeMinutes": 4,
+        "publishedAt": "2026-04-01T09:00:00Z",
+        "updatedAt": "2026-04-01T09:00:00Z",
+        "seo": {
+          "metaTitle": "Tostión media en café",
+          "metaDescription": "Conoce las características y ventajas de la tostión media.",
+          "metaImage": ""
+        }
+      }
+    ]
+  }
+}

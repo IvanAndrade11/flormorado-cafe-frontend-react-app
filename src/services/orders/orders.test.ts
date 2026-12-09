@@ -26,7 +26,6 @@ const product = (overrides: Partial<ICoffeeProduct> = {}): ICoffeeProduct => ({
   productDescription: "",
   tags: [],
   category: "CAFÉ",
-  type: "origin",
   origin: "somondoco",
   ...overrides,
 });

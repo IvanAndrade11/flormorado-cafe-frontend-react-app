@@ -1,0 +1,33 @@
+// src/content/categories.json — categorías que sirven de entrada a la tienda.
+// Tipo: ICategory / ProductCategory, en src/types/configCat/index.ts.
+//
+// - name es la llave del filtro: al hacer clic en la tarjeta se guarda en Redux
+//   (session.categoryTitle) y se compara EXACTO contra el `category` de cada
+//   producto (mayúsculas y tildes incluidas). Por eso ambos usan el mismo tipo
+//   ProductCategory — renombrar una categoría implica tocar los dos archivos.
+// - "NUESTROS PRODUCTOS" no es una categoría de este archivo: es el valor
+//   inicial de session.categoryTitle y significa "mostrar todo".
+// - Hoy solo "CAFÉ" tiene productos; "SAGÚ" y "OTROS PRODUCTOS" llevan a una
+//   tienda vacía.
+// - Las imágenes ya traen las transformaciones de Cloudinary en la URL
+//   (w_300,h_300,c_fill,f_auto,q_auto); conservar ese segmento si se reemplazan.
+
+{
+  "categories": [
+    {
+      "id": "cafe", // key de React; no filtra ni entra en la URL
+      "name": "CAFÉ",
+      "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/w_300,h_300,c_fill,f_auto,q_auto/v1772672178/coffee_trgnjj.jpg"
+    },
+    {
+      "id": "sagu",
+      "name": "SAGÚ",
+      "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/w_300,h_300,c_fill,f_auto,q_auto/v1772672178/sagu_abbf0k.jpg"
+    },
+    {
+      "id": "otros",
+      "name": "OTROS PRODUCTOS",
+      "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/w_300,h_300,c_fill,f_auto,q_auto/v1772672178/metodos_nhmule.jpg"
+    }
+  ]
+}

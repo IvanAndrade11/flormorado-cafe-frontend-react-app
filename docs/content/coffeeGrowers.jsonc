@@ -1,0 +1,22 @@
+// src/content/coffeeGrowers.json — caficultores del carrusel infinito del
+// landing. Tipo: ICoffeeGrower, en src/types/configCat/index.ts.
+//
+// - Sin id: el carrusel usa el índice del array como key de React, porque
+//   duplica la lista para el efecto de scroll infinito ([...growers, ...growers]).
+// - El campo de imagen se llama `img`, no `imageUrl` como en los otros archivos.
+
+{
+  "growers": [
+    {
+      "name": "Carlos Andrade",
+      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773696873/carlos-andrade_frbxrx.jpg"
+    },
+    {
+      "name": "Irma Ortiz",
+      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773696868/irma-ortiz_hwea8b.jpg"
+    },
+    {
+      "...": "los demás caficultores tienen los mismos dos campos"
+    }
+  ]
+}
