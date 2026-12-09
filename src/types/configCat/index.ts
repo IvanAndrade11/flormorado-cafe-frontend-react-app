@@ -1,8 +1,9 @@
 export interface ICoffeeGrower {
-  id: string;
   name: string;
   img: string;
 }
+
+export type ProductCategory = "CAFÉ" | "SAGÚ" | "OTROS PRODUCTOS";
 
 export interface IFeatureFlags {
   testFlag: boolean;
@@ -14,7 +15,7 @@ export interface IFeatureFlags {
 
 export interface ICategory {
   id: string;
-  name: "CAFÉ" | "SAGÚ" | "OTROS PRODUCTOS";
+  name: ProductCategory;
   imageUrl: string;
 }
 
@@ -41,10 +42,7 @@ export interface ICoffeeProduct {
   };
   productDescription: string;
   tags: string[];
-  category: string;
-  // Ya no se lee: distinguía café de origen de café de especialidad, y todo
-  // el catálogo es de origen. El filtro de departamento sale de `ORIGINS`.
-  type: string;
+  category: ProductCategory;
   origin: string;
   quantity?: number;
 

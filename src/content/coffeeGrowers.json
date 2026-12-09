@@ -1,0 +1,24 @@
+{
+  "growers": [
+    {
+      "name": "Carlos Andrade",
+      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773696873/carlos-andrade_frbxrx.jpg"
+    },
+    {
+      "name": "Irma Ortiz",
+      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773696868/irma-ortiz_hwea8b.jpg"
+    },
+    {
+      "name": "Denys Andrade",
+      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773696865/denys-andrade_nveokm.jpg"
+    },
+    {
+      "name": "Doña Señora",
+      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773696866/donia-seniora_pnbqi2.jpg"
+    },
+    {
+      "name": "Vicente Andrade",
+      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773696865/ivan-andrade_kjonz2.jpg"
+    }
+  ]
+}

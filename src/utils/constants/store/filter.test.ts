@@ -21,7 +21,6 @@ const buildProduct = (
   productDescription: "",
   tags: [],
   category: "CAFÉ",
-  type: "origin",
   origin: "somondoco",
   ...overrides,
 });

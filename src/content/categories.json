@@ -1,0 +1,19 @@
+{
+  "categories": [
+    {
+      "id": "cafe",
+      "name": "CAFÉ",
+      "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/w_300,h_300,c_fill,f_auto,q_auto/v1772672178/coffee_trgnjj.jpg"
+    },
+    {
+      "id": "sagu",
+      "name": "SAGÚ",
+      "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/w_300,h_300,c_fill,f_auto,q_auto/v1772672178/sagu_abbf0k.jpg"
+    },
+    {
+      "id": "otros",
+      "name": "OTROS PRODUCTOS",
+      "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/w_300,h_300,c_fill,f_auto,q_auto/v1772672178/metodos_nhmule.jpg"
+    }
+  ]
+}
