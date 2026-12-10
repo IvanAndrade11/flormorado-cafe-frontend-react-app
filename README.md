@@ -70,7 +70,7 @@ src/
 ├── app/              → Configuración de la aplicación (router, providers, Redux store)
 ├── assets/           → Recursos estáticos (imágenes, íconos, fuentes, videos)
 ├── components/       → Componentes reutilizables organizados por capa
-│   ├── common/       → Componentes genéricos (Loader, ScrollToTop, Toast, Turnstile)
+│   ├── common/       → Componentes genéricos (Loader, Toast, Turnstile)
 │   ├── layout/       → Estructura de página (Navbar, NavbarStore, Footer)
 │   ├── section/      → Secciones de contenido (Banner, Carruseles)
 │   └── ui/           → Componentes de interfaz (Cards, Product, ShoppingCart, etc.)
@@ -230,7 +230,7 @@ flormorado-cafe-frontend-react-app/
 │   │   └── videos/             # Videos para banners y secciones
 │   │
 │   ├── components/
-│   │   ├── common/             # Loader, ScrollToTop, Toast, Turnstile
+│   │   ├── common/             # Loader, Toast, Turnstile
 │   │   ├── layout/             # Navbar, NavbarStore, Footer
 │   │   ├── section/            # Banner, CategoryCarousel, InfiniteCarousel, ProductCarousel
 │   │   └── ui/                 # CarouselMessage, CategoryCard, Product, ShoppingCart,
