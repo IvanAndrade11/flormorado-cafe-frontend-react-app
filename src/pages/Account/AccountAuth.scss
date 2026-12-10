@@ -1,0 +1,38 @@
+@use "@/styles/globals.scss" as *;
+
+.fmc-account-auth {
+  max-width: 480px;
+  margin: 3rem auto 4rem;
+
+  &__surface {
+    background: $fm-surface-card;
+    border-radius: $fm-radius-md;
+    box-shadow: $fm-shadow-md;
+    padding: 2rem;
+  }
+
+  &__title {
+    color: $principal-purple;
+    margin-bottom: 0.5rem;
+  }
+
+  &__lead {
+    color: $principal-beige-oscuro;
+    margin-bottom: 1.5rem;
+  }
+
+  &__code-input {
+    font-size: 1.75rem;
+    letter-spacing: 0.5rem;
+    text-align: center;
+  }
+
+  &__link-button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: $principal-purple;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}

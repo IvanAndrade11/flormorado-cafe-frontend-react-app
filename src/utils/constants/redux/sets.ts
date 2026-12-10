@@ -3,6 +3,7 @@ import { mainSlice } from "@/app/providers/redux/reducer";
 import store from "@/app/providers/redux/store";
 import { ICoffeeProduct, IFeatureFlags } from "@/types/configCat";
 import { CategoryTitle } from "@/types/store";
+import { IAccountSession } from "@/types/account";
 
 const createSetter = <T>(action: ActionCreatorWithPayload<T>) => {
   return (value: T) => store.dispatch(action(value));
@@ -25,4 +26,7 @@ export const setToast = createSetter<{
 }>(mainSlice.actions.setToast);
 export const setCart = createSetter<ICoffeeProduct[]>(
   mainSlice.actions.setCart,
+);
+export const setAccountSession = createSetter<IAccountSession | null>(
+  mainSlice.actions.setAccountSession,
 );

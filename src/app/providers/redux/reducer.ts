@@ -2,6 +2,7 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { initialState } from "@/utils/constants";
 import { ICoffeeProduct, IFeatureFlags } from "@/types/configCat";
 import { CategoryTitle } from "@/types/store";
+import { IAccountSession } from "@/types/account";
 
 export const mainSlice = createSlice({
   name: "main",
@@ -40,6 +41,13 @@ export const mainSlice = createSlice({
     },
     setCart: (state, action) => {
       state.session.cart = action.payload;
+    },
+    // null cierra la sesión: el checkout vuelve a ser puramente de invitado.
+    setAccountSession: (
+      state,
+      action: PayloadAction<IAccountSession | null>,
+    ) => {
+      state.session.account = action.payload;
     },
     restartFlow: () => ({ ...initialState }),
   },

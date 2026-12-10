@@ -13,6 +13,8 @@ export const URLS = {
   terms: "/terminos-y-condiciones",
   privacy: "/politica-de-datos",
   panel: "/panel",
+  accountAuth: "/cuenta/ingresar",
+  accountOrders: "/cuenta/pedidos",
 };
 
 // El inicio abre con un video a todo el ancho: ahí el navbar se superpone y va
@@ -89,5 +91,10 @@ export const NAVBAR_MENU_ITEMS: NavbarMenuItem[] = [
     url: URLS.blog,
     dropdown: true,
     subItems: [],
+  },
+  {
+    id: "account",
+    title: "Mi cuenta",
+    url: URLS.accountAuth,
   },
 ];
