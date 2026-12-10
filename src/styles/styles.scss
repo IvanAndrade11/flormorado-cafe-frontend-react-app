@@ -153,15 +153,6 @@ html {
   color: $fm-text-body;
 }
 
-#root {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  min-height: 100dvh;
-
-  background-color: $fm-surface-page;
-}
-
 .fm-container {
   position: relative;
   width: 100%;
@@ -170,6 +161,11 @@ html {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+
+  // Antes era el lienzo de `#root`: con Astro ya no hay ningún elemento con
+  // ese id (`BaseLayout.astro` monta este div directo bajo `<body>`), así que
+  // esa regla quedaba muerta y el fondo se iba al blanco por defecto.
+  background-color: $fm-surface-page;
 
   // Sin `overflow`: cualquier valor distinto de `visible` convierte esto en
   // contenedor de recorte y deja los `position: sticky` de dentro —el navbar,
