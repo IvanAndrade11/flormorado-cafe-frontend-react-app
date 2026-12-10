@@ -253,9 +253,10 @@ flormorado-cafe-frontend-react-app/
 │   │   │   └── BlogPost/       # Artículo individual (con sanitización DOMPurify)
 │   │   ├── Checkout/           # Flujo de checkout (contacto → entrega → pago)
 │   │   ├── Terms/              # Términos y condiciones (contenido de ejemplo)
+│   │   ├── Account/            # Cuenta de cliente: inicio de sesión/registro por código y pedidos
 │   │   └── Panel/              # Panel de control (pedidos, clientes, mensajes de contacto)
 │   │
-│   ├── services/               # Integraciones externas (orders: envío de pedidos; contact: envío de mensajes; admin: API del panel)
+│   ├── services/               # Integraciones externas (orders: envío de pedidos; contact: envío de mensajes; admin: API del panel; account: cuentas de cliente)
 │   │
 │   ├── styles/
 │   │   ├── globals.scss        # Variables SCSS (colores, gradientes, tipografía)
@@ -313,6 +314,8 @@ flormorado-cafe-frontend-react-app/
 | `/terminos-y-condiciones` | Terms           | Términos y condiciones de venta (Ley 1480 de 2011) |
 | `/politica-de-datos` | Privacy         | Política de tratamiento de datos personales (Ley 1581 de 2012) |
 | `/panel`                | Panel             | Panel de control (pedidos, clientes, mensajes de contacto), protegido por clave |
+| `/cuenta/ingresar`      | AccountAuth       | Inicio de sesión o registro de cuenta de cliente con código de 6 dígitos al correo |
+| `/cuenta/pedidos`       | OrderHistory      | Historial de pedidos de la cuenta, con cierre de sesión |
 
 > **Nota:** Al usar HashRouter, las rutas en producción se acceden como `https://flormoradocafe.com/#/tienda`. Cada página se carga de forma diferida (`React.lazy`), en su propio chunk de JavaScript.
 
