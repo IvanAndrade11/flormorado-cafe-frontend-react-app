@@ -1,0 +1,1 @@
+import{r as e,t}from"./react.BAhk1FSU.js";import{a as n,o as r}from"./ThemeProvider.cDdPkvze.js";var i=e(t()),a=e(n()),o=r(),s=(e=>i.forwardRef((t,n)=>(0,o.jsx)(`div`,{...t,ref:n,className:(0,a.default)(t.className,e)})));export{s as t};

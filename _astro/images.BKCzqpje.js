@@ -1,0 +1,1 @@
+var e={LogoNombre:`/_astro/logo-nombre.BIYlf_Kr.png`,LogoLoading:`/_astro/logo-loading.77wz_G-m.gif`,LogoLoading1:`/_astro/logo-loading1.BtJ-gZVA.gif`,BreBQr:`/_astro/breb-qr.BYN1DYgd.png`};export{e as t};

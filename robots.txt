@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /checkout
+Disallow: /panel
+
+Sitemap: https://flormoradocafe.com/sitemap-index.xml

@@ -1,0 +1,1 @@
+import{t as e}from"./react.BAhk1FSU.js";import{t}from"./Card.B3DU4Np3.js";import{o as n}from"./ThemeProvider.cDdPkvze.js";e();var r=n(),i=({title:e,bold:n})=>(0,r.jsx)(t,{className:`title-component`,children:n?(0,r.jsx)(`h1`,{style:{fontWeight:`bold`},children:e}):(0,r.jsx)(`h1`,{children:e})});export{i as t};
