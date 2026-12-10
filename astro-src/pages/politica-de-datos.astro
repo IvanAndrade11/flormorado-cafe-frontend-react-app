@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PrivacyIsland } from "../components/PrivacyIsland";
+
+const pathname = Astro.url.pathname;
+---
+
+<BaseLayout
+  title="Política de tratamiento de datos | Flormorado Café"
+  description="Cómo Flormorado Café recoge, usa y protege tus datos personales, conforme a la Ley 1581 de 2012."
+>
+  <PrivacyIsland pathname={pathname} />
+</BaseLayout>

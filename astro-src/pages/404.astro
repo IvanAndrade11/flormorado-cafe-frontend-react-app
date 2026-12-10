@@ -1,0 +1,20 @@
+---
+// FMC-0046 (Fase 8): con HashRouter, cualquier ruta era siempre "/" para el
+// servidor de GitHub Pages — el catch-all de React Router nunca se traducía
+// en un 404 real. Con rutas de verdad, sí hace falta uno; GitHub Pages sirve
+// este archivo como 404.html para cualquier ruta que no exista.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { URLS } from "@/utils/constants";
+---
+
+<BaseLayout
+  title="Página no encontrada | Flormorado Café"
+  description="La página que buscas no existe o cambió de dirección."
+  noindex
+>
+  <main class="fmc-404 py-5 text-center">
+    <h1>Página no encontrada</h1>
+    <p>La página que buscas no existe o cambió de dirección.</p>
+    <a href={URLS.home}>Volver al inicio</a>
+  </main>
+</BaseLayout>

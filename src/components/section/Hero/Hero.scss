@@ -61,7 +61,11 @@
     margin: 0;
   }
 
-  &__wordmark {
+  // Encadenado con `.fmc-wordmark` (no `&__wordmark` solo) para ganarle en
+  // especificidad a `font-size: 2rem` de Wordmark.scss sin depender de qué
+  // hoja de estilos cargue después: con Vite ese orden ya no es el de webpack,
+  // y con la misma especificidad el texto se quedaba en el tamaño por defecto.
+  &__wordmark.fmc-wordmark {
     font-size: 4.5rem;
 
     @media screen and (max-width: 768px) {

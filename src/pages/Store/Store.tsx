@@ -16,7 +16,8 @@ import { useAppSelector } from "@/app/providers/redux";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 
 export const Store: React.FC = () => {
-  const { ref, revealClassName } = useRevealOnScroll<HTMLDivElement>();
+  const { ref, revealClassName, suppressHydrationWarning } =
+    useRevealOnScroll<HTMLDivElement>();
 
   const [orderId, setOrderId] = useState<OrderId>("older");
   const [selected, setSelected] =
@@ -107,7 +108,11 @@ export const Store: React.FC = () => {
           {visibleProducts.length > 0 ? (
             <Row>
               <Col>
-                <div ref={ref} className={revealClassName}>
+                <div
+                  ref={ref}
+                  className={revealClassName}
+                  suppressHydrationWarning={suppressHydrationWarning}
+                >
                   <Row xs={1} sm={2} md={2} lg={3} xl={4} className="g-4">
                     {visibleProducts.map((item, index) => (
                       <Col key={item.id} data-fm-delay={(index % 3) + 1}>

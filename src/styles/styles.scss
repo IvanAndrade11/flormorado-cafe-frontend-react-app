@@ -73,8 +73,9 @@
 }
 
 // Una sola línea compensa todas las anclas del sitio: la honran tanto el
-// `scrollIntoView` de `ScrollToTop` como el de `scrollToSection`, así que no
-// hace falta sembrar `scroll-margin-top` sección por sección.
+// salto nativo del navegador a una ruta#id como el `scrollIntoView` de
+// `scrollToSection`, así que no hace falta sembrar `scroll-margin-top`
+// sección por sección.
 html {
   scroll-padding-top: calc(var(--fm-header-h) + 1rem);
 }

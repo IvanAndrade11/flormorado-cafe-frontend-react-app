@@ -1,35 +1,34 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 /**
  * Responde a una media query desde JavaScript, para lo que el CSS no puede
  * decidir solo: si un video arranca, o si se pinta el menú de escritorio.
  *
- * El valor inicial se calcula al montar y después solo cambia desde el evento
- * `change`. Volver a leerlo dentro del efecto sería escribir estado de forma
- * síncrona en el cuerpo del efecto, que es justo lo que prohíbe la regla
- * `set-state-in-effect`; como la consulta no cambia en vida del componente, no
- * hace falta.
- *
- * Sin `matchMedia` (jsdom) devuelve `false`, así que quien lo use tiene que
- * tratar ese caso como el comportamiento normal, no como la excepción.
+ * `useSyncExternalStore`, no `useState`+efecto: con Astro, este componente se
+ * puede renderizar primero en el servidor (sin `matchMedia` real, ver el talón
+ * de `astro.config.mjs`) y después hidratarse en el navegador real. Leer
+ * `matchMedia` una sola vez al montar —como hacía esta función antes de
+ * FMC-0046— deja clavado el valor del servidor: React detecta el
+ * desajuste entre lo que pintó el servidor y lo que pintaría el cliente, pero
+ * para un atributo como el `src` de un `<video>` no lo corrige ("this won't
+ * be patched up"), así que en el celular se quedaba con el video de
+ * escritorio. `getServerSnapshot` le da al servidor el mismo valor seguro de
+ * siempre (`false`, como cuando no existe `matchMedia`), y ya en el
+ * navegador, tras hidratar, `getSnapshot` fuerza una re-sincronización real
+ * con el valor del dispositivo — un cambio de estado de verdad, no un parche
+ * de hidratación, así que sí dispara el remonte del `<video>`.
  */
 export const useMediaQuery = (query: string): boolean => {
-  const [matches, setMatches] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      typeof window.matchMedia === "function" &&
-      window.matchMedia(query).matches,
-  );
+  const getSnapshot = () =>
+    typeof window.matchMedia === "function" && window.matchMedia(query).matches;
 
-  useEffect(() => {
-    if (typeof window.matchMedia !== "function") return;
+  const subscribe = (onStoreChange: () => void) => {
+    if (typeof window.matchMedia !== "function") return () => {};
 
     const list = window.matchMedia(query);
-    const onChange = (event: MediaQueryListEvent) => setMatches(event.matches);
+    list.addEventListener("change", onStoreChange);
+    return () => list.removeEventListener("change", onStoreChange);
+  };
 
-    list.addEventListener("change", onChange);
-    return () => list.removeEventListener("change", onChange);
-  }, [query]);
-
-  return matches;
+  return useSyncExternalStore(subscribe, getSnapshot, () => false);
 };

@@ -11,7 +11,8 @@ import { useAppSelector } from "@/app/providers/redux";
 export const Categories: React.FC = () => {
   const { storeCategories } = useAppSelector((state) => state.main.flags);
 
-  const { ref, revealClassName } = useRevealOnScroll<HTMLDivElement>();
+  const { ref, revealClassName, suppressHydrationWarning } =
+    useRevealOnScroll<HTMLDivElement>();
 
   const categoriesList = useMemo<ICategory[]>(() => {
     if (!storeCategories) return [];
@@ -32,7 +33,11 @@ export const Categories: React.FC = () => {
         <div className="container">
           <Title title="CATEGORIAS" />
 
-          <div ref={ref} className={revealClassName}>
+          <div
+            ref={ref}
+            className={revealClassName}
+            suppressHydrationWarning={suppressHydrationWarning}
+          >
             <Row xs={1} sm={2} lg={3} className="g-4 mt-2 mb-5">
               {categoriesList.map((item: ICategory, index: number) => (
                 <Col key={item.id} data-fm-delay={(index % 3) + 1}>

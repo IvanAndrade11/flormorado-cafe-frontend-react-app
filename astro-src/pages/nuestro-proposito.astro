@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PurposeIsland } from "../components/PurposeIsland";
+import { PURPOSE_LEAD, PURPOSE_LEAD_IMAGE } from "@/utils/constants";
+
+const pathname = Astro.url.pathname;
+---
+
+<BaseLayout
+  title="Nuestro propósito | Flormorado Café"
+  description={PURPOSE_LEAD}
+  ogImage={PURPOSE_LEAD_IMAGE.src}
+>
+  <PurposeIsland pathname={pathname} />
+</BaseLayout>

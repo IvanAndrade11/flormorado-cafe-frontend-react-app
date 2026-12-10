@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { BlogPostIsland } from "../../components/BlogPostIsland";
+import blogData from "@/content/blog.json";
+import type { IBlogEntry } from "@/types/configCat";
+
+export function getStaticPaths() {
+  const entries = blogData.blogFlormorado.entries as IBlogEntry[];
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as { entry: IBlogEntry };
+const pathname = Astro.url.pathname;
+const title = entry.seo?.metaTitle || entry.title;
+const description = entry.seo?.metaDescription || entry.excerpt;
+const ogImage = entry.seo?.metaImage || entry.featuredImage?.url;
+---
+
+<BaseLayout title={title} description={description} ogImage={ogImage}>
+  <BlogPostIsland pathname={pathname} />
+</BaseLayout>

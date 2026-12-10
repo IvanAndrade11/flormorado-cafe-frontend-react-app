@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { ContactIsland } from "../components/ContactIsland";
+
+const pathname = Astro.url.pathname;
+---
+
+<BaseLayout
+  title="Contacto | Flormorado Café"
+  description="Escríbenos para preguntas sobre tus pedidos, nuestros productos o alianzas con Flormorado Café."
+>
+  <ContactIsland client:load pathname={pathname} />
+</BaseLayout>

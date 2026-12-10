@@ -15,13 +15,15 @@ import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
  * prometería una precisión que el catálogo no tiene.
  */
 export const ProductOrigin: React.FC<{ origin: IOrigin }> = ({ origin }) => {
-  const { ref, revealClassName } = useRevealOnScroll<HTMLElement>();
+  const { ref, revealClassName, suppressHydrationWarning } =
+    useRevealOnScroll<HTMLElement>();
 
   return (
     <section
       id="origen"
       ref={ref}
       className={`fmc-product-origin ${revealClassName}`}
+      suppressHydrationWarning={suppressHydrationWarning}
     >
       <p className="fmc-product-origin__eyebrow">
         {origin.town} · {origin.department}

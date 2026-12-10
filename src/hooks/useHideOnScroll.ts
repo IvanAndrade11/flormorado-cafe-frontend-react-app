@@ -24,8 +24,9 @@ export interface IScrollState {
  * El estado se escribe desde el callback del scroll y nunca en el cuerpo del
  * efecto, que es lo que prohíbe `react-hooks/set-state-in-effect`.
  *
- * No hace falta reaccionar al cambio de ruta: `ScrollToTop` sube la página en
- * cada navegación y ese movimiento hacia arriba ya muestra la barra.
+ * No hace falta reaccionar al cambio de ruta aquí: cada navegación es una
+ * carga de página real (ver `StaticRouter.tsx` en `astro-src/`), así que el
+ * componente vuelve a montar desde cero con la página ya arriba.
  *
  * La posición se mide contra `clientHeight` y acotada al documento. Antes se
  * descartaba toda lectura que diera "al final", y esa cuenta usaba

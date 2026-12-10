@@ -15,7 +15,8 @@ const CARD_WIDTH = 276;
 export const InfiniteCarousel: React.FC = () => {
   const { coffeeGrowers } = useAppSelector((state) => state.main.flags);
 
-  const { ref, revealClassName } = useRevealOnScroll<HTMLElement>();
+  const { ref, revealClassName, suppressHydrationWarning } =
+    useRevealOnScroll<HTMLElement>();
 
   const growers = useMemo<ICoffeeGrower[]>(() => {
     if (!coffeeGrowers) return [];
@@ -36,7 +37,12 @@ export const InfiniteCarousel: React.FC = () => {
   const track = [...growers, ...growers];
 
   return (
-    <section id="infinite-carousel" ref={ref} className={revealClassName}>
+    <section
+      id="infinite-carousel"
+      ref={ref}
+      className={revealClassName}
+      suppressHydrationWarning={suppressHydrationWarning}
+    >
       <div className="fmc-growers">
         <h2 className="fmc-growers__title">
           Conoce nuestros caficultores aliados

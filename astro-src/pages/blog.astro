@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { BlogIsland } from "../components/BlogIsland";
+
+const pathname = Astro.url.pathname;
+---
+
+<BaseLayout
+  title="Blog | Flormorado Café"
+  description="Historias de origen, café y sagú colombiano, directo de Flormorado Café."
+>
+  <BlogIsland client:load pathname={pathname} />
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { LandingIsland } from "../components/LandingIsland";
+import { HERO_MEDIA } from "@/utils/constants/media/hero";
+
+const pathname = Astro.url.pathname;
+---
+
+<BaseLayout
+  title="Flormorado Café | Café de origen colombiano"
+  description="Café de origen de Boyacá, Caldas y Tolima y harina de sagú, directo del caficultor a tu taza."
+  ogImage={HERO_MEDIA.landscape.poster}
+>
+  <LandingIsland client:load pathname={pathname} />
+</BaseLayout>
