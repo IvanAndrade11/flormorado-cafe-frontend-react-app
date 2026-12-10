@@ -1,3 +1,4 @@
+@use "sass:color";
 @use "@/styles/globals.scss" as *;
 
 .blog-page {
@@ -111,7 +112,7 @@
       }
 
       &:hover {
-        color: darken(#6d2649, 10%); // darkened purple
+        color: color.adjust(#6d2649, $lightness: -10%); // darkened purple
       }
     }
   }
