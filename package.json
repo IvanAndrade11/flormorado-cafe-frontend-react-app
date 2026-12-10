@@ -9,8 +9,8 @@
   "scripts": {
     "start": "astro dev",
     "build": "astro build",
-    "predeploy": "npm run build && echo flormoradocafe.com > dist/CNAME",
-    "deploy": "gh-pages -d dist",
+    "predeploy": "npm run build && echo flormoradocafe.com > dist/CNAME && touch dist/.nojekyll",
+    "deploy": "gh-pages -d dist --dotfiles",
     "prettier": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,css,scss,md}\" \"astro-src/**/*.{ts,tsx,astro}\"",
     "prettier:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,json,css,scss,md}\" \"astro-src/**/*.{ts,tsx,astro}\"",
     "lint": "eslint \"src/**/*.{ts,tsx}\" \"astro-src/**/*.{ts,tsx}\"",
