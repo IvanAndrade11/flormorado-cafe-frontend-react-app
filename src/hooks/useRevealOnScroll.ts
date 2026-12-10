@@ -16,6 +16,14 @@ const ROOT_MARGIN = "0px 0px -10% 0px";
  * esperando un observador que no va a llegar. Es también lo que hace que las
  * pruebas encuentren el texto sin tener que simular nada.
  *
+ * Con Astro, ese mismo "no hay `IntersectionObserver`" también es cierto en
+ * build time (Node, ver `astro.config.mjs`), así que el HTML estático nace
+ * revelado — y eso es lo correcto: un crawler no hace scroll, y una sección en
+ * `opacity: 0` sería invisible para SEO. El navegador real que hidrata esa
+ * página sí tiene `IntersectionObserver` y calcula lo contrario a propósito,
+ * para que la animación tenga algo que revelar; de ahí el
+ * `suppressHydrationWarning` que se devuelve más abajo, no un desajuste real.
+ *
  * Deja de observar al revelar —el efecto se limpia solo al cambiar `revealed`—
  * así que al volver a subir la sección no se re-anima, que cansa enseguida.
  *
@@ -76,5 +84,8 @@ export const useRevealOnScroll = <T extends HTMLElement>() => {
   return {
     ref: setElement,
     revealClassName: `fm-reveal${revealed ? " fm-reveal--in" : ""}`,
+    // Ver la nota de arriba: el HTML estático y el primer render del cliente
+    // difieren a propósito, así que no es el desajuste que React cree que es.
+    suppressHydrationWarning: true,
   };
 };

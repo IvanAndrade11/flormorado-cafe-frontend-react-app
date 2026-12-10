@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { TermsIsland } from "../components/TermsIsland";
+
+const pathname = Astro.url.pathname;
+---
+
+<BaseLayout
+  title="Términos y condiciones | Flormorado Café"
+  description="Condiciones de compra de Flormorado Café: precios, envío, medios de pago, entrega, retracto y garantía."
+>
+  <TermsIsland pathname={pathname} />
+</BaseLayout>

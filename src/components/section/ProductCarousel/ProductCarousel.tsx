@@ -14,7 +14,8 @@ import { useAppSelector } from "@/app/providers/redux";
 export const ProductCarousel: React.FC = () => {
   const navigate = useNavigate();
 
-  const { ref, revealClassName } = useRevealOnScroll<HTMLElement>();
+  const { ref, revealClassName, suppressHydrationWarning } =
+    useRevealOnScroll<HTMLElement>();
 
   const { storeProducts } = useAppSelector((state) => state.main.flags);
 
@@ -36,7 +37,12 @@ export const ProductCarousel: React.FC = () => {
   };
 
   return (
-    <section id="product-carousel" ref={ref} className={revealClassName}>
+    <section
+      id="product-carousel"
+      ref={ref}
+      className={revealClassName}
+      suppressHydrationWarning={suppressHydrationWarning}
+    >
       <div className="fmc-carousel-product-section">
         <Container>
           <div className="fmc-section-head">

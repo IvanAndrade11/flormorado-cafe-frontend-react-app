@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Origins } from "@/pages/Origins";
+import { ORIGINS_SECTIONS, ORIGINS_SHARE_IMAGE } from "@/utils/constants";
+---
+
+<BaseLayout
+  title="Orígenes | Flormorado Café"
+  description={ORIGINS_SECTIONS[0].paragraphs[0]}
+  ogImage={ORIGINS_SHARE_IMAGE}
+>
+  <Origins client:load />
+</BaseLayout>

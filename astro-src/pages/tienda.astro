@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { StoreIsland } from "../components/StoreIsland";
+
+const pathname = Astro.url.pathname;
+---
+
+<BaseLayout
+  title="Tienda | Flormorado Café"
+  description="Café de origen de Boyacá, Caldas y Tolima y harina de sagú, en grano o molido, directo del caficultor a tu puerta."
+>
+  <StoreIsland client:only="react" pathname={pathname} />
+</BaseLayout>

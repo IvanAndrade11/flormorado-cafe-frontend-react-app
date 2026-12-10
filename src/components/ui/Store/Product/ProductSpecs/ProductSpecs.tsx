@@ -18,7 +18,8 @@ import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 export const ProductSpecs: React.FC<{ product: ICoffeeProduct }> = ({
   product,
 }) => {
-  const { ref, revealClassName } = useRevealOnScroll<HTMLElement>();
+  const { ref, revealClassName, suppressHydrationWarning } =
+    useRevealOnScroll<HTMLElement>();
 
   const journey = getProductJourney(product);
   const description = product.productDescription?.trim();
@@ -29,6 +30,7 @@ export const ProductSpecs: React.FC<{ product: ICoffeeProduct }> = ({
       id="ficha-tecnica"
       ref={ref}
       className={`fmc-product-specs ${revealClassName}`}
+      suppressHydrationWarning={suppressHydrationWarning}
     >
       <h2>El recorrido del grano</h2>
       <p className="fmc-product-specs__lead">

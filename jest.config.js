@@ -4,7 +4,7 @@ module.exports = {
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
   moduleNameMapper: {
     "\\.(scss|sass|css)$": "identity-obj-proxy",
-    "\\.(png|jpe?g|gif|svg|webp|mp4|webm|ogg|ogv|mov|woff2?|eot|ttf|otf)$":
+    "\\.(png|jpe?g|gif|svg|webp|mp4|webm|ogg|ogv|mov|woff2?|eot|ttf|otf)(\\?.*)?$":
       "<rootDir>/src/__mocks__/fileMock.js",
     "^@/(.*)$": "<rootDir>/src/$1",
     "^@components/(.*)$": "<rootDir>/src/components/$1",

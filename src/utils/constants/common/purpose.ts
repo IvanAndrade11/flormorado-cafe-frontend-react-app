@@ -1,9 +1,9 @@
 import { IStoryImage, IStorySection } from "@/types/components";
 
 // Fuera de `media/images.ts`: el pie usa ese objeto y las ataría al chunk inicial.
-import CoffeePlantFloweringBeeRight from "@/assets/images/illustrations/plants/coffee-plant-flowering-bee-right.svg";
-import OpenHandsRoastedBeans from "@/assets/images/illustrations/others/open-hands-roasted-beans.svg";
-import WomanCherryBasket from "@/assets/images/illustrations/peasants/woman-cherry-basket.svg";
+import CoffeePlantFloweringBeeRight from "@/assets/images/illustrations/plants/coffee-plant-flowering-bee-right.svg?url";
+import OpenHandsRoastedBeans from "@/assets/images/illustrations/others/open-hands-roasted-beans.svg?url";
+import WomanCherryBasket from "@/assets/images/illustrations/peasants/woman-cherry-basket.svg?url";
 
 // La única foto del sitio se sirve desde Cloudinary, como el video de la
 // portada: el original mide 4032x3024 y pesa 4,5 MB para una caja de 350 px.

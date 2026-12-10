@@ -1,0 +1,57 @@
+---
+// FMC-0046: layout compartido de Fase 4 — estilos globales, metadata estática
+// por página (reemplaza a useDocumentMeta para lo que un crawler sin JS
+// necesita ver) y las dos islas de Fase 3 a los lados del contenido.
+import "@fontsource/source-sans-3";
+import "@fontsource/source-sans-3/700.css";
+import "@fontsource/source-sans-3/400-italic.css";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "@/styles/styles.scss";
+
+import { NavbarIsland } from "../components/NavbarIsland";
+import { ChromeFooterIsland } from "../components/ChromeFooterIsland";
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const { title, description, ogImage, noindex } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta
+      name="google-site-verification"
+      content="faUAkpozm1w3Z69L6gmz72_3CEhKabODkeKBBCL5ZVQ"
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && (
+      <script
+        is:inline
+        type="module"
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "86c83a74b93e422b8d552cef50a2e66f"}'
+      />
+    )}
+  </head>
+  <body>
+    <div class="fm-container">
+      <NavbarIsland client:only="react" pathname={pathname} />
+      <slot />
+      <ChromeFooterIsland client:only="react" pathname={pathname} />
+    </div>
+  </body>
+</html>

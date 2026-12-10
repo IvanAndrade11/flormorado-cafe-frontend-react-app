@@ -13,7 +13,8 @@ import { useAppSelector } from "@/app/providers/redux";
 export const CategoryCarousel: React.FC = () => {
   const { storeCategories } = useAppSelector((state) => state.main.flags);
 
-  const { ref, revealClassName } = useRevealOnScroll<HTMLElement>();
+  const { ref, revealClassName, suppressHydrationWarning } =
+    useRevealOnScroll<HTMLElement>();
 
   // Por media query y no por user agent: lo que decide si las tres caben una
   // al lado de otra es el ancho de la ventana, no el aparato.
@@ -32,7 +33,12 @@ export const CategoryCarousel: React.FC = () => {
   }, [storeCategories]);
 
   return (
-    <section id="category-carousel" ref={ref} className={revealClassName}>
+    <section
+      id="category-carousel"
+      ref={ref}
+      className={revealClassName}
+      suppressHydrationWarning={suppressHydrationWarning}
+    >
       <div className="fmc-carousel-category-section">
         <Container>
           <div className="fmc-section-head">

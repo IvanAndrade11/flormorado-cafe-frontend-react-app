@@ -87,13 +87,15 @@ const StorySection: React.FC<{
   section: IStorySection;
   reverse: boolean;
 }> = ({ section, reverse }) => {
-  const { ref, revealClassName } = useRevealOnScroll<HTMLElement>();
+  const { ref, revealClassName, suppressHydrationWarning } =
+    useRevealOnScroll<HTMLElement>();
 
   return (
     <section
       ref={ref}
       id={section.id}
       className={`fmc-story-section${reverse ? " fmc-story-section--reverse" : ""} ${revealClassName}`}
+      suppressHydrationWarning={suppressHydrationWarning}
     >
       {section.image ? (
         <Row className="fmc-story-section__row align-items-center g-4 g-lg-5">
@@ -177,10 +179,15 @@ export const StoryCta: React.FC<{
   text: string;
   children: React.ReactNode;
 }> = ({ title, text, children }) => {
-  const { ref, revealClassName } = useRevealOnScroll<HTMLElement>();
+  const { ref, revealClassName, suppressHydrationWarning } =
+    useRevealOnScroll<HTMLElement>();
 
   return (
-    <section ref={ref} className={`fmc-story-cta ${revealClassName}`}>
+    <section
+      ref={ref}
+      className={`fmc-story-cta ${revealClassName}`}
+      suppressHydrationWarning={suppressHydrationWarning}
+    >
       <h2>{title}</h2>
       <p>{text}</p>
       <div className="fmc-story-cta__actions">{children}</div>

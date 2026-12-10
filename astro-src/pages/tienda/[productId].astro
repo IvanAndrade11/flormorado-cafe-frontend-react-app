@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { ProductDetailIsland } from "../../components/ProductDetailIsland";
+import productsData from "@/content/products.json";
+import { getProductOrigin } from "@/utils/constants";
+import type { ICoffeeProduct } from "@/types/configCat";
+
+export function getStaticPaths() {
+  const products = productsData.products as ICoffeeProduct[];
+  return products.map((product) => ({
+    params: { productId: product.id },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props as { product: ICoffeeProduct };
+const pathname = Astro.url.pathname;
+const origin = getProductOrigin(product);
+
+// Misma lógica que el useDocumentMeta de ProductDetail.tsx (FMC-0046).
+const title = `${product.name} | Flormorado Café`;
+const description =
+  product.shortDescription?.replace(/\s*\n+\s*/g, " · ").trim() ||
+  origin?.headline;
+---
+
+<BaseLayout title={title} description={description} ogImage={product.imageUrl}>
+  <ProductDetailIsland client:load pathname={pathname} />
+</BaseLayout>

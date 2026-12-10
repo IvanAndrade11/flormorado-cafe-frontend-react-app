@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Panel } from "@/pages/Panel";
+---
+
+<BaseLayout
+  title="Panel | Flormorado Café"
+  description="Panel administrativo de Flormorado Café."
+  noindex
+>
+  <Panel client:only="react" />
+</BaseLayout>

@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { CategoriesIsland } from "../../components/CategoriesIsland";
+
+const pathname = Astro.url.pathname;
+---
+
+<BaseLayout
+  title="Categorías | Flormorado Café"
+  description="Explora el café de Flormorado por categoría."
+>
+  <CategoriesIsland client:load pathname={pathname} />
+</BaseLayout>

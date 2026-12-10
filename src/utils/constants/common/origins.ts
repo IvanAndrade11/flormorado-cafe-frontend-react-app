@@ -1,7 +1,7 @@
 import { IOrigin, IStoryImage, IStorySection } from "@/types/components";
 
 // Fuera de `media/images.ts`: el pie usa ese objeto y la ataría al chunk inicial.
-import CoffeePlantHarvestingRight from "@/assets/images/illustrations/plants/coffee-plant-harvesting-right.svg";
+import CoffeePlantHarvestingRight from "@/assets/images/illustrations/plants/coffee-plant-harvesting-right.svg?url";
 
 export const ORIGINS_LEAD = "El alma de nuestra tierra en tu taza";
 

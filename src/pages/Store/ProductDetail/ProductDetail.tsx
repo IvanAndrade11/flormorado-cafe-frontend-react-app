@@ -28,7 +28,11 @@ export const ProductDetail = () => {
   const { productId } = useParams();
   const { storeProducts } = useAppSelector((state) => state.main.flags);
 
-  const { ref: relatedRef, revealClassName } = useRevealOnScroll<HTMLElement>();
+  const {
+    ref: relatedRef,
+    revealClassName,
+    suppressHydrationWarning,
+  } = useRevealOnScroll<HTMLElement>();
 
   const products = useMemo<ICoffeeProduct[]>(() => {
     if (!storeProducts) return [];
@@ -111,6 +115,7 @@ export const ProductDetail = () => {
           id="otros-cafes"
           ref={relatedRef}
           className={`fmc-product-related ${revealClassName}`}
+          suppressHydrationWarning={suppressHydrationWarning}
         >
           <div className="fmc-section-head">
             <h2>Otros cafés</h2>

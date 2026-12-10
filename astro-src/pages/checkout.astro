@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CheckoutIsland } from "../components/CheckoutIsland";
+
+const pathname = Astro.url.pathname;
+---
+
+<BaseLayout
+  title="Finalizar compra | Flormorado Café"
+  description="Completa tu pedido de Flormorado Café."
+  noindex
+>
+  <CheckoutIsland client:only="react" pathname={pathname} />
+</BaseLayout>
