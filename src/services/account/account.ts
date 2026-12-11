@@ -2,6 +2,7 @@ import { ORDERS_API_URL } from "@/services/orders";
 import {
   IAccountCustomer,
   IAccountOrder,
+  IAccountOrderDetail,
   IAccountSession,
 } from "@/types/account";
 
@@ -111,3 +112,10 @@ export const fetchAccountOrders = (token: string) =>
   request<{ token: string; pedidos: IAccountOrder[] }>("/account/orders", {
     token,
   });
+
+/** Se pide solo al abrir el modal de detalle: la fila de la lista no trae productos ni dirección. */
+export const fetchAccountOrderDetail = (token: string, orderId: string) =>
+  request<{ token: string; pedido: IAccountOrderDetail }>(
+    `/account/orders/${encodeURIComponent(orderId)}`,
+    { token },
+  );

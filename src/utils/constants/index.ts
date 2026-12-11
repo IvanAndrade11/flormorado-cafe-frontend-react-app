@@ -1,5 +1,6 @@
 export * from "./redux/store";
 export * from "./admin/orders";
+export * from "./account/orders";
 export * from "./common/actions";
 export * from "./common/data";
 export * from "./media/icons";

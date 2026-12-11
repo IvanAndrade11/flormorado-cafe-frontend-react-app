@@ -104,7 +104,7 @@ export const buildOrderPayload = (
   };
 };
 
-const cityLabel = (city: string) =>
+export const cityLabel = (city: string) =>
   BOGOTA_NEARBY_CITIES.find((option) => option.value === city)?.label ?? city;
 
 type CreatedOrder = Extract<SubmitOrderResult, { kind: "created" }>;

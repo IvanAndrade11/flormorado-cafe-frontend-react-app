@@ -1,49 +1,67 @@
 import "./AccountAuth.scss";
 
-import React, { useEffect, useState } from "react";
-import { Alert, Badge, Button, Spinner, Table } from "react-bootstrap";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Alert, Button, Spinner, Table } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { useAppSelector } from "@/app/providers/redux";
 import { setAccountSession } from "@/utils/constants/redux/sets";
-import { ORDER_STATUS_LABELS, URLS, formatPrice } from "@/utils/constants";
+import {
+  ORDER_STATUS_LABELS,
+  PAYMENT_METHOD_LABELS,
+  URLS,
+  formatOrderDate,
+  formatPrice,
+  orderStatusVariant,
+} from "@/utils/constants";
 import { IAccountOrder } from "@/types/account";
 import {
   AccountUnauthorizedError,
   fetchAccountOrders,
 } from "@/services/account";
-
-const PAYMENT_METHOD_LABELS: Record<string, string> = {
-  cash_on_delivery: "Contraentrega",
-  bre_b: "Transferencia BRE-B",
-};
-
-const formatDate = (iso: string): string =>
-  new Date(iso).toLocaleDateString("es-CO", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
+import { AccountBadge } from "./AccountBadge/AccountBadge";
+import { OrderDetailModal } from "./OrderDetailModal/OrderDetailModal";
 
 /** Historial de pedidos de la cuenta, invitado incluido (vinculado por celular). */
 export const OrderHistory: React.FC = () => {
   const navigate = useNavigate();
   const session = useAppSelector((state) => state.main.session.account);
+  // fetchAccountOrders renueva el token en cada llamada, así que guardarlo en
+  // Redux cambia `session` -- si el efecto de abajo dependiera de `session`
+  // entero, esa misma renovación lo volvería a disparar: pedido tras pedido,
+  // sin parar, hasta que el limitador de tasa corta con 429. La ref deja leer
+  // el valor vigente sin que sus cambios reenganchen el efecto.
+  const sessionRef = useRef(session);
 
   const [orders, setOrders] = useState<IAccountOrder[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
+
+  useEffect(() => {
+    sessionRef.current = session;
+  }, [session]);
 
   useEffect(() => {
     if (!session) navigate(URLS.accountAuth, { replace: true });
   }, [session, navigate]);
 
+  // Estable para poder pasarla al modal sin que su efecto de carga la vea
+  // cambiar en cada render y repita el fetch de más.
+  const handleUnauthorized = useCallback(() => {
+    setAccountSession(null);
+    navigate(URLS.accountAuth, { replace: true });
+  }, [navigate]);
+
   useEffect(() => {
-    if (!session) return;
+    if (!sessionRef.current) return;
 
     const load = async () => {
+      const current = sessionRef.current;
+      if (!current) return;
+
       try {
-        const { token, pedidos } = await fetchAccountOrders(session.token);
+        const { token, pedidos } = await fetchAccountOrders(current.token);
         // Solo renueva el token: el perfil ya está en Redux, no lo repite esta respuesta.
-        setAccountSession({ ...session, token });
+        setAccountSession({ ...current, token });
         setOrders(pedidos);
       } catch (requestError) {
         if (requestError instanceof AccountUnauthorizedError) {
@@ -58,21 +76,23 @@ export const OrderHistory: React.FC = () => {
     };
 
     // react-hooks/set-state-in-effect: fijar estado tiene que salir de un
-    // callback, no del cuerpo síncrono del efecto.
+    // callback, no del cuerpo síncrono del efecto. Sin `session`/`sessionRef`
+    // en las dependencias a propósito: solo debe correr una vez, al montar
+    // (ver el comentario sobre `sessionRef` más arriba).
     void Promise.resolve().then(() => load());
-  }, [session, navigate]);
+  }, [navigate]);
 
   if (!session) return null;
 
   return (
-    <div className="container fmc-account-auth" style={{ maxWidth: 720 }}>
+    <div className="container fmc-account-auth fmc-account-auth--wide">
       <div className="fmc-account-auth__surface">
         <div className="d-flex justify-content-between align-items-start mb-3">
           <div>
-            <h1 className="fmc-account-auth__title">Mis pedidos</h1>
-            <p className="fmc-account-auth__lead mb-0">
-              {session.customer.correo}
-            </p>
+            <h1 className="fmc-account-auth__title fmc-account-auth__title--inline">
+              Mis pedidos
+            </h1>
+            <p className="fmc-account-auth__meta">{session.customer.correo}</p>
           </div>
           <Button
             variant="outline-secondary"
@@ -110,25 +130,40 @@ export const OrderHistory: React.FC = () => {
             <thead>
               <tr>
                 <th>Pedido</th>
-                <th>Fecha</th>
-                <th>Pago</th>
+                <th className="d-none d-sm-table-cell">Fecha</th>
+                <th className="d-none d-md-table-cell">Pago</th>
                 <th>Estado</th>
                 <th className="text-end">Total</th>
               </tr>
             </thead>
             <tbody>
               {orders.map((order) => (
-                <tr key={order.id}>
-                  <td>{order.id}</td>
-                  <td>{formatDate(order.created_at)}</td>
-                  <td>
+                <tr
+                  key={order.id}
+                  className="fmc-account-auth__row"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Ver detalle del pedido ${order.id}`}
+                  onClick={() => setSelectedOrderId(order.id)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      setSelectedOrderId(order.id);
+                    }
+                  }}
+                >
+                  <td className="text-nowrap">{order.id}</td>
+                  <td className="text-nowrap d-none d-sm-table-cell">
+                    {formatOrderDate(order.created_at)}
+                  </td>
+                  <td className="d-none d-md-table-cell">
                     {PAYMENT_METHOD_LABELS[order.payment_method] ??
                       order.payment_method}
                   </td>
                   <td>
-                    <Badge bg="secondary">
+                    <AccountBadge variant={orderStatusVariant(order.status)}>
                       {ORDER_STATUS_LABELS[order.status] ?? order.status}
-                    </Badge>
+                    </AccountBadge>
                   </td>
                   <td className="text-end">$ {formatPrice(order.total)}</td>
                 </tr>
@@ -137,6 +172,14 @@ export const OrderHistory: React.FC = () => {
           </Table>
         )}
       </div>
+
+      {selectedOrderId && (
+        <OrderDetailModal
+          orderId={selectedOrderId}
+          onClose={() => setSelectedOrderId(null)}
+          onUnauthorized={handleUnauthorized}
+        />
+      )}
     </div>
   );
 };

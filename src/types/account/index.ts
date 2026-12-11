@@ -25,3 +25,28 @@ export interface IAccountOrder {
   payment_method: string;
   total: number;
 }
+
+export interface IAccountOrderItem {
+  product_id: string;
+  name: string;
+  brand: string | null;
+  grinding: string | null;
+  size: string | null;
+  unit_price: number;
+  quantity: number;
+}
+
+export interface IAccountOrderDetail {
+  id: string;
+  created_at: string;
+  status: string;
+  payment_method: string;
+  subtotal: number;
+  shipping: number;
+  total: number;
+  city: string;
+  neighborhood: string;
+  address: string;
+  additional_info: string | null;
+  items: IAccountOrderItem[];
+}
