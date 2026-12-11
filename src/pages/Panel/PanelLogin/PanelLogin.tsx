@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Alert, Button, Form, Spinner } from "react-bootstrap";
+import { Alert, Button, FloatingLabel, Form, Spinner } from "react-bootstrap";
 
 import { loginToPanel } from "@/services/admin";
 
@@ -34,49 +34,53 @@ export const PanelLogin: React.FC<PanelLoginProps> = ({ onSuccess }) => {
   };
 
   return (
-    <Form className="fmc-panel__login-form" onSubmit={handleSubmit}>
+    <Form onSubmit={handleSubmit}>
       <p className="fmc-panel__login-lead">
         Bienvenido de nuevo. Ingresa la clave para ver los pedidos, los clientes
         y los mensajes de contacto.
       </p>
 
       <Form.Group controlId="panel-key" className="mb-3">
-        <Form.Label>Clave del panel</Form.Label>
-        <Form.Control
-          type="password"
-          autoFocus
-          value={key}
-          onChange={(e) => setKey(e.target.value)}
-          disabled={verifying}
-        />
+        <FloatingLabel controlId="panel-key" label="Clave del panel">
+          <Form.Control
+            type="password"
+            placeholder="Clave del panel"
+            autoFocus
+            value={key}
+            onChange={(e) => setKey(e.target.value)}
+            disabled={verifying}
+          />
+        </FloatingLabel>
       </Form.Group>
 
       {errorMessage && (
-        <Alert variant="danger" role="alert">
+        <Alert variant="danger" className="mb-3" role="alert">
           {errorMessage}
         </Alert>
       )}
 
-      <Button
-        type="submit"
-        className="fmc-button"
-        disabled={verifying || !key.trim()}
-      >
-        {verifying ? (
-          <>
-            <Spinner
-              as="span"
-              animation="border"
-              size="sm"
-              aria-hidden="true"
-              className="me-2"
-            />
-            Verificando…
-          </>
-        ) : (
-          "Entrar"
-        )}
-      </Button>
+      <div className="d-flex justify-content-center mt-2">
+        <Button
+          type="submit"
+          className="fmc-button"
+          disabled={verifying || !key.trim()}
+        >
+          {verifying ? (
+            <>
+              <Spinner
+                as="span"
+                animation="border"
+                size="sm"
+                aria-hidden="true"
+                className="me-2"
+              />
+              Verificando…
+            </>
+          ) : (
+            "Entrar"
+          )}
+        </Button>
+      </div>
     </Form>
   );
 };

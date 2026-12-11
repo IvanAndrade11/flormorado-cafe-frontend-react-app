@@ -15,7 +15,8 @@ import {
 } from "@/services/account";
 
 const ERROR_MESSAGES: Record<string, string> = {
-  datos_invalidos: "Revisa el número celular y el correo ingresados e inténtalo de nuevo.",
+  datos_invalidos:
+    "Revisa el número celular y el correo ingresados e inténtalo de nuevo.",
   correo_en_uso:
     "Ese correo ya tiene una cuenta. Si es la tuya, inicia sesión con tu número celular y ese correo.",
   cuenta_no_encontrada:
@@ -131,8 +132,8 @@ export const AccountAuth: React.FC = () => {
           <>
             <h1 className="fmc-account-auth__title">Mi cuenta</h1>
             <p className="fmc-account-auth__lead">
-              Escribe tu correo para entrar a tu cuenta. Te mandamos un código
-              de 6 dígitos, sin contraseñas.
+              Escribe tu correo electrónico para ingresar. Te enviaremos un
+              código de 6 dígitos para verificar tu identidad.
             </p>
 
             <Form noValidate validated={validated} onSubmit={sendCode}>

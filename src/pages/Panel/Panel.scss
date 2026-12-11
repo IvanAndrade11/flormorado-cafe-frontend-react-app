@@ -22,8 +22,27 @@ $panel-block-wash: #f6ded3;
     }
   }
 
+  // Misma tarjeta/tipografía que `/cuenta/ingresar` (FMC-0048): es la pantalla
+  // de entrada de otra cuenta y tenía que sentirse del mismo sistema.
   &--login {
-    max-width: 26rem;
+    max-width: 32rem;
+    margin: 3rem auto 4rem;
+  }
+
+  &__login-surface {
+    background: $fm-surface-card;
+    border-radius: $fm-radius-md;
+    box-shadow: $fm-shadow-md;
+    padding: 2.5rem;
+
+    @media screen and (max-width: 576px) {
+      padding: 1.75rem 1.25rem;
+    }
+  }
+
+  &__login-title {
+    @include section-title;
+    margin-bottom: 0.5rem;
   }
 
   &__eyebrow {
@@ -67,18 +86,10 @@ $panel-block-wash: #f6ded3;
     }
   }
 
-  &__login-form {
-    background: #fff;
-    border-radius: 0.75rem;
-    box-shadow: 0 6px 24px rgba(59, 35, 20, 0.14);
-    padding: 2rem 1.5rem;
-  }
-
   &__login-lead {
-    color: $principal-purple;
-    margin: 0 0 1.25rem;
-    padding: 10px;
-    border-radius: 10px;
+    color: $principal-cafe;
+    text-align: center;
+    margin: 0 auto 1.75rem;
   }
 
   &__tab-lead {
