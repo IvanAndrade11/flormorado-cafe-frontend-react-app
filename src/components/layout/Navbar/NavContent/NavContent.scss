@@ -1,5 +1,24 @@
 @use "@/styles/globals.scss" as *;
 
+// "Mi cuenta" en escritorio: un ícono, no el texto (ver el comentario en
+// NavContent.tsx). `currentColor` deja que el navbar lo tiña como a los demás
+// links -- morado normal, beige al invertir con el cursor o sobre el video --
+// sin reglas nuevas en NavBar.scss.
+.fmc-navbar-link--icon {
+  display: flex;
+  align-items: center;
+}
+
+.fmc-navbar-link__account-icon {
+  display: inline-block;
+  width: 1.3rem;
+  aspect-ratio: 1;
+  background-color: currentColor;
+  mask: url("@/assets/icons/common/account-mono.svg") no-repeat center / contain;
+  -webkit-mask: url("@/assets/icons/common/account-mono.svg") no-repeat center /
+    contain;
+}
+
 .fmc-navbar-button {
   background-color: $principal-purple;
   border: 1px solid $principal-purple;
