@@ -1,4 +1,4 @@
-import React, { useEffect, useImperativeHandle, useRef } from "react";
+import React, { useEffect, useImperativeHandle, useRef, useState } from "react";
 
 // Clave pública del widget (Cloudflare → Turnstile). No es secreta: viaja en el
 // bundle igual que la de ConfigCat. Si falta, el componente no hace nada y las
@@ -9,8 +9,12 @@ const SITE_KEY = process.env.TURNSTILE_SITE_KEY || "";
 const SCRIPT_SRC =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
-// Cuánto espera el envío a que el widget termine de verificar antes de mandar
-// la petición sin token. Normalmente tarda un segundo o dos desde que carga.
+// Cuánto espera el envío, ya con el widget renderizado, a que termine de
+// verificar antes de mandar la petición sin token. Normalmente tarda un
+// segundo o dos. Se cuenta desde que el widget existe, no desde que se pide
+// el token: si se contara desde ahí, un envío apenas se carga la página le
+// restaba a esta espera el tiempo que tarda en llegar el script de
+// Cloudflare, y a veces no alcanzaba ni para que apareciera la casilla.
 const TOKEN_WAIT_MS = 8000;
 
 interface TurnstileApi {
@@ -86,6 +90,16 @@ export const Turnstile: React.FC<TurnstileProps> = ({ action, ref }) => {
   const token = useRef<string | undefined>(undefined);
   const failed = useRef(false);
   const waiters = useRef<((value: string | undefined) => void)[]>([]);
+  // Resuelve en cuanto el widget queda renderizado (o si el script falla al
+  // cargar): `getToken` la espera antes de arrancar su propia cuenta de
+  // `TOKEN_WAIT_MS`, para no gastarla mientras todavía no hay widget.
+  const [rendered] = useState(() => {
+    let resolve: () => void = () => {};
+    const promise = new Promise<void>((res) => {
+      resolve = res;
+    });
+    return { promise, resolve };
+  });
 
   const flush = (value: string | undefined) => {
     waiters.current.forEach((resolve) => resolve(value));
@@ -97,17 +111,22 @@ export const Turnstile: React.FC<TurnstileProps> = ({ action, ref }) => {
       if (!SITE_KEY || failed.current) return Promise.resolve(undefined);
       if (token.current) return Promise.resolve(token.current);
 
-      return new Promise<string | undefined>((resolve) => {
-        const onToken = (value: string | undefined) => {
-          clearTimeout(timer);
-          resolve(value);
-        };
-        const timer = setTimeout(() => {
-          waiters.current = waiters.current.filter((w) => w !== onToken);
-          resolve(undefined);
-        }, TOKEN_WAIT_MS);
+      return rendered.promise.then(() => {
+        if (failed.current) return undefined;
+        if (token.current) return token.current;
 
-        waiters.current.push(onToken);
+        return new Promise<string | undefined>((resolve) => {
+          const onToken = (value: string | undefined) => {
+            clearTimeout(timer);
+            resolve(value);
+          };
+          const timer = setTimeout(() => {
+            waiters.current = waiters.current.filter((w) => w !== onToken);
+            resolve(undefined);
+          }, TOKEN_WAIT_MS);
+
+          waiters.current.push(onToken);
+        });
       });
     },
     reset: () => {
@@ -146,10 +165,12 @@ export const Turnstile: React.FC<TurnstileProps> = ({ action, ref }) => {
             flush(undefined);
           },
         });
+        rendered.resolve();
       })
       .catch(() => {
         failed.current = true;
         flush(undefined);
+        rendered.resolve();
       });
 
     return () => {
@@ -159,7 +180,7 @@ export const Turnstile: React.FC<TurnstileProps> = ({ action, ref }) => {
       }
       widgetId.current = null;
     };
-  }, [action]);
+  }, [action, rendered]);
 
   if (!SITE_KEY) return null;
 

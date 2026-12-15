@@ -30,6 +30,7 @@ export const Navbar: React.FC = () => {
   const toggleShow = () => setShow((s) => !s);
 
   const { blog } = useAppSelector((state) => state.main.flags);
+  const accountSession = useAppSelector((state) => state.main.session.account);
 
   useEffect(() => {
     setLoader(true);
@@ -39,17 +40,30 @@ export const Navbar: React.FC = () => {
   // constante del módulo: agregar o reordenar una entrada del menú metía las
   // del blog en el desplegable equivocado, sin que nada avisara.
   const menuItems = useMemo(() => {
-    if (!blog) return NAVBAR_MENU_ITEMS;
+    let items = NAVBAR_MENU_ITEMS;
 
-    const { blogFlormorado }: IBlogFlormorado = JSON.parse(blog) as {
-      blogFlormorado: IBlog;
-    };
-    const subItems = getBlogSubItems(blogFlormorado);
+    if (blog) {
+      const { blogFlormorado }: IBlogFlormorado = JSON.parse(blog) as {
+        blogFlormorado: IBlog;
+      };
+      const subItems = getBlogSubItems(blogFlormorado);
+      items = items.map((item) =>
+        item.id === "blog" ? { ...item, subItems } : item,
+      );
+    }
 
-    return NAVBAR_MENU_ITEMS.map((item) =>
-      item.id === "blog" ? { ...item, subItems } : item,
-    );
-  }, [blog]);
+    // Con sesión ya iniciada, el ícono va directo al historial de pedidos:
+    // mandarlo siempre a `/cuenta/ingresar` hacía que esa pantalla se viera
+    // un instante antes de la redirección automática a `/cuenta/pedidos`,
+    // que al ser una página Astro aparte implica una segunda carga completa.
+    if (accountSession) {
+      items = items.map((item) =>
+        item.id === "account" ? { ...item, url: URLS.accountOrders } : item,
+      );
+    }
+
+    return items;
+  }, [blog, accountSession]);
 
   useEffect(() => {
     if (blog) setLoader(false);
