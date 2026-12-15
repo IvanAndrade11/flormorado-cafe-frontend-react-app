@@ -51,7 +51,12 @@ const request = async <T>(
       signal: controller.signal,
     });
 
-    if (response.status === 401) throw new AccountUnauthorizedError();
+    // Un 401 solo significa "sesión inválida" en las rutas que mandan un
+    // token: `/account/verify` también usa 401, pero para "código
+    // incorrecto" (sin token, porque todavía no hay sesión), y ese error
+    // tiene que llegar con su `code` para que la pantalla muestre el mensaje
+    // correcto en vez de tratarlo como una sesión vencida.
+    if (response.status === 401 && token) throw new AccountUnauthorizedError();
 
     if (!response.ok) {
       const payload = (await response.json().catch(() => ({}))) as {
