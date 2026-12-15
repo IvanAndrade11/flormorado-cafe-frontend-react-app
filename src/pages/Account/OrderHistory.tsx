@@ -3,6 +3,7 @@ import "./AccountAuth.scss";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, Button, Spinner, Table } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
+import { Loader } from "@/components/common";
 import { useAppSelector } from "@/app/providers/redux";
 import { setAccountSession } from "@/utils/constants/redux/sets";
 import {
@@ -82,7 +83,9 @@ export const OrderHistory: React.FC = () => {
     void Promise.resolve().then(() => load());
   }, [navigate]);
 
-  if (!session) return null;
+  // `navigate` recarga la página (ver `StaticRouter`): el loader cubre el
+  // instante entre el montaje y esa recarga, en vez de un blanco.
+  if (!session) return <Loader show />;
 
   return (
     <div className="container fmc-account-auth fmc-account-auth--wide">

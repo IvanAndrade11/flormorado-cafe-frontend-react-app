@@ -3,7 +3,7 @@ import "./AccountAuth.scss";
 import React, { useEffect, useRef, useState } from "react";
 import { Alert, Button, FloatingLabel, Form, Spinner } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
-import { Turnstile, type TurnstileHandle } from "@/components/common";
+import { Loader, Turnstile, type TurnstileHandle } from "@/components/common";
 import { useAppSelector } from "@/app/providers/redux";
 import { setAccountSession } from "@/utils/constants/redux/sets";
 import { URLS } from "@/utils/constants";
@@ -59,10 +59,14 @@ export const AccountAuth: React.FC = () => {
   const [validated, setValidated] = useState(false);
   const turnstile = useRef<TurnstileHandle>(null);
 
-  // Quien ya tiene sesión no necesita este formulario.
+  // Quien ya tiene sesión no necesita este formulario: `navigate` recarga la
+  // página (ver `StaticRouter`), así que entre el montaje y esa recarga no
+  // se alcanza a pintar el formulario -- se ve el loader en su lugar.
   useEffect(() => {
     if (session) navigate(URLS.accountOrders, { replace: true });
   }, [session, navigate]);
+
+  if (session) return <Loader show />;
 
   const sendCode = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
