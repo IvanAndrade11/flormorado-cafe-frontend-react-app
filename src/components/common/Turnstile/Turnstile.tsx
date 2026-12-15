@@ -72,7 +72,7 @@ export interface TurnstileHandle {
 
 interface TurnstileProps {
   /** Debe coincidir con lo que verifica el backend: un token de un formulario no sirve en otro. */
-  action: "checkout" | "contact";
+  action: "checkout" | "contact" | "account";
   ref?: React.Ref<TurnstileHandle>;
 }
 

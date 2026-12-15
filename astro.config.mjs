@@ -64,10 +64,13 @@ export default defineConfig({
   integrations: [
     react(),
     // FMC-0046 (Fase 8): sitemap.xml real a partir de las rutas que de verdad
-    // generó el build — checkout y panel no tienen valor de SEO y además
-    // llevan Disallow en robots.txt, así que tampoco van en el sitemap.
+    // generó el build — checkout, panel y cuenta no tienen valor de SEO y
+    // además llevan Disallow en robots.txt, así que tampoco van en el sitemap.
     sitemap({
-      filter: (page) => !page.includes("/checkout") && !page.includes("/panel"),
+      filter: (page) =>
+        !page.includes("/checkout") &&
+        !page.includes("/panel") &&
+        !page.includes("/cuenta"),
     }),
   ],
   vite: {

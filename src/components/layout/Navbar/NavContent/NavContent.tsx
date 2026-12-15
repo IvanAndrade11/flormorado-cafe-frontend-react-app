@@ -43,6 +43,23 @@ export const NavContent: React.FC<{
             ) : (
               <MenuMobile key={item.id} item={item} redirect={redirect} />
             )
+          ) : item.id === "account" && isDesktop ? (
+            // Con el texto, "Mi cuenta" es el único ítem que se parte en dos
+            // líneas entre ~990 y 1200px: eso estira el link y descuadra el
+            // botón de "Ir a la tienda" al lado. Un ícono no tiene ese
+            // problema, y es como otros sitios marcan la cuenta del cliente.
+            <Nav.Link
+              key={item.id}
+              onClick={() => redirect(item.url)}
+              className="fmc-navbar-link fmc-navbar-link--icon nav-link mx-2"
+              aria-label={item.title}
+              title={item.title}
+            >
+              <span
+                className="fmc-navbar-link__account-icon"
+                aria-hidden="true"
+              />
+            </Nav.Link>
           ) : (
             <Nav.Link
               key={item.id}

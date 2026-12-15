@@ -17,6 +17,7 @@ export const initialState: IMainState = {
       undoCart: null,
     },
     cart: [],
+    account: null,
   },
   // FMC-0046: estos cuatro ya no son async desde FMC-0045 (vienen del repo,
   // no de un fetch a ConfigCat), así que no hay razón para esperar a

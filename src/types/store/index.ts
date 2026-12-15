@@ -1,4 +1,5 @@
 import { ICoffeeProduct, IFeatureFlags } from "../configCat";
+import { IAccountSession } from "../account";
 
 export type CategoryTitle =
   "CAFÉ" | "SAGÚ" | "OTROS PRODUCTOS" | "NUESTROS PRODUCTOS"; // catch-all: no es una categoría de storeCategories
@@ -15,6 +16,9 @@ export interface ISession {
     undoCart?: ICoffeeProduct[] | null;
   };
   cart: ICoffeeProduct[];
+  // null = sin sesión de cliente iniciada. No es un slice propio (FMC-0048):
+  // sigue el mismo patrón que el carrito, único estado con persistencia.
+  account: IAccountSession | null;
 }
 
 export interface IMainState {

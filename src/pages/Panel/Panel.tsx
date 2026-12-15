@@ -25,8 +25,10 @@ export const Panel: React.FC = () => {
   if (!authed) {
     return (
       <div className="container fmc-panel fmc-panel--login">
-        <Title title="PANEL DE CONTROL" />
-        <PanelLogin onSuccess={() => setAuthed(true)} />
+        <div className="fmc-panel__login-surface">
+          <h1 className="fmc-panel__login-title">Panel de control</h1>
+          <PanelLogin onSuccess={() => setAuthed(true)} />
+        </div>
       </div>
     );
   }

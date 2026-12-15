@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { CuentaIngresarIsland } from "../../components/CuentaIngresarIsland";
+
+const pathname = Astro.url.pathname;
+---
+
+<BaseLayout
+  title="Mi cuenta | Flormorado Café"
+  description="Inicia sesión o crea tu cuenta de Flormorado Café."
+  noindex
+>
+  <CuentaIngresarIsland client:only="react" pathname={pathname} />
+</BaseLayout>

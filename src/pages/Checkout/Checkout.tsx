@@ -25,6 +25,7 @@ import {
 import { IFormFields } from "@/types/components";
 import { ICoffeeProduct } from "@/types/configCat";
 import { IOrderConfirmation } from "@/types/orders";
+import { IAccountSession } from "@/types/account";
 import {
   CHECKOUT_STORAGE_KEY,
   LAST_ORDER_STORAGE_KEY,
@@ -56,6 +57,27 @@ const loadSavedInfo = (): FormValues => {
   } catch {
     return {};
   }
+};
+
+/**
+ * Precarga desde la cuenta de cliente activa (FMC-0048), por encima de lo
+ * guardado en `localStorage` con "guardar mi información" -- que puede ser
+ * de meses atrás, mientras que la cuenta es lo último que el cliente dijo.
+ * Nombre/apellido/ciudad quedan vacíos en una cuenta que nunca ha comprado:
+ * en ese caso no pisan lo que ya hubiera guardado localmente.
+ */
+const accountPrefillValues = (session: IAccountSession | null): FormValues => {
+  if (!session) return {};
+
+  const { customer } = session;
+  const values: FormValues = {
+    email: customer.correo,
+    phone: customer.celular,
+  };
+  if (customer.nombre) values.name = customer.nombre;
+  if (customer.apellido) values.surname = customer.apellido;
+  if (customer.ciudad) values.city = customer.ciudad;
+  return values;
 };
 
 const saveInfoIfRequested = (values: FormValues) => {
@@ -166,9 +188,13 @@ export const Checkout: React.FC = () => {
   const storeProducts = useAppSelector(
     (state) => state.main.flags.storeProducts,
   );
+  const accountSession = useAppSelector((state) => state.main.session.account);
 
   const [activeKey, setActiveKey] = useState<string>("contact");
-  const [form, setForm] = useState<FormValues>(() => loadSavedInfo());
+  const [form, setForm] = useState<FormValues>(() => ({
+    ...loadSavedInfo(),
+    ...accountPrefillValues(accountSession),
+  }));
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<React.ReactNode>(null);
   // Si el carrito está vacío al entrar, lo más probable es que el cliente haya

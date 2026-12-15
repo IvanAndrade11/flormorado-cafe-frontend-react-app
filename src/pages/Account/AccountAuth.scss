@@ -1,0 +1,291 @@
+@use "@/styles/globals.scss" as *;
+
+// Mismos cinco tonos que `PanelBadge` (src/pages/Panel/Panel.scss): un pedido
+// pasa por el mismo semáforo lo vea el negocio o el cliente, y duplicarlos
+// aquí evita importar la hoja de estilos de otra página.
+$account-plum-wash: #f1dee7;
+$account-done: #12603a;
+$account-done-wash: #dcebe0;
+$account-wait: #8a6a12;
+$account-wait-wash: #f2e7c8;
+$account-block: #a3391c;
+$account-block-wash: #f6ded3;
+
+.fmc-account-auth {
+  max-width: 520px;
+  margin: 3rem auto 4rem;
+
+  // OrderHistory necesita más ancho para la tabla de pedidos, pero el mismo
+  // fondo/tarjeta que el login: un modificador evita repetir el bloque entero.
+  &--wide {
+    max-width: 760px;
+  }
+
+  &__surface {
+    background: $fm-surface-card;
+    border-radius: $fm-radius-md;
+    box-shadow: $fm-shadow-md;
+    padding: 2.5rem;
+
+    @media screen and (max-width: 576px) {
+      padding: 1.75rem 1.25rem;
+    }
+  }
+
+  &__title {
+    @include section-title;
+    margin-bottom: 0.5rem;
+
+    // El título de OrderHistory va junto al botón de cerrar sesión, no solo
+    // sobre un formulario: ahí no cabe centrado.
+    &--inline {
+      text-align: left;
+      margin-bottom: 0.25rem;
+    }
+  }
+
+  &__lead {
+    color: $principal-cafe;
+    text-align: center;
+    max-width: 38rem;
+    margin: 0 auto 1.75rem;
+  }
+
+  &__meta {
+    color: $fm-text-muted;
+    margin: 0;
+  }
+
+  &__code-input {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.75rem;
+    // Compensa la letra que el ojo no ve centrada si no se resta del lado derecho.
+    padding-left: 0.75rem;
+    text-align: center;
+    color: $principal-cafe;
+    border-color: $fm-border-soft;
+
+    &:focus {
+      border-color: $principal-purple;
+      box-shadow: 0 0 0 0.2rem rgba(109, 38, 73, 0.15);
+    }
+  }
+
+  &__link-button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: $principal-purple;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      color: $principal-cafe;
+    }
+  }
+
+  // Cada fila abre el detalle del pedido: necesita leerse como un control, no
+  // solo como texto en una tabla.
+  &__row {
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background-color: $account-plum-wash;
+    }
+  }
+
+  // Pedido + Estado + Total ya no les sobra aire en un celular angosto una
+  // vez que Fecha y Pago se ocultan: el relleno por defecto de Bootstrap
+  // bastaba para forzar scroll horizontal por unos pocos píxeles.
+  @media screen and (max-width: 575.98px) {
+    table > :not(caption) > * > * {
+      padding-left: 0.25rem;
+      padding-right: 0.25rem;
+    }
+  }
+
+  &__badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    white-space: nowrap;
+
+    &--plum {
+      background: $account-plum-wash;
+      color: $principal-purple;
+    }
+
+    &--wait {
+      background: $account-wait-wash;
+      color: $account-wait;
+    }
+
+    &--done {
+      background: $account-done-wash;
+      color: $account-done;
+    }
+
+    &--block {
+      background: $account-block-wash;
+      color: $account-block;
+    }
+  }
+
+  &__product {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0;
+
+    & + & {
+      border-top: 1px solid $fm-border-soft;
+    }
+  }
+
+  &__order-title {
+    color: $principal-cafe;
+  }
+
+  // Mismo bloque "Qué sigue" del panel (Panel.scss): rótulo corto en
+  // mayúsculas y la frase concreta, para que el estado no quede solo como
+  // una palabra en una insignia sin decir qué significa o qué viene después.
+  &__callout {
+    background: $account-plum-wash;
+    border-radius: 0.6rem;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.25rem;
+
+    &-label {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: $principal-purple;
+      margin-bottom: 0.3rem;
+    }
+
+    &-body {
+      margin: 0;
+      color: $principal-cafe;
+    }
+
+    &--done {
+      background: $account-done-wash;
+
+      .fmc-account-auth__callout-label {
+        color: $account-done;
+      }
+    }
+
+    &--block {
+      background: $account-block-wash;
+
+      .fmc-account-auth__callout-label {
+        color: $account-block;
+      }
+    }
+  }
+
+  // Cada bloque del detalle (productos, resumen, entrega) necesita su propio
+  // fondo: todo en una sola columna blanca es lo que se veía plano.
+  &__detail-section {
+    background: $fm-surface-section;
+    border-radius: $fm-radius-md;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  // Resumen y entrega son bloques angostos (unas pocas líneas de texto): en
+  // una sola columna de `size="lg"` dejaban demasiado aire a los lados. En
+  // escritorio van lado a lado; en celular se apilan igual que antes.
+  &__detail-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+
+    @media screen and (min-width: 768px) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .fmc-account-auth__detail-section {
+      margin-bottom: 0;
+    }
+  }
+
+  &__detail-label {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: $principal-purple;
+    margin-bottom: 0.9rem;
+  }
+
+  &__product-image {
+    width: 76px;
+    height: 76px;
+    flex: none;
+    object-fit: contain;
+    // Blanca a propósito: el panel que la rodea ya es $fm-surface-section, y
+    // del mismo tono la imagen se perdía contra el fondo.
+    background: $fm-surface-card;
+    border-radius: 0.5rem;
+    padding: 0.35rem;
+  }
+
+  &__product-info {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &__product-name {
+    color: $principal-cafe;
+    font-weight: 600;
+  }
+
+  &__product-meta {
+    color: $fm-text-muted;
+    font-size: 0.85rem;
+    margin: 0;
+  }
+
+  &__product-total {
+    flex: none;
+    color: $principal-cafe;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  &__totals {
+    margin-top: 0.5rem;
+
+    &-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.2rem 0;
+      color: $fm-text-muted;
+
+      &--total {
+        color: $principal-cafe;
+        font-weight: 700;
+        font-size: 1.05rem;
+        border-top: 1px solid $fm-border-soft;
+        margin-top: 0.4rem;
+        padding-top: 0.6rem;
+      }
+    }
+  }
+
+  &__address {
+    color: $principal-cafe;
+    margin: 0;
+  }
+}
