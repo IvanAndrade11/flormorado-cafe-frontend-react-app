@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime.Dl_DZoUm.js";import{t}from"./react.BRuyTisD.js";import{a as n,o as r}from"./ThemeProvider.BhFP5l0r.js";var i=e(t()),a=e(n()),o=r(),s=(e=>i.forwardRef((t,n)=>(0,o.jsx)(`div`,{...t,ref:n,className:(0,a.default)(t.className,e)})));export{s as t};
