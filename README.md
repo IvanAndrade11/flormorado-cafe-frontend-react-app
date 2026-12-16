@@ -197,6 +197,8 @@ Este comando ejecuta automáticamente:
 3. Publica los archivos estáticos de `dist/` en la rama `gh-pages` usando el paquete [`gh-pages`](https://www.npmjs.com/package/gh-pages).
 
 > **Orden con el backend:** cuando un cambio toca los dos repos, primero se mezcla el backend y después se despliega este. En `FMC-0053` no es opcional: con la sesión iniciada, el checkout manda el encabezado `Authorization`, que un backend anterior rechaza por CORS, y el pedido no se crea.
+>
+> **`FMC-0054` va al revés:** primero se despliega esta tienda, que publica `/catalogo.json`, y después se mezcla el backend que lo lee.
 
 ### Dominio personalizado
 
@@ -318,6 +320,7 @@ flormorado-cafe-frontend-react-app/
 | `/politica-de-datos` | Privacy         | Política de tratamiento de datos personales (Ley 1581 de 2012) |
 | `/panel`                | Panel             | Panel de control (pedidos, clientes, mensajes de contacto), protegido por clave |
 | `/cuenta/ingresar`      | AccountAuth       | Ingreso con código de 6 dígitos al correo; la primera vez crea la cuenta |
+| `/catalogo.json`        | —                 | Catálogo de productos en JSON; el backend verifica cada pedido contra él (`FMC-0054`) |
 | `/cuenta/pedidos`       | OrderHistory      | Historial de pedidos de la cuenta, cambio de correo y cierre de sesión |
 
 > **Nota:** Al usar HashRouter, las rutas en producción se acceden como `https://flormoradocafe.com/#/tienda`. Cada página se carga de forma diferida (`React.lazy`), en su propio chunk de JavaScript.

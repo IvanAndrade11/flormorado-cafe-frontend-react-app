@@ -1,4 +1,5 @@
 import { ICoffeeProduct } from "@/types/configCat";
+import type { OrderFailure } from "@/types/orders";
 import { GRINDING_OPTIONS } from "./data";
 
 // El backend replica estas mismas reglas para verificar el total de cada
@@ -9,6 +10,10 @@ export const FREE_SHIPPING_FROM = 150000;
 /** "45.000" -> 45000. El catálogo trae los precios con punto de miles. */
 export const parseCopPrice = (price: string | number): number =>
   Number(typeof price === "string" ? price.replace(/\./g, "") : price);
+
+/** 45000 -> "45.000", el formato con que el catálogo guarda los precios. */
+export const formatCopPrice = (price: number): string =>
+  String(price).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
 export interface ICartTotals {
   subtotal: number;
@@ -55,13 +60,15 @@ export interface ICartReconciliation {
 }
 
 /**
- * Pone el carrito al día contra el catálogo vigente: actualiza precios que
- * cambiaron y quita lo que se agotó o dejó de existir. El carrito vive 14 días
+ * Pone el carrito al día contra el catálogo vigente y los precios que devolvió
+ * el backend al rechazarlo: actualiza precios que cambiaron y quita lo que se
+ * agotó o dejó de existir. El carrito vive 14 días
  * en localStorage, así que es normal que llegue al checkout con precios viejos.
  */
 export const reconcileCart = (
   cart: ICoffeeProduct[],
   catalog: ICoffeeProduct[],
+  failures: OrderFailure[] = [],
 ): ICartReconciliation => {
   const repriced: string[] = [];
   const removed: string[] = [];
@@ -75,15 +82,26 @@ export const reconcileCart = (
       continue;
     }
 
+    // Manda el precio que cobra el backend: su catálogo puede ir unos minutos detrás del último deploy (FMC-0054).
+    const serverPrice = failures.find(
+      (
+        failure,
+      ): failure is Extract<OrderFailure, { code: "precio_desactualizado" }> =>
+        failure.code === "precio_desactualizado" &&
+        failure.productId === product.id,
+    )?.actual;
+    const price =
+      serverPrice === undefined ? product.price : formatCopPrice(serverPrice);
+
     const priceChanged =
-      parseCopPrice(product.price) !== parseCopPrice(item.price) ||
+      parseCopPrice(price) !== parseCopPrice(item.price) ||
       product.shippingPrice !== item.shippingPrice;
 
     if (priceChanged) {
       repriced.push(item.name);
       next.push({
         ...item,
-        price: product.price,
+        price,
         shippingPrice: product.shippingPrice,
       });
     } else {
