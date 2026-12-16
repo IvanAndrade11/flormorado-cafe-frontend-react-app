@@ -10,6 +10,10 @@
 // - El departamento del filtro se deriva de origin contra ORIGINS, no es un
 //   campo del catálogo.
 // - El envío del carrito sale del primer producto del carrito, no de la suma.
+// - El backend verifica cada pedido contra este archivo, publicado en
+//   /catalogo.json (FMC-0054): id, stock, name, brand, grinding, size, price y
+//   shippingPrice tienen que conservar su forma, o los pedidos entran sin
+//   precio verificado.
 
 {
   "products": [
