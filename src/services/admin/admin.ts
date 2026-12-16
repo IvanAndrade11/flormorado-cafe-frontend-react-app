@@ -140,13 +140,21 @@ export const fetchCustomerDetail = (id: number) =>
 export const optOutCustomer = (id: number) =>
   request<{ ok: true }>(`/admin/customers/${id}/opt-out`, { method: "PATCH" });
 
-// No es un borrado: anonimiza la ficha y borra los mensajes de contacto, pero
-// los pedidos se conservan por el deber contable. De ahí el verbo PATCH.
+// No es un borrado: anonimiza la ficha y sus cuentas y borra los mensajes de
+// contacto, pero los pedidos se conservan por el deber contable. De ahí el verbo PATCH.
 export const suppressCustomer = (id: number) =>
-  request<{ ok: true; yaEstaba: boolean; mensajesBorrados: number }>(
-    `/admin/customers/${id}/suppress`,
-    { method: "PATCH" },
-  );
+  request<{
+    ok: true;
+    yaEstaba: boolean;
+    mensajesBorrados: number;
+    cuentasCerradas?: number;
+  }>(`/admin/customers/${id}/suppress`, { method: "PATCH" });
+
+// La cuenta, la ficha y los pedidos no cambian: el cliente vuelve a entrar con un código a su correo.
+export const closeAccountSessions = (accountId: number) =>
+  request<{ ok: true }>(`/admin/accounts/${accountId}/close-sessions`, {
+    method: "PATCH",
+  });
 
 export const fetchContactMessages = () =>
   request<{ mensajes: IAdminContactMessage[] }>("/admin/contact-messages");

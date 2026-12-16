@@ -51,17 +51,18 @@ const request = async <T>(
       signal: controller.signal,
     });
 
-    // Un 401 solo significa "sesión inválida" en las rutas que mandan un
-    // token: `/account/verify` también usa 401, pero para "código
-    // incorrecto" (sin token, porque todavía no hay sesión), y ese error
-    // tiene que llegar con su `code` para que la pantalla muestre el mensaje
-    // correcto en vez de tratarlo como una sesión vencida.
-    if (response.status === 401 && token) throw new AccountUnauthorizedError();
-
     if (!response.ok) {
       const payload = (await response.json().catch(() => ({}))) as {
         error?: string;
       };
+      // Con sesión, un 401 también puede ser un código mal escrito (`/account/email/verify`): solo `no_autorizado` cierra la sesión.
+      if (
+        response.status === 401 &&
+        token &&
+        (!payload.error || payload.error === "no_autorizado")
+      ) {
+        throw new AccountUnauthorizedError();
+      }
       throw new AccountRequestError(response.status, payload.error);
     }
 
@@ -71,17 +72,7 @@ const request = async <T>(
   }
 };
 
-export const registerAccount = (
-  phone: string,
-  email: string,
-  turnstileToken?: string,
-) =>
-  request<{ enviado: true }>("/account/register", {
-    method: "POST",
-    body: { phone, email },
-    turnstileToken,
-  });
-
+// Sirve para entrar y para crear la cuenta: el backend la crea al verificar el código (FMC-0053).
 export const loginAccount = (email: string, turnstileToken?: string) =>
   request<{ enviado: true }>("/account/login", {
     method: "POST",
@@ -124,3 +115,23 @@ export const fetchAccountOrderDetail = (token: string, orderId: string) =>
     `/account/orders/${encodeURIComponent(orderId)}`,
     { token },
   );
+
+/** Manda el código al correo nuevo; el cambio no ocurre hasta verificarlo. */
+export const requestEmailChange = (
+  token: string,
+  email: string,
+  turnstileToken?: string,
+) =>
+  request<{ enviado: true }>("/account/email", {
+    method: "POST",
+    body: { email },
+    token,
+    turnstileToken,
+  });
+
+export const verifyEmailChange = (token: string, code: string) =>
+  request<{ token: string; correo: string }>("/account/email/verify", {
+    method: "POST",
+    body: { code },
+    token,
+  });

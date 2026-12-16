@@ -10,17 +10,11 @@ import { URLS } from "@/utils/constants";
 import {
   AccountRequestError,
   loginAccount,
-  registerAccount,
   verifyAccountCode,
 } from "@/services/account";
 
 const ERROR_MESSAGES: Record<string, string> = {
-  datos_invalidos:
-    "Revisa el número celular y el correo ingresados e inténtalo de nuevo.",
-  correo_en_uso:
-    "Ese correo ya tiene una cuenta. Si es la tuya, inicia sesión con tu número celular y ese correo.",
-  cuenta_no_encontrada:
-    "No encontramos una cuenta con ese correo. Escribe también tu número celular para crear una.",
+  datos_invalidos: "Revisa el correo ingresado e inténtalo de nuevo.",
   codigo_no_encontrado: "Ese código ya no existe. Solicita uno nuevo.",
   codigo_vencido: "Ese código venció. Solicita uno nuevo.",
   codigo_incorrecto:
@@ -44,14 +38,12 @@ const messageFor = (error: unknown): string => {
 
 type Step = "identity" | "code";
 
-/** Inicio de sesión / registro con código de 6 dígitos al correo (FMC-0048). */
+/** Ingreso con código de 6 dígitos al correo; la primera vez crea la cuenta (FMC-0053). */
 export const AccountAuth: React.FC = () => {
   const navigate = useNavigate();
   const session = useAppSelector((state) => state.main.session.account);
 
   const [step, setStep] = useState<Step>("identity");
-  const [needsPhone, setNeedsPhone] = useState(false);
-  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -82,23 +74,10 @@ export const AccountAuth: React.FC = () => {
     const turnstileToken = await turnstile.current?.getToken();
 
     try {
-      if (needsPhone) {
-        await registerAccount(phone.trim(), email.trim(), turnstileToken);
-      } else {
-        await loginAccount(email.trim(), turnstileToken);
-      }
+      await loginAccount(email.trim(), turnstileToken);
       setStep("code");
       setValidated(false);
     } catch (requestError) {
-      // Sin cuenta todavía: se revela el campo de celular en el mismo paso,
-      // en vez de un segundo formulario aparte.
-      if (
-        requestError instanceof AccountRequestError &&
-        requestError.code === "cuenta_no_encontrada" &&
-        !needsPhone
-      ) {
-        setNeedsPhone(true);
-      }
       setError(messageFor(requestError));
     } finally {
       turnstile.current?.reset();
@@ -137,7 +116,8 @@ export const AccountAuth: React.FC = () => {
             <h1 className="fmc-account-auth__title">Mi cuenta</h1>
             <p className="fmc-account-auth__lead">
               Escribe tu correo electrónico para ingresar. Te enviaremos un
-              código de 6 dígitos para verificar tu identidad.
+              código de 6 dígitos; si es tu primera vez, con él se crea tu
+              cuenta.
             </p>
 
             <Form noValidate validated={validated} onSubmit={sendCode}>
@@ -162,24 +142,6 @@ export const AccountAuth: React.FC = () => {
                     </Form.Control.Feedback>
                   </FloatingLabel>
                 </Form.Group>
-
-                {needsPhone && (
-                  <Form.Group controlId="account-phone" className="mb-3">
-                    <FloatingLabel controlId="account-phone" label="Celular">
-                      <Form.Control
-                        required
-                        type="tel"
-                        placeholder="Celular"
-                        pattern="^3[0-9]{9}$"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                      />
-                      <Form.Control.Feedback type="invalid">
-                        Ingresa un celular colombiano válido (ej: 3001234567).
-                      </Form.Control.Feedback>
-                    </FloatingLabel>
-                  </Form.Group>
-                )}
               </fieldset>
 
               {error && (
@@ -207,8 +169,6 @@ export const AccountAuth: React.FC = () => {
                       />
                       Enviando…
                     </>
-                  ) : needsPhone ? (
-                    "Crear cuenta"
                   ) : (
                     "Enviar código"
                   )}

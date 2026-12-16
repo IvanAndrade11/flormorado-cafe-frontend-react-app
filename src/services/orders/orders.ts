@@ -159,6 +159,8 @@ export interface SubmitOrderOptions {
    * "gasta" dos veces.
    */
   turnstileToken?: string;
+  /** Token de la cuenta: el pedido queda en ella aunque el correo escrito sea otro (FMC-0053). */
+  sessionToken?: string;
 }
 
 type Attempt = SubmitOrderResult | "retry";
@@ -169,6 +171,7 @@ const attemptOnce = async (
   baseUrl: string,
   timeoutMs: number,
   turnstileToken?: string,
+  sessionToken?: string,
 ): Promise<Attempt> => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -179,6 +182,7 @@ const attemptOnce = async (
       headers: {
         "Content-Type": "application/json",
         ...(turnstileToken ? { "X-Turnstile-Token": turnstileToken } : {}),
+        ...(sessionToken ? { Authorization: `Bearer ${sessionToken}` } : {}),
       },
       body: JSON.stringify(payload),
       signal: controller.signal,
@@ -232,6 +236,7 @@ export const submitOrder = async (
     timeoutMs = 15000,
     baseUrl = ORDERS_API_URL,
     turnstileToken,
+    sessionToken,
   }: SubmitOrderOptions = {},
 ): Promise<SubmitOrderResult> => {
   for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
@@ -241,6 +246,7 @@ export const submitOrder = async (
       baseUrl,
       timeoutMs,
       turnstileToken,
+      sessionToken,
     );
     if (outcome !== "retry") return outcome;
 

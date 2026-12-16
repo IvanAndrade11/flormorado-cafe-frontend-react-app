@@ -97,9 +97,37 @@ export interface IAdminCustomerOrder {
   terms_version: string | null;
 }
 
+/** Un celular o un correo que la ficha usó en sus pedidos. */
+export interface IAdminUsedContact {
+  valor: string;
+  pedidos: number;
+  primera_vez: string;
+  ultima_vez: string;
+}
+
+export interface IAdminAccountEmail {
+  email: string;
+  verified_at: string;
+  replaced_at: string | null;
+}
+
+/** Una cuenta (correo verificado) que hizo pedidos de la ficha. */
+export interface IAdminLinkedAccount {
+  id: number;
+  email: string;
+  created_at: string;
+  suppressed_at: string | null;
+  pedidos: number;
+  correos_anteriores: IAdminAccountEmail[];
+}
+
 export interface IAdminCustomerDetail {
   cliente: IAdminCustomer;
   historial: IAdminCustomerOrder[];
+  // Opcionales: un backend anterior a FMC-0053 no los manda.
+  celulares?: IAdminUsedContact[];
+  correos?: IAdminUsedContact[];
+  cuentas?: IAdminLinkedAccount[];
 }
 
 export type ContactMessageStatus = "nuevo" | "atendido";
