@@ -253,7 +253,11 @@ export const Checkout: React.FC = () => {
         return;
       }
       case "stale_cart": {
-        const reconciled = reconcileCart(cart, parseCatalog(storeProducts));
+        const reconciled = reconcileCart(
+          cart,
+          parseCatalog(storeProducts),
+          result.failures,
+        );
         if (reconciled.repriced.length || reconciled.removed.length) {
           setCart(reconciled.cart);
         }
