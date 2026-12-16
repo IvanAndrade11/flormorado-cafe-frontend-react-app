@@ -359,6 +359,12 @@ $panel-block-wash: #f6ded3;
     flex-wrap: wrap;
   }
 
+  // Cada cuenta ligada lleva su propio «Cerrar sesiones»: la raya separa de quién es cada botón.
+  &__account {
+    border-top: 1px solid $panel-rule;
+    padding-top: 0.9rem;
+  }
+
   &__status-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;

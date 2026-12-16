@@ -4,9 +4,9 @@
 
 export interface IAccountCustomer {
   correo: string;
-  celular: string;
   // Vacíos si la cuenta todavía no tiene pedidos: los trae el último. Solo
   // sirven para precargar el checkout, nunca como prueba de identidad.
+  celular: string;
   nombre: string;
   apellido: string;
   ciudad: string;

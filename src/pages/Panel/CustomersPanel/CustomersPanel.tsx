@@ -72,16 +72,17 @@ export const CustomersPanel: React.FC<CustomersPanelProps> = ({
   return (
     <div className="fmc-panel__section">
       <p className="fmc-panel__tab-lead">
-        Cada cliente queda identificado por su celular, con los datos de su
-        último pedido. Busca por nombre, celular, correo o documento, o filtra
-        por quién autorizó novedades. Haz clic en un cliente para ver su
-        historial y, si te pide dejar de recibir novedades, darlo de baja — la
-        Ley 1581 exige que puedan revocar la autorización cuando quieran.
+        Cada cliente queda identificado por su documento, con los datos de su
+        último pedido. Busca por nombre, documento, o cualquier celular o correo
+        que haya usado, o filtra por quién autorizó novedades. Haz clic en un
+        cliente para ver su historial y, si te pide dejar de recibir novedades,
+        darlo de baja — la Ley 1581 exige que puedan revocar la autorización
+        cuando quieran.
       </p>
 
       <PanelFilters
         searchLabel="Buscar clientes"
-        placeholder="Nombre, celular, correo o documento"
+        placeholder="Nombre, documento, celular o correo"
         optionLabel="Filtrar por novedades"
         options={MARKETING_FILTER_OPTIONS}
         onSearch={handleSearch}
@@ -118,6 +119,7 @@ export const CustomersPanel: React.FC<CustomersPanelProps> = ({
               <thead>
                 <tr>
                   <th>Cliente</th>
+                  <th>Documento</th>
                   <th>Celular</th>
                   <th>Pedidos</th>
                   <th>Total comprado</th>
@@ -139,6 +141,11 @@ export const CustomersPanel: React.FC<CustomersPanelProps> = ({
                       ) : (
                         `${customer.name} ${customer.surname}`
                       )}
+                    </td>
+                    <td className="text-nowrap">
+                      {customer.suppressed_at
+                        ? "—"
+                        : `${customer.document_type} ${customer.document_number}`}
                     </td>
                     <td>{customer.suppressed_at ? "—" : customer.phone}</td>
                     <td>{customer.pedidos}</td>

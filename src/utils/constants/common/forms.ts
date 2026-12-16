@@ -48,7 +48,7 @@ export const CONTACT_FORM_FIELDS = [
         required: true,
         pattern: "^.+@.+\\.[a-zA-Z]{2,}$",
         minLength: 5,
-        maxLength: 30,
+        maxLength: 100,
         feedback: "Por favor, ingresa un correo electrónico válido.",
       },
       {

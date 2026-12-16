@@ -63,17 +63,15 @@ const loadSavedInfo = (): FormValues => {
  * Precarga desde la cuenta de cliente activa (FMC-0048), por encima de lo
  * guardado en `localStorage` con "guardar mi información" -- que puede ser
  * de meses atrás, mientras que la cuenta es lo último que el cliente dijo.
- * Nombre/apellido/ciudad quedan vacíos en una cuenta que nunca ha comprado:
+ * Celular/nombre/apellido/ciudad quedan vacíos en una cuenta que nunca ha comprado:
  * en ese caso no pisan lo que ya hubiera guardado localmente.
  */
 const accountPrefillValues = (session: IAccountSession | null): FormValues => {
   if (!session) return {};
 
   const { customer } = session;
-  const values: FormValues = {
-    email: customer.correo,
-    phone: customer.celular,
-  };
+  const values: FormValues = { email: customer.correo };
+  if (customer.celular) values.phone = customer.celular;
   if (customer.nombre) values.name = customer.nombre;
   if (customer.apellido) values.surname = customer.apellido;
   if (customer.ciudad) values.city = customer.ciudad;
@@ -233,7 +231,11 @@ export const Checkout: React.FC = () => {
     // Sin la clave del widget (o con el widget bloqueado) no hay token y la
     // petición sale sin él; decide el backend si lo exige.
     const turnstileToken = await turnstile.current?.getToken();
-    const result = await submitOrder(payload, { turnstileToken });
+    // El token va fuera de la llave de idempotencia: se renueva solo y no cambia el pedido.
+    const result = await submitOrder(payload, {
+      turnstileToken,
+      sessionToken: accountSession?.token,
+    });
     // Un token vale una sola vez: el siguiente intento necesita uno nuevo.
     turnstile.current?.reset();
     setSubmitting(false);

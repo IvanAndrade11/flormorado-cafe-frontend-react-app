@@ -2,7 +2,6 @@ import "./Panel.scss";
 import React, { useState } from "react";
 import { Button, Tab, Tabs } from "react-bootstrap";
 
-import { Title } from "@/components/ui";
 import { hasStoredAdminKey, logoutOfPanel } from "@/services/admin";
 
 import { ContactMessagesPanel } from "./ContactMessagesPanel/ContactMessagesPanel";
@@ -39,12 +38,11 @@ export const Panel: React.FC = () => {
         <div className="fmc-panel__header">
           <div className="pt-2">
             <p className="fmc-panel__eyebrow">
-              Flormorado Café · uso interno
+              PANEL DE CONTROL · uso interno
               <Button className="fmc-panel__logout" onClick={handleLogout}>
                 Cerrar sesión
               </Button>
             </p>
-            <Title title="PANEL DE CONTROL" />
             <p className="fmc-panel__dek">
               Aquí ves cómo va el negocio: qué pedidos hay que preparar, quién
               autorizó recibir novedades y quién te ha escrito por el formulario

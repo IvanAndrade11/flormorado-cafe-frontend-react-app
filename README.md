@@ -33,7 +33,8 @@
 - **Carrito de compras** con agrupación inteligente de productos por tipo de molienda y persistencia en `localStorage`.
 - **Checkout** en 3 pasos (contacto, entrega y pago) con guardado opcional de datos para compras futuras. Al confirmar, envía el pedido al backend de pedidos y muestra una pantalla de confirmación con el número de pedido.
 - **Contacto** con formulario de un solo paso (nombre, teléfono opcional, correo, asunto y mensaje) que envía el mensaje al backend, el cual lo guarda y lo reenvía por correo al negocio.
-- **Panel de control** (`/panel`, `FMC-0020`) protegido por clave: pedidos con búsqueda (número, documento, celular, correo o nombre) y cambio de estado, clientes con búsqueda, filtro por novedades, historial y baja de novedades por WhatsApp, y mensajes de contacto con seguimiento. Cada fila abre su detalle en un modal. Consume la API del backend de pedidos.
+- **Cuenta de cliente** (`/cuenta`, `FMC-0048` y `FMC-0053`): se entra con el correo y un código de 6 dígitos, sin contraseña ni registro aparte. Muestra los pedidos de la cuenta y permite cambiar el correo. Con la sesión iniciada, el checkout precarga los datos y el pedido queda en la cuenta.
+- **Panel de control** (`/panel`, `FMC-0020`) protegido por clave: pedidos con búsqueda (número, documento, celular, correo o nombre) y cambio de estado, clientes con búsqueda, filtro por novedades, historial, baja de novedades por WhatsApp, supresión de datos, los celulares, correos y cuentas de cada ficha con «Cerrar sesiones», y mensajes de contacto con seguimiento. Cada fila abre su detalle en un modal. Consume la API del backend de pedidos.
 - **Feature flags** con ConfigCat para habilitar o deshabilitar funcionalidades de forma remota.
 - **Diseño responsive** optimizado para desktop y dispositivos móviles.
 
@@ -195,6 +196,8 @@ Este comando ejecuta automáticamente:
 2. Crea el archivo `dist/CNAME` con el valor `flormoradocafe.com`.
 3. Publica los archivos estáticos de `dist/` en la rama `gh-pages` usando el paquete [`gh-pages`](https://www.npmjs.com/package/gh-pages).
 
+> **Orden con el backend:** cuando un cambio toca los dos repos, primero se mezcla el backend y después se despliega este. En `FMC-0053` no es opcional: con la sesión iniciada, el checkout manda el encabezado `Authorization`, que un backend anterior rechaza por CORS, y el pedido no se crea.
+
 ### Dominio personalizado
 
 La aplicación utiliza **HashRouter** (`/#/ruta`) para garantizar compatibilidad con GitHub Pages, que no soporta enrutamiento del lado del servidor.
@@ -253,7 +256,7 @@ flormorado-cafe-frontend-react-app/
 │   │   │   └── BlogPost/       # Artículo individual (con sanitización DOMPurify)
 │   │   ├── Checkout/           # Flujo de checkout (contacto → entrega → pago)
 │   │   ├── Terms/              # Términos y condiciones (contenido de ejemplo)
-│   │   ├── Account/            # Cuenta de cliente: inicio de sesión/registro por código y pedidos
+│   │   ├── Account/            # Cuenta de cliente: ingreso por código, pedidos y cambio de correo
 │   │   └── Panel/              # Panel de control (pedidos, clientes, mensajes de contacto)
 │   │
 │   ├── services/               # Integraciones externas (orders: envío de pedidos; contact: envío de mensajes; admin: API del panel; account: cuentas de cliente)
@@ -314,8 +317,8 @@ flormorado-cafe-frontend-react-app/
 | `/terminos-y-condiciones` | Terms           | Términos y condiciones de venta (Ley 1480 de 2011) |
 | `/politica-de-datos` | Privacy         | Política de tratamiento de datos personales (Ley 1581 de 2012) |
 | `/panel`                | Panel             | Panel de control (pedidos, clientes, mensajes de contacto), protegido por clave |
-| `/cuenta/ingresar`      | AccountAuth       | Inicio de sesión o registro de cuenta de cliente con código de 6 dígitos al correo |
-| `/cuenta/pedidos`       | OrderHistory      | Historial de pedidos de la cuenta, con cierre de sesión |
+| `/cuenta/ingresar`      | AccountAuth       | Ingreso con código de 6 dígitos al correo; la primera vez crea la cuenta |
+| `/cuenta/pedidos`       | OrderHistory      | Historial de pedidos de la cuenta, cambio de correo y cierre de sesión |
 
 > **Nota:** Al usar HashRouter, las rutas en producción se acceden como `https://flormoradocafe.com/#/tienda`. Cada página se carga de forma diferida (`React.lazy`), en su propio chunk de JavaScript.
 

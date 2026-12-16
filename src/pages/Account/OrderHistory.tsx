@@ -20,9 +20,10 @@ import {
   fetchAccountOrders,
 } from "@/services/account";
 import { AccountBadge } from "./AccountBadge/AccountBadge";
+import { ChangeEmailModal } from "./ChangeEmailModal/ChangeEmailModal";
 import { OrderDetailModal } from "./OrderDetailModal/OrderDetailModal";
 
-/** Historial de pedidos de la cuenta, invitado incluido (vinculado por celular). */
+/** Historial de la cuenta: los pedidos hechos con la sesión iniciada o con su correo (FMC-0053). */
 export const OrderHistory: React.FC = () => {
   const navigate = useNavigate();
   const session = useAppSelector((state) => state.main.session.account);
@@ -36,6 +37,8 @@ export const OrderHistory: React.FC = () => {
   const [orders, setOrders] = useState<IAccountOrder[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
+  const [changingEmail, setChangingEmail] = useState(false);
+  const [emailChanged, setEmailChanged] = useState<string | null>(null);
 
   useEffect(() => {
     sessionRef.current = session;
@@ -95,7 +98,19 @@ export const OrderHistory: React.FC = () => {
             <h1 className="fmc-account-auth__title fmc-account-auth__title--inline">
               Mis pedidos
             </h1>
-            <p className="fmc-account-auth__meta">{session.customer.correo}</p>
+            <p className="fmc-account-auth__meta">
+              Tu cuenta: {session.customer.correo} ·{" "}
+              <button
+                type="button"
+                className="fmc-account-auth__link-button"
+                onClick={() => {
+                  setEmailChanged(null);
+                  setChangingEmail(true);
+                }}
+              >
+                Cambiar correo
+              </button>
+            </p>
           </div>
           <Button
             variant="outline-secondary"
@@ -108,6 +123,18 @@ export const OrderHistory: React.FC = () => {
             Cerrar sesión
           </Button>
         </div>
+
+        {emailChanged && (
+          <Alert
+            variant="success"
+            role="status"
+            dismissible
+            onClose={() => setEmailChanged(null)}
+          >
+            Listo: tu cuenta ahora usa {emailChanged}. Cerramos tu sesión en los
+            demás dispositivos y le avisamos al correo anterior.
+          </Alert>
+        )}
 
         {error && (
           <Alert variant="danger" role="alert">
@@ -123,8 +150,8 @@ export const OrderHistory: React.FC = () => {
 
         {orders && orders.length === 0 && (
           <Alert variant="light" className="border">
-            Todavía no tienes pedidos. Cuando compres, con este celular o este
-            correo, los verás aquí.
+            Todavía no tienes pedidos. Cuando compres con este correo o con tu
+            sesión iniciada, los verás aquí.
           </Alert>
         )}
 
@@ -175,6 +202,17 @@ export const OrderHistory: React.FC = () => {
           </Table>
         )}
       </div>
+
+      {changingEmail && (
+        <ChangeEmailModal
+          onClose={() => setChangingEmail(false)}
+          onChanged={(email) => {
+            setChangingEmail(false);
+            setEmailChanged(email);
+          }}
+          onUnauthorized={handleUnauthorized}
+        />
+      )}
 
       {selectedOrderId && (
         <OrderDetailModal
