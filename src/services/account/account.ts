@@ -1,18 +1,28 @@
 import { ORDERS_API_URL } from "@/services/orders";
 import {
+  CodeLimitScope,
   IAccountCustomer,
   IAccountOrder,
   IAccountOrderDetail,
   IAccountSession,
+  ICodeSent,
 } from "@/types/account";
 
 export class AccountUnauthorizedError extends Error {}
+
+/** Lo que acompaña a un `limite_diario` o a un `codigo_incorrecto` (FMC-0056). */
+export interface AccountErrorDetails {
+  intentosRestantes?: number;
+  alcance?: CodeLimitScope;
+  disponibleDesde?: string;
+}
 
 /** `code` es el `error` que manda el backend (`correo_en_uso`, `codigo_vencido`…). */
 export class AccountRequestError extends Error {
   constructor(
     public status: number,
     public code?: string,
+    public details: AccountErrorDetails = {},
   ) {
     super(code ?? `account_${status}`);
   }
@@ -54,7 +64,7 @@ const request = async <T>(
     if (!response.ok) {
       const payload = (await response.json().catch(() => ({}))) as {
         error?: string;
-      };
+      } & AccountErrorDetails;
       // Con sesión, un 401 también puede ser un código mal escrito (`/account/email/verify`): solo `no_autorizado` cierra la sesión.
       if (
         response.status === 401 &&
@@ -63,7 +73,11 @@ const request = async <T>(
       ) {
         throw new AccountUnauthorizedError();
       }
-      throw new AccountRequestError(response.status, payload.error);
+      throw new AccountRequestError(response.status, payload.error, {
+        intentosRestantes: payload.intentosRestantes,
+        alcance: payload.alcance,
+        disponibleDesde: payload.disponibleDesde,
+      });
     }
 
     return (await response.json()) as T;
@@ -74,7 +88,7 @@ const request = async <T>(
 
 // Sirve para entrar y para crear la cuenta: el backend la crea al verificar el código (FMC-0053).
 export const loginAccount = (email: string, turnstileToken?: string) =>
-  request<{ enviado: true }>("/account/login", {
+  request<ICodeSent>("/account/login", {
     method: "POST",
     body: { email },
     turnstileToken,
@@ -122,7 +136,7 @@ export const requestEmailChange = (
   email: string,
   turnstileToken?: string,
 ) =>
-  request<{ enviado: true }>("/account/email", {
+  request<ICodeSent>("/account/email", {
     method: "POST",
     body: { email },
     token,

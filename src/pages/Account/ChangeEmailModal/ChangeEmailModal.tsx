@@ -16,6 +16,7 @@ import {
   requestEmailChange,
   verifyEmailChange,
 } from "@/services/account";
+import { useCodeLimits } from "../useCodeLimits";
 
 const ERROR_MESSAGES: Record<string, string> = {
   datos_invalidos: "Revisa el correo ingresado e inténtalo de nuevo.",
@@ -31,6 +32,8 @@ const ERROR_MESSAGES: Record<string, string> = {
     "No pudimos verificar que eres una persona. Recarga la página e inténtalo de nuevo.",
   no_se_pudo_enviar:
     "No pudimos enviar el correo. Inténtalo de nuevo en un momento.",
+  demasiadas_peticiones:
+    "Hiciste varias solicitudes seguidas. Espera un minuto e inténtalo de nuevo.",
 };
 
 const UNAVAILABLE_MESSAGE =
@@ -64,13 +67,15 @@ export const ChangeEmailModal: React.FC<ChangeEmailModalProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [validated, setValidated] = useState(false);
   const turnstile = useRef<TurnstileHandle>(null);
+  const limits = useCodeLimits();
+  const blocked = limits.blocks(email);
 
-  const fail = (requestError: unknown) => {
+  const fail = (requestError: unknown, ownMessage?: string | null) => {
     if (requestError instanceof AccountUnauthorizedError) {
       onUnauthorized();
       return;
     }
-    setError(messageFor(requestError));
+    setError(ownMessage ?? messageFor(requestError));
   };
 
   const sendCode = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -88,11 +93,17 @@ export const ChangeEmailModal: React.FC<ChangeEmailModalProps> = ({
     const turnstileToken = await turnstile.current?.getToken();
 
     try {
-      await requestEmailChange(session.token, email.trim(), turnstileToken);
+      const result = await requestEmailChange(
+        session.token,
+        email.trim(),
+        turnstileToken,
+      );
+      limits.codeSent(email, result);
+      setCode("");
       setStep("code");
       setValidated(false);
     } catch (requestError) {
-      fail(requestError);
+      if (!limits.sendFailed(email, requestError)) fail(requestError);
     } finally {
       turnstile.current?.reset();
       setSubmitting(false);
@@ -121,7 +132,7 @@ export const ChangeEmailModal: React.FC<ChangeEmailModalProps> = ({
       setAccountSession({ token, customer: { ...session.customer, correo } });
       onChanged(correo);
     } catch (requestError) {
-      fail(requestError);
+      fail(requestError, limits.verifyFailed(requestError));
     } finally {
       setSubmitting(false);
     }
@@ -166,10 +177,16 @@ export const ChangeEmailModal: React.FC<ChangeEmailModalProps> = ({
               </Form.Group>
             </fieldset>
 
-            {error && (
-              <Alert variant="danger" className="mb-3" role="alert">
-                {error}
+            {blocked ? (
+              <Alert variant="warning" className="mb-3" role="alert">
+                {limits.limitMessage}
               </Alert>
+            ) : (
+              error && (
+                <Alert variant="danger" className="mb-3" role="alert">
+                  {error}
+                </Alert>
+              )
             )}
 
             <Turnstile ref={turnstile} action="account" />
@@ -185,7 +202,7 @@ export const ChangeEmailModal: React.FC<ChangeEmailModalProps> = ({
               <Button
                 type="submit"
                 className="fmc-button"
-                disabled={submitting}
+                disabled={submitting || blocked}
               >
                 {submitting ? (
                   <Spinner
@@ -200,13 +217,17 @@ export const ChangeEmailModal: React.FC<ChangeEmailModalProps> = ({
               </Button>
             </div>
           </Form>
+        ) : limits.exhausted ? (
+          <Alert variant="warning" className="mb-0" role="alert">
+            {limits.limitMessage}
+          </Alert>
         ) : (
           <Form noValidate validated={validated} onSubmit={verifyCode}>
             <p>
               Te mandamos un código a <strong>{email}</strong>. Vence en 10
               minutos.
             </p>
-            <fieldset disabled={submitting}>
+            <fieldset disabled={submitting || limits.codeSpent}>
               <Form.Group controlId="account-change-code" className="mb-3">
                 <Form.Control
                   required
@@ -232,23 +253,31 @@ export const ChangeEmailModal: React.FC<ChangeEmailModalProps> = ({
               </Alert>
             )}
 
+            {limits.lastCodeNote && (
+              <p className="small mb-2">{limits.lastCodeNote}</p>
+            )}
+
             <div className="d-flex justify-content-between align-items-center mt-2">
-              <button
-                type="button"
-                className="fmc-account-auth__link-button"
-                disabled={submitting}
-                onClick={() => {
-                  setStep("email");
-                  setCode("");
-                  setError(null);
-                }}
-              >
-                Pedir otro código
-              </button>
+              {limits.canRequestAnother ? (
+                <button
+                  type="button"
+                  className="fmc-account-auth__link-button"
+                  disabled={submitting}
+                  onClick={() => {
+                    setStep("email");
+                    setCode("");
+                    setError(null);
+                  }}
+                >
+                  Pedir otro código
+                </button>
+              ) : (
+                <span />
+              )}
               <Button
                 type="submit"
                 className="fmc-button"
-                disabled={submitting}
+                disabled={submitting || limits.codeSpent}
               >
                 {submitting ? (
                   <Spinner

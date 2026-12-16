@@ -12,6 +12,7 @@ import {
   loginAccount,
   verifyAccountCode,
 } from "@/services/account";
+import { useCodeLimits } from "./useCodeLimits";
 
 const ERROR_MESSAGES: Record<string, string> = {
   datos_invalidos: "Revisa el correo ingresado e inténtalo de nuevo.",
@@ -24,6 +25,8 @@ const ERROR_MESSAGES: Record<string, string> = {
     "No pudimos verificar que eres una persona. Recarga la página e inténtalo de nuevo.",
   no_se_pudo_enviar:
     "No pudimos enviar el correo. Inténtalo de nuevo en un momento.",
+  demasiadas_peticiones:
+    "Hiciste varias solicitudes seguidas. Espera un minuto e inténtalo de nuevo.",
 };
 
 const UNAVAILABLE_MESSAGE =
@@ -50,6 +53,7 @@ export const AccountAuth: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [validated, setValidated] = useState(false);
   const turnstile = useRef<TurnstileHandle>(null);
+  const limits = useCodeLimits();
 
   // Quien ya tiene sesión no necesita este formulario: `navigate` recarga la
   // página (ver `StaticRouter`), así que entre el montaje y esa recarga no
@@ -59,6 +63,8 @@ export const AccountAuth: React.FC = () => {
   }, [session, navigate]);
 
   if (session) return <Loader show />;
+
+  const blocked = limits.blocks(email);
 
   const sendCode = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -74,11 +80,15 @@ export const AccountAuth: React.FC = () => {
     const turnstileToken = await turnstile.current?.getToken();
 
     try {
-      await loginAccount(email.trim(), turnstileToken);
+      const result = await loginAccount(email.trim(), turnstileToken);
+      limits.codeSent(email, result);
+      setCode("");
       setStep("code");
       setValidated(false);
     } catch (requestError) {
-      setError(messageFor(requestError));
+      if (!limits.sendFailed(email, requestError)) {
+        setError(messageFor(requestError));
+      }
     } finally {
       turnstile.current?.reset();
       setSubmitting(false);
@@ -102,7 +112,7 @@ export const AccountAuth: React.FC = () => {
       setAccountSession(accountSession);
       navigate(URLS.accountOrders);
     } catch (requestError) {
-      setError(messageFor(requestError));
+      setError(limits.verifyFailed(requestError) ?? messageFor(requestError));
     } finally {
       setSubmitting(false);
     }
@@ -144,10 +154,16 @@ export const AccountAuth: React.FC = () => {
                 </Form.Group>
               </fieldset>
 
-              {error && (
-                <Alert variant="danger" className="mb-3" role="alert">
-                  {error}
+              {blocked ? (
+                <Alert variant="warning" className="mb-3" role="alert">
+                  {limits.limitMessage}
                 </Alert>
+              ) : (
+                error && (
+                  <Alert variant="danger" className="mb-3" role="alert">
+                    {error}
+                  </Alert>
+                )
               )}
 
               <Turnstile ref={turnstile} action="account" />
@@ -156,7 +172,7 @@ export const AccountAuth: React.FC = () => {
                 <Button
                   type="submit"
                   className="fmc-button"
-                  disabled={submitting}
+                  disabled={submitting || blocked}
                 >
                   {submitting ? (
                     <>
@@ -179,75 +195,93 @@ export const AccountAuth: React.FC = () => {
         ) : (
           <>
             <h1 className="fmc-account-auth__title">Revisa tu correo</h1>
-            <p className="fmc-account-auth__lead">
-              Te mandamos un código de 6 dígitos a <strong>{email}</strong>.
-              Vence en 10 minutos.
-            </p>
+            {!limits.exhausted && (
+              <p className="fmc-account-auth__lead">
+                Te mandamos un código de 6 dígitos a <strong>{email}</strong>.
+                Vence en 10 minutos.
+              </p>
+            )}
 
-            <Form noValidate validated={validated} onSubmit={verifyCode}>
-              <fieldset disabled={submitting}>
-                <Form.Group controlId="account-code" className="mb-3">
-                  <Form.Control
-                    required
-                    type="text"
-                    inputMode="numeric"
-                    autoComplete="one-time-code"
-                    placeholder="000000"
-                    pattern="^[0-9]{6}$"
-                    maxLength={6}
-                    className="fmc-account-auth__code-input"
-                    value={code}
-                    onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-                  />
-                  <Form.Control.Feedback type="invalid">
-                    Ingresa el código de 6 dígitos.
-                  </Form.Control.Feedback>
-                </Form.Group>
-              </fieldset>
+            {limits.exhausted ? (
+              <Alert variant="warning" className="mb-0" role="alert">
+                {limits.limitMessage}
+              </Alert>
+            ) : (
+              <Form noValidate validated={validated} onSubmit={verifyCode}>
+                <fieldset disabled={submitting || limits.codeSpent}>
+                  <Form.Group controlId="account-code" className="mb-3">
+                    <Form.Control
+                      required
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="one-time-code"
+                      placeholder="000000"
+                      pattern="^[0-9]{6}$"
+                      maxLength={6}
+                      className="fmc-account-auth__code-input"
+                      value={code}
+                      onChange={(e) =>
+                        setCode(e.target.value.replace(/\D/g, ""))
+                      }
+                    />
+                    <Form.Control.Feedback type="invalid">
+                      Ingresa el código de 6 dígitos.
+                    </Form.Control.Feedback>
+                  </Form.Group>
+                </fieldset>
 
-              {error && (
-                <Alert variant="danger" className="mb-3" role="alert">
-                  {error}
-                </Alert>
-              )}
+                {error && (
+                  <Alert variant="danger" className="mb-3" role="alert">
+                    {error}
+                  </Alert>
+                )}
 
-              <div className="d-flex justify-content-center mt-2">
-                <Button
-                  type="submit"
-                  className="fmc-button"
-                  disabled={submitting}
-                >
-                  {submitting ? (
-                    <>
-                      <Spinner
-                        as="span"
-                        animation="border"
-                        size="sm"
-                        aria-hidden="true"
-                        className="me-2"
-                      />
-                      Verificando…
-                    </>
-                  ) : (
-                    "Entrar"
-                  )}
-                </Button>
-              </div>
+                <div className="d-flex justify-content-center mt-2">
+                  <Button
+                    type="submit"
+                    className="fmc-button"
+                    disabled={submitting || limits.codeSpent}
+                  >
+                    {submitting ? (
+                      <>
+                        <Spinner
+                          as="span"
+                          animation="border"
+                          size="sm"
+                          aria-hidden="true"
+                          className="me-2"
+                        />
+                        Verificando…
+                      </>
+                    ) : (
+                      "Entrar"
+                    )}
+                  </Button>
+                </div>
 
-              <div className="text-center mt-3">
-                <button
-                  type="button"
-                  className="fmc-account-auth__link-button"
-                  onClick={() => {
-                    setStep("identity");
-                    setCode("");
-                    setError(null);
-                  }}
-                >
-                  Pedir otro código
-                </button>
-              </div>
-            </Form>
+                {limits.lastCodeNote && (
+                  <p className="text-center small mt-3 mb-0">
+                    {limits.lastCodeNote}
+                  </p>
+                )}
+
+                {limits.canRequestAnother && (
+                  <div className="text-center mt-3">
+                    <button
+                      type="button"
+                      className="fmc-account-auth__link-button"
+                      onClick={() => {
+                        setStep("identity");
+                        setCode("");
+                        setError(null);
+                      }}
+                    >
+                      Pedir otro código
+                    </button>
+                  </div>
+                )}
+              </Form>
+            )}
           </>
         )}
       </div>
