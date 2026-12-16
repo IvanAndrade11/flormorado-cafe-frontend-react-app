@@ -12,6 +12,19 @@ export interface IAccountCustomer {
   ciudad: string;
 }
 
+export type CodeLimitScope = "correo" | "general";
+
+/**
+ * Respuesta al pedir un código. `codigosRestantes` llegó en FMC-0056: un
+ * backend anterior no lo manda, y entonces no se sabe cuántos quedan.
+ */
+export interface ICodeSent {
+  enviado: true;
+  codigosRestantes?: number;
+  alcance?: CodeLimitScope;
+  disponibleDesde?: string;
+}
+
 /** Lo que se guarda en Redux/localStorage: el token vigente y el perfil. */
 export interface IAccountSession {
   token: string;
