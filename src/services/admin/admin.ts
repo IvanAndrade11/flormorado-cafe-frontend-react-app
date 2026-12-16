@@ -92,7 +92,17 @@ export const loginToPanel = async (key: string): Promise<boolean> => {
 
 export const logoutOfPanel = (): void => clearStoredAdminKey();
 
-export interface FetchOrdersParams {
+export interface PageParams {
+  limit?: number;
+  offset?: number;
+}
+
+const setPage = (search: URLSearchParams, { limit, offset }: PageParams) => {
+  if (limit) search.set("limit", String(limit));
+  if (offset) search.set("offset", String(offset));
+};
+
+export interface FetchOrdersParams extends PageParams {
   q?: string;
   status?: string;
 }
@@ -101,6 +111,7 @@ export const fetchOrders = (params: FetchOrdersParams = {}) => {
   const search = new URLSearchParams();
   if (params.q) search.set("q", params.q);
   if (params.status) search.set("status", params.status);
+  setPage(search, params);
   const qs = search.toString();
 
   return request<{ pedidos: IAdminOrderListItem[]; total: number }>(
@@ -117,7 +128,7 @@ export const updateOrderStatus = (id: string, status: string) =>
     body: { status },
   });
 
-export interface FetchCustomersParams {
+export interface FetchCustomersParams extends PageParams {
   q?: string;
   /** "1" solo quienes autorizaron novedades, "0" solo los que están de baja. */
   marketing?: string;
@@ -127,6 +138,7 @@ export const fetchCustomers = (params: FetchCustomersParams = {}) => {
   const search = new URLSearchParams();
   if (params.q) search.set("q", params.q);
   if (params.marketing) search.set("marketing", params.marketing);
+  setPage(search, params);
   const qs = search.toString();
 
   return request<{ clientes: IAdminCustomer[]; total: number }>(
@@ -156,8 +168,16 @@ export const closeAccountSessions = (accountId: number) =>
     method: "PATCH",
   });
 
-export const fetchContactMessages = () =>
-  request<{ mensajes: IAdminContactMessage[] }>("/admin/contact-messages");
+// `total` falta con un backend anterior a FMC-0055, que devuelve todos los mensajes de una vez.
+export const fetchContactMessages = (params: PageParams = {}) => {
+  const search = new URLSearchParams();
+  setPage(search, params);
+  const qs = search.toString();
+
+  return request<{ mensajes: IAdminContactMessage[]; total?: number }>(
+    `/admin/contact-messages${qs ? `?${qs}` : ""}`,
+  );
+};
 
 export const updateContactMessageStatus = (
   id: number,

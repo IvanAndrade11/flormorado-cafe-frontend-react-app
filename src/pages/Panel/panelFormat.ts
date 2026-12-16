@@ -35,8 +35,6 @@ export const hasNotificationFailure = (
   ...statuses: (string | undefined)[]
 ): boolean => statuses.some((status) => status?.startsWith("fallo"));
 
-/** "12 pedido(s)", o "Mostrando 50 de 120" cuando la lista se recortó y hay que afinar la búsqueda. */
+/** "12 pedido(s)", o "Mostrando 50 de 120 pedido(s)" mientras quedan páginas por cargar. */
 export const countLabel = (shown: number, total: number, noun: string) =>
-  shown < total
-    ? `Mostrando ${shown} de ${total} ${noun} — afina la búsqueda para ver el resto`
-    : `${total} ${noun}`;
+  shown < total ? `Mostrando ${shown} de ${total} ${noun}` : `${total} ${noun}`;

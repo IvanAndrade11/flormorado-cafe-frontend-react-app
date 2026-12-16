@@ -9,7 +9,9 @@ import {
 import { IAdminContactMessage } from "@/types/admin";
 
 import { PanelBadge } from "../PanelBadge/PanelBadge";
-import { formatDate, hasNotificationFailure } from "../panelFormat";
+import { PanelLoadMore } from "../PanelLoadMore/PanelLoadMore";
+import { countLabel, formatDate, hasNotificationFailure } from "../panelFormat";
+import { appendById, PAGE_SIZE, refreshLimit } from "../panelPaging";
 import {
   ContactMessageDetail,
   SUBJECT_LABELS,
@@ -23,27 +25,58 @@ export const ContactMessagesPanel: React.FC<ContactMessagesPanelProps> = ({
   onUnauthorized,
 }) => {
   const [messages, setMessages] = useState<IAdminContactMessage[]>([]);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [loadMoreError, setLoadMoreError] = useState(false);
   const [updating, setUpdating] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setLoadError(false);
+  const load = useCallback(
+    async (limit = PAGE_SIZE) => {
+      setLoading(true);
+      setLoadError(false);
+      setLoadMoreError(false);
+      try {
+        const { mensajes, total: count } = await fetchContactMessages({
+          limit,
+        });
+        setMessages(mensajes);
+        setTotal(count ?? mensajes.length);
+      } catch (error) {
+        if (error instanceof AdminUnauthorizedError) {
+          onUnauthorized();
+          return;
+        }
+        setLoadError(true);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [onUnauthorized],
+  );
+
+  const loadMore = async () => {
+    setLoadingMore(true);
+    setLoadMoreError(false);
     try {
-      const { mensajes } = await fetchContactMessages();
-      setMessages(mensajes);
+      const { mensajes, total: count } = await fetchContactMessages({
+        limit: PAGE_SIZE,
+        offset: messages.length,
+      });
+      setMessages((current) => appendById(current, mensajes));
+      setTotal(count ?? messages.length);
     } catch (error) {
       if (error instanceof AdminUnauthorizedError) {
         onUnauthorized();
         return;
       }
-      setLoadError(true);
+      setLoadMoreError(true);
     } finally {
-      setLoading(false);
+      setLoadingMore(false);
     }
-  }, [onUnauthorized]);
+  };
 
   // Diferido a un microtask: `load` fija estado apenas se invoca, y
   // react-hooks/set-state-in-effect exige que fijar estado ocurra en un
@@ -59,7 +92,7 @@ export const ContactMessagesPanel: React.FC<ContactMessagesPanelProps> = ({
         message.id,
         message.status === "atendido" ? "nuevo" : "atendido",
       );
-      await load();
+      await load(refreshLimit(messages.length));
     } catch (error) {
       if (error instanceof AdminUnauthorizedError) {
         onUnauthorized();
@@ -103,48 +136,65 @@ export const ContactMessagesPanel: React.FC<ContactMessagesPanelProps> = ({
       )}
 
       {!loading && !loadError && messages.length > 0 && (
-        <div className="fmc-panel__table-wrap">
-          <Table responsive hover className="fmc-panel__table">
-            <thead>
-              <tr>
-                <th>Fecha</th>
-                <th>Nombre</th>
-                <th>Asunto</th>
-                <th>Mensaje</th>
-                <th>Estado</th>
-              </tr>
-            </thead>
-            <tbody>
-              {messages.map((message) => (
-                <tr
-                  key={message.id}
-                  className="fmc-panel__row"
-                  onClick={() => setSelectedId(message.id)}
-                >
-                  <td>{formatDate(message.created_at)}</td>
-                  <td>{message.name}</td>
-                  <td>{SUBJECT_LABELS[message.subject] ?? message.subject}</td>
-                  <td className="fmc-panel__message-cell">{message.message}</td>
-                  <td>
-                    {message.status === "atendido" ? (
-                      <PanelBadge variant="done">Atendido</PanelBadge>
-                    ) : (
-                      <PanelBadge variant="wait">Nuevo</PanelBadge>
-                    )}
-                    {hasNotificationFailure(message.email_status) && (
-                      <>
-                        {" "}
-                        <PanelBadge variant="block">
-                          Notificación fallida
-                        </PanelBadge>
-                      </>
-                    )}
-                  </td>
+        <>
+          <p className="fmc-panel__count">
+            {countLabel(messages.length, total, "mensaje(s)")}
+          </p>
+          <div className="fmc-panel__table-wrap">
+            <Table responsive hover className="fmc-panel__table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Nombre</th>
+                  <th>Asunto</th>
+                  <th>Mensaje</th>
+                  <th>Estado</th>
                 </tr>
-              ))}
-            </tbody>
-          </Table>
-        </div>
+              </thead>
+              <tbody>
+                {messages.map((message) => (
+                  <tr
+                    key={message.id}
+                    className="fmc-panel__row"
+                    onClick={() => setSelectedId(message.id)}
+                  >
+                    <td>{formatDate(message.created_at)}</td>
+                    <td>{message.name}</td>
+                    <td>
+                      {SUBJECT_LABELS[message.subject] ?? message.subject}
+                    </td>
+                    <td className="fmc-panel__message-cell">
+                      {message.message}
+                    </td>
+                    <td>
+                      {message.status === "atendido" ? (
+                        <PanelBadge variant="done">Atendido</PanelBadge>
+                      ) : (
+                        <PanelBadge variant="wait">Nuevo</PanelBadge>
+                      )}
+                      {hasNotificationFailure(message.email_status) && (
+                        <>
+                          {" "}
+                          <PanelBadge variant="block">
+                            Notificación fallida
+                          </PanelBadge>
+                        </>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </Table>
+          </div>
+          <PanelLoadMore
+            shown={messages.length}
+            total={total}
+            loading={loadingMore}
+            failed={loadMoreError}
+            noun="mensajes"
+            onLoadMore={loadMore}
+          />
+        </>
       )}
 
       {selected && (

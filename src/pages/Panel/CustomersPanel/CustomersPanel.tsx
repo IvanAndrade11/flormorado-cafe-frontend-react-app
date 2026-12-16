@@ -11,6 +11,8 @@ import {
   type PanelFilterValues,
 } from "../PanelFilters/PanelFilters";
 import { cop, countLabel } from "../panelFormat";
+import { PanelLoadMore } from "../PanelLoadMore/PanelLoadMore";
+import { appendById, PAGE_SIZE, refreshLimit } from "../panelPaging";
 import { CustomerDetail } from "./CustomerDetail/CustomerDetail";
 
 const MARKETING_FILTER_OPTIONS = [
@@ -31,16 +33,20 @@ export const CustomersPanel: React.FC<CustomersPanelProps> = ({
   const [applied, setApplied] = useState<PanelFilterValues>(EMPTY_FILTERS);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [loadMoreError, setLoadMoreError] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
   const load = useCallback(
-    async (filters: PanelFilterValues = EMPTY_FILTERS) => {
+    async (filters: PanelFilterValues = EMPTY_FILTERS, limit = PAGE_SIZE) => {
       setLoading(true);
       setLoadError(false);
+      setLoadMoreError(false);
       try {
         const { clientes, total: count } = await fetchCustomers({
           q: filters.q || undefined,
           marketing: filters.option || undefined,
+          limit,
         });
         setCustomers(clientes);
         setTotal(count);
@@ -67,6 +73,29 @@ export const CustomersPanel: React.FC<CustomersPanelProps> = ({
   const handleSearch = (filters: PanelFilterValues) => {
     setApplied(filters);
     load(filters);
+  };
+
+  const loadMore = async () => {
+    setLoadingMore(true);
+    setLoadMoreError(false);
+    try {
+      const { clientes, total: count } = await fetchCustomers({
+        q: applied.q || undefined,
+        marketing: applied.option || undefined,
+        limit: PAGE_SIZE,
+        offset: customers.length,
+      });
+      setCustomers((current) => appendById(current, clientes));
+      setTotal(count);
+    } catch (error) {
+      if (error instanceof AdminUnauthorizedError) {
+        onUnauthorized();
+        return;
+      }
+      setLoadMoreError(true);
+    } finally {
+      setLoadingMore(false);
+    }
   };
 
   return (
@@ -164,6 +193,14 @@ export const CustomersPanel: React.FC<CustomersPanelProps> = ({
               </tbody>
             </Table>
           </div>
+          <PanelLoadMore
+            shown={customers.length}
+            total={total}
+            loading={loadingMore}
+            failed={loadMoreError}
+            noun="clientes"
+            onLoadMore={loadMore}
+          />
         </>
       )}
 
@@ -171,7 +208,7 @@ export const CustomersPanel: React.FC<CustomersPanelProps> = ({
         <CustomerDetail
           customerId={selectedId}
           onClose={() => setSelectedId(null)}
-          onChanged={() => load(applied)}
+          onChanged={() => load(applied, refreshLimit(customers.length))}
           onUnauthorized={onUnauthorized}
         />
       )}

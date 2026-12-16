@@ -17,6 +17,8 @@ import {
   formatDate,
   hasNotificationFailure,
 } from "../panelFormat";
+import { PanelLoadMore } from "../PanelLoadMore/PanelLoadMore";
+import { appendById, PAGE_SIZE, refreshLimit } from "../panelPaging";
 import { OrderDetail } from "./OrderDetail/OrderDetail";
 
 interface OrdersPanelProps {
@@ -38,17 +40,21 @@ export const OrdersPanel: React.FC<OrdersPanelProps> = ({ onUnauthorized }) => {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [loadMoreError, setLoadMoreError] = useState(false);
   const [applied, setApplied] = useState<PanelFilterValues>(EMPTY_FILTERS);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const load = useCallback(
-    async (filters: PanelFilterValues = EMPTY_FILTERS) => {
+    async (filters: PanelFilterValues = EMPTY_FILTERS, limit = PAGE_SIZE) => {
       setLoading(true);
       setLoadError(false);
+      setLoadMoreError(false);
       try {
         const { pedidos, total: count } = await fetchOrders({
           q: filters.q || undefined,
           status: filters.option || undefined,
+          limit,
         });
         setOrders(pedidos);
         setTotal(count);
@@ -81,7 +87,30 @@ export const OrdersPanel: React.FC<OrdersPanelProps> = ({ onUnauthorized }) => {
   };
 
   const handleStatusChanged = () => {
-    load(applied);
+    load(applied, refreshLimit(orders.length));
+  };
+
+  const loadMore = async () => {
+    setLoadingMore(true);
+    setLoadMoreError(false);
+    try {
+      const { pedidos, total: count } = await fetchOrders({
+        q: applied.q || undefined,
+        status: applied.option || undefined,
+        limit: PAGE_SIZE,
+        offset: orders.length,
+      });
+      setOrders((current) => appendById(current, pedidos));
+      setTotal(count);
+    } catch (error) {
+      if (error instanceof AdminUnauthorizedError) {
+        onUnauthorized();
+        return;
+      }
+      setLoadMoreError(true);
+    } finally {
+      setLoadingMore(false);
+    }
   };
 
   return (
@@ -166,6 +195,14 @@ export const OrdersPanel: React.FC<OrdersPanelProps> = ({ onUnauthorized }) => {
               </tbody>
             </Table>
           </div>
+          <PanelLoadMore
+            shown={orders.length}
+            total={total}
+            loading={loadingMore}
+            failed={loadMoreError}
+            noun="pedidos"
+            onLoadMore={loadMore}
+          />
         </>
       )}
 

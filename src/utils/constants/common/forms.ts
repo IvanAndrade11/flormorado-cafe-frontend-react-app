@@ -208,6 +208,22 @@ export const PAYMENT_FORM_FIELDS = [
         minLength: 5,
         maxLength: 15,
         feedback: "Ingresa un número de documento válido.",
+        hideWhen: { field: "documentType", equals: "PA" },
+      },
+      // Mismo campo con otra regla: un pasaporte puede llevar letras (FMC-0055).
+      {
+        colId: 3,
+        md: 7,
+        name: "documentNumber",
+        label: "Número de pasaporte",
+        type: "text",
+        required: true,
+        pattern: "^[A-Za-z0-9]{5,15}$",
+        minLength: 5,
+        maxLength: 15,
+        feedback:
+          "Ingresa un número de pasaporte válido, solo letras y números.",
+        showWhen: { field: "documentType", equals: "PA" },
       },
     ],
   },

@@ -177,6 +177,20 @@ $panel-block-wash: #f6ded3;
     font-weight: 700;
   }
 
+  &__load-more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  &__load-more-error {
+    color: $panel-block;
+    font-size: 0.92rem;
+    margin: 0;
+  }
+
   // El truco para redondear una tabla: el radio va en el contenedor, no en
   // <table>, porque las celdas rellenan las esquinas del elemento tabla.
   &__table-wrap {
