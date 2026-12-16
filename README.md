@@ -170,7 +170,7 @@ Las variables de entorno se gestionan a través de [`dotenv-webpack`](https://ww
 | **`build`**          | `npm run build`        | Genera el bundle optimizado para producción en la carpeta `dist/`.                                          |
 | **`preview`**        | `npm run preview`      | Sirve la carpeta `dist/` localmente para previsualizar el build de producción.                              |
 | **`deploy`**         | `npm run deploy`       | Despliega la carpeta `dist/` a GitHub Pages (ejecuta `predeploy` automáticamente).                          |
-| **`predeploy`**      | *(automático)*         | Ejecuta `build` y crea `dist/CNAME` con el dominio `flormoradocafe.com`.                                    |
+| **`predeploy`**      | *(automático)*         | Comprueba que estés en `main` al día con `origin/main`, ejecuta `build` y crea `dist/CNAME` con el dominio `flormoradocafe.com`. |
 | **`prettier`**       | `npm run prettier`     | Formatea todo el código fuente con Prettier.                                                                |
 | **`prettier:check`** | `npm run prettier:check` | Verifica que el código cumpla con las reglas de formato de Prettier (sin modificar archivos).              |
 | **`lint`**           | `npm run lint`         | Corre ESLint sobre `src/**/*.{ts,tsx}`.                                                                      |
@@ -192,9 +192,10 @@ npm run deploy
 
 Este comando ejecuta automáticamente:
 
-1. `npm run build` — Compila el proyecto en modo producción.
-2. Crea el archivo `dist/CNAME` con el valor `flormoradocafe.com`.
-3. Publica los archivos estáticos de `dist/` en la rama `gh-pages` usando el paquete [`gh-pages`](https://www.npmjs.com/package/gh-pages).
+1. `scripts/check-deploy.mjs` — Se niega a publicar si no estás en `main`, si hay cambios sin commit o si `main` no coincide con `origin/main` (`FMC-0055`). Este deploy no pasa por el CI: publica lo que haya en tu carpeta, y sin esta comprobación una rama a medio revisar llegaba a producción. En una emergencia, `FMC_DEPLOY_ANYWAY=1 npm run deploy` se la salta.
+2. `npm run build` — Compila el proyecto en modo producción.
+3. Crea el archivo `dist/CNAME` con el valor `flormoradocafe.com`.
+4. Publica los archivos estáticos de `dist/` en la rama `gh-pages` usando el paquete [`gh-pages`](https://www.npmjs.com/package/gh-pages).
 
 > **Orden con el backend:** cuando un cambio toca los dos repos, primero se mezcla el backend y después se despliega este. En `FMC-0053` no es opcional: con la sesión iniciada, el checkout manda el encabezado `Authorization`, que un backend anterior rechaza por CORS, y el pedido no se crea.
 >
