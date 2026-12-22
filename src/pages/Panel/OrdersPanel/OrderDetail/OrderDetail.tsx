@@ -6,16 +6,36 @@ import {
   fetchOrderDetail,
   updateOrderStatus,
 } from "@/services/admin";
-import { IAdminOrderDetail } from "@/types/admin";
+import { IAdminOrder, IAdminOrderDetail } from "@/types/admin";
 import {
   nextOrderStatuses,
   nextStepHint,
   ORDER_STATUS_LABELS,
   orderStatusVariant,
+  PAYMENT_METHOD_LABELS,
 } from "@/utils/constants";
 
+import { alertText } from "../../AlertsPanel/alertText";
 import { PanelBadge } from "../../PanelBadge/PanelBadge";
-import { cop, formatDate, notificationInfo } from "../../panelFormat";
+import {
+  cop,
+  formatDate,
+  formatDateTime,
+  notificationInfo,
+} from "../../panelFormat";
+import { ACTOR_LABELS } from "../../paymentFormat";
+import { OrderPayments } from "../OrderPayments/OrderPayments";
+
+const paymentProgress = (order: IAdminOrder): string => {
+  if (order.paid_at) return `Pagado: ${formatDateTime(order.paid_at)}`;
+  if (order.status !== "nuevo") return "Sin pagar";
+  if (order.mp_in_progress_since) {
+    return `Pago en proceso desde ${formatDateTime(order.mp_in_progress_since)}`;
+  }
+  return order.mp_expires_at
+    ? `Sin pagar. Puede hacerlo hasta: ${formatDateTime(order.mp_expires_at)}`
+    : "Sin pagar";
+};
 
 interface OrderDetailProps {
   orderId: string;
@@ -80,6 +100,9 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
     }
   };
 
+  const viaMercadoPago = detail?.order.payment_method === "mercado_pago";
+  const alerts = detail?.alerts ?? [];
+
   const allowedNext = detail
     ? nextOrderStatuses(detail.order.payment_method, detail.order.status)
     : [];
@@ -96,7 +119,7 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
         <Modal.Title>Pedido {orderId}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        {loading && (
+        {loading && !detail && (
           <div className="fmc-panel__loading">
             <Spinner animation="border" size="sm" className="me-2" />
             Cargando…
@@ -109,8 +132,25 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
           </div>
         )}
 
-        {!loading && !loadError && detail && (
+        {!loadError && detail && (
           <>
+            {alerts.map((alert) => {
+              const text = alertText(alert);
+              return (
+                <div
+                  key={alert.id}
+                  className="fmc-panel__callout fmc-panel__callout--block"
+                >
+                  <p className="fmc-panel__callout-label">
+                    Alerta: {text.title}
+                  </p>
+                  <p className="fmc-panel__callout-body">
+                    {text.what} {text.next}
+                  </p>
+                </div>
+              );
+            })}
+
             {!detail.order.prices_verified && (
               <div className="fmc-panel__callout fmc-panel__callout--warn">
                 <p className="fmc-panel__callout-label">
@@ -153,9 +193,14 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
                 <div>
                   <dt>Pago</dt>
                   <dd>
-                    {detail.order.payment_method === "bre_b"
-                      ? "Llave BRE-B"
-                      : "Contraentrega"}
+                    {PAYMENT_METHOD_LABELS[detail.order.payment_method] ??
+                      detail.order.payment_method}
+                    {viaMercadoPago && (
+                      <>
+                        <br />
+                        {paymentProgress(detail.order)}
+                      </>
+                    )}
                     <br />
                     Subtotal: {cop(detail.order.subtotal)}
                     <br />
@@ -206,6 +251,19 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
               </div>
             </div>
 
+            {viaMercadoPago && detail.payments && (
+              <OrderPayments
+                detail={detail}
+                refreshing={loading}
+                onRefresh={() => void load()}
+                onChanged={() => {
+                  onStatusChanged();
+                  void load();
+                }}
+                onUnauthorized={onUnauthorized}
+              />
+            )}
+
             <div className="fmc-panel__detail-section">
               <h3 className="fmc-panel__section-title">
                 Estado:{" "}
@@ -221,6 +279,15 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
                   <p className="fmc-panel__callout-body">{hint}</p>
                 </div>
               )}
+
+              {viaMercadoPago &&
+                detail.order.paid_at &&
+                detail.order.status !== "cancelado" && (
+                  <p className="fmc-panel__muted">
+                    Si lo cancelas, su pago queda por devolver y la devolución
+                    se hace a mano en Mercado Pago.
+                  </p>
+                )}
 
               {changeError && (
                 <div className="fmc-panel__error" role="alert">
@@ -276,6 +343,8 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
                         entry.from_status}{" "}
                       →{" "}
                       {ORDER_STATUS_LABELS[entry.to_status] ?? entry.to_status}
+                      {entry.actor &&
+                        ` · ${ACTOR_LABELS[entry.actor] ?? entry.actor}`}
                     </li>
                   ))}
                 </ul>

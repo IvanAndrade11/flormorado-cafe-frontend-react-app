@@ -7,6 +7,7 @@ export type ProductCategory = "CAFÉ" | "SAGÚ" | "OTROS PRODUCTOS";
 
 export interface IFeatureFlags {
   testFlag: boolean;
+  mercadoPagoEnabled: boolean;
   storeProducts: string;
   storeCategories: string;
   coffeeGrowers: string;

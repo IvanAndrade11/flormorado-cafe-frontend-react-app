@@ -318,6 +318,14 @@ $panel-block-wash: #f6ded3;
         color: $panel-wait;
       }
     }
+
+    &--block {
+      background: $panel-block-wash;
+
+      .fmc-panel__callout-label {
+        color: $panel-block;
+      }
+    }
   }
 
   &__detail-section {
@@ -385,6 +393,61 @@ $panel-block-wash: #f6ded3;
     align-items: center;
     gap: 0.6rem;
     margin: 0 0 1.5rem;
+  }
+
+  // La cuenta de una devolución: se lee como un recibo, con el saldo al final.
+  &__figures {
+    max-width: 26rem;
+    margin: 0 0 1rem;
+    font-size: 0.92rem;
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.15rem 0;
+    }
+
+    dt {
+      font-weight: normal;
+    }
+
+    dd {
+      margin: 0;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &-total {
+      margin-top: 0.25rem;
+      border-top: 1px solid $panel-rule;
+      padding-top: 0.4rem !important;
+
+      dt,
+      dd {
+        font-weight: 700;
+      }
+    }
+  }
+
+  &__movement-form {
+    margin-top: 1rem;
+    padding: 1rem 1.1rem;
+    background: $principal-beige;
+    border: 1px solid $panel-rule;
+    border-radius: 0.6rem;
+
+    .fmc-panel__status-actions {
+      margin-bottom: 0;
+    }
+  }
+
+  &__inline-action {
+    padding: 0;
+    color: $principal-purple;
+    font-size: 0.85rem;
+    font-weight: 600;
+    vertical-align: baseline;
   }
 
   &__status-button {

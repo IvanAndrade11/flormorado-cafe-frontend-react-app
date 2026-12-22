@@ -11,6 +11,13 @@ export const formatDate = (iso: string) =>
     month: "numeric",
   });
 
+/** Con la hora: en un pago o un reembolso el día no alcanza para saber qué pasó primero. */
+export const formatDateTime = (iso: string) =>
+  new Date(iso).toLocaleString("es-CO", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+
 export interface NotificationInfo {
   label: string;
   variant: PanelBadgeVariant;
@@ -26,6 +33,10 @@ export const notificationInfo = (status: string): NotificationInfo => {
     return { label: "No llegó", variant: "block" };
   if (status === "enviado") return { label: "Enviado", variant: "done" };
   if (status === "pendiente") return { label: "Pendiente", variant: "wait" };
+  if (status === "espera_pago")
+    return { label: "Sale cuando se apruebe el pago", variant: "muted" };
+  if (status.startsWith("reintentando"))
+    return { label: "Reintentando", variant: "wait" };
   if (status === "no_aplica") return { label: "No aplica", variant: "muted" };
   return { label: status, variant: "muted" };
 };

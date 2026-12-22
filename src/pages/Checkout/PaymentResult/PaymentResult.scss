@@ -1,0 +1,54 @@
+@use "@/styles/globals.scss" as *;
+
+.fmc-payment-result {
+  max-width: 38rem;
+  margin: 1rem auto 3rem;
+  padding: 2rem 1.75rem;
+  background: #fff;
+  border-top: 4px solid $principal-purple;
+  border-radius: 0.75rem;
+  box-shadow: 0 6px 24px rgba(59, 35, 20, 0.14);
+  color: $principal-cafe;
+  text-align: center;
+
+  @media screen and (max-width: 576px) {
+    padding: 1.5rem 1rem;
+  }
+
+  h1 {
+    margin-bottom: 0.75rem;
+    font-family: "Economica";
+    font-weight: bold;
+    font-size: 2.2rem;
+    line-height: 1.1;
+    color: $principal-purple;
+  }
+
+  p {
+    margin: 0 auto 0.75rem;
+    max-width: 32rem;
+  }
+
+  &__order {
+    font-size: 0.95rem;
+    color: #8a7566;
+
+    strong {
+      color: $principal-cafe;
+      white-space: nowrap;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .spinner-border {
+    margin-bottom: 1rem;
+    color: $principal-purple;
+  }
+}

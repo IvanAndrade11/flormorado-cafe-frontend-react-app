@@ -4,11 +4,9 @@ import React, { useEffect, useState } from "react";
 import { Button, Image } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { IBreBInstructions, IOrderConfirmation } from "@/types/orders";
-import { formatPrice, icons, images, URLS } from "@/utils/constants";
+import { DELIVERY_WINDOW, icons, images, URLS } from "@/utils/constants";
 
-// Espacio que no parte línea: un precio no debe quedar con el "$" en un renglón
-// y el número en el siguiente, cosa que pasa en celular.
-const cop = (value: number) => `$ ${formatPrice(value)}`;
+import { cop } from "../checkoutFormat";
 
 type CopyState = "idle" | "copied" | "failed";
 
@@ -125,6 +123,11 @@ export const OrderConfirmation: React.FC<{
           <p>
             Pagas al recibir tu pedido. Ten listos <strong>{cop(total)}</strong>{" "}
             en efectivo cuando llegue el domiciliario.
+          </p>
+        ) : paymentMethod === "mercado_pago" ? (
+          <p>
+            Tu pago de <strong>{cop(total)}</strong> quedó aprobado. Preparamos
+            tu pedido y te lo entregamos en <strong>{DELIVERY_WINDOW}</strong>.
           </p>
         ) : breB ? (
           <BreBPayment instructions={breB} orderId={orderId} total={total} />

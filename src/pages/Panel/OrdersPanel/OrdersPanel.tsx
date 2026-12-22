@@ -1,7 +1,11 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Spinner, Table } from "react-bootstrap";
 
-import { AdminUnauthorizedError, fetchOrders } from "@/services/admin";
+import {
+  AdminUnauthorizedError,
+  fetchOrders,
+  type FetchOrdersParams,
+} from "@/services/admin";
 import { IAdminOrderListItem } from "@/types/admin";
 import { orderStatusVariant, ORDER_STATUS_LABELS } from "@/utils/constants";
 
@@ -25,6 +29,9 @@ interface OrdersPanelProps {
   onUnauthorized: () => void;
 }
 
+const REFUND_FILTER = "devoluciones";
+const ALERT_FILTER = "alertas";
+
 const STATUS_FILTER_OPTIONS = [
   { value: "", label: "Todos los estados" },
   { value: "nuevo", label: "Nuevo" },
@@ -33,7 +40,19 @@ const STATUS_FILTER_OPTIONS = [
   { value: "por_entregar", label: "Por entregar" },
   { value: "entregado", label: "Entregado" },
   { value: "cancelado", label: "Cancelado" },
+  { value: REFUND_FILTER, label: "Con devoluciones por cerrar" },
+  { value: ALERT_FILTER, label: "Con alertas abiertas" },
 ];
+
+// Los dos últimos no son estados del pedido: viajan en su propio parámetro.
+const filterParams = ({ q, option }: PanelFilterValues): FetchOrdersParams => ({
+  q: q || undefined,
+  ...(option === REFUND_FILTER
+    ? { refund: "pendiente" }
+    : option === ALERT_FILTER
+      ? { withAlerts: true }
+      : { status: option || undefined }),
+});
 
 export const OrdersPanel: React.FC<OrdersPanelProps> = ({ onUnauthorized }) => {
   const [orders, setOrders] = useState<IAdminOrderListItem[]>([]);
@@ -52,8 +71,7 @@ export const OrdersPanel: React.FC<OrdersPanelProps> = ({ onUnauthorized }) => {
       setLoadMoreError(false);
       try {
         const { pedidos, total: count } = await fetchOrders({
-          q: filters.q || undefined,
-          status: filters.option || undefined,
+          ...filterParams(filters),
           limit,
         });
         setOrders(pedidos);
@@ -95,8 +113,7 @@ export const OrdersPanel: React.FC<OrdersPanelProps> = ({ onUnauthorized }) => {
     setLoadMoreError(false);
     try {
       const { pedidos, total: count } = await fetchOrders({
-        q: applied.q || undefined,
-        status: applied.option || undefined,
+        ...filterParams(applied),
         limit: PAGE_SIZE,
         offset: orders.length,
       });
@@ -181,6 +198,27 @@ export const OrdersPanel: React.FC<OrdersPanelProps> = ({ onUnauthorized }) => {
                       <PanelBadge variant={orderStatusVariant(order.status)}>
                         {ORDER_STATUS_LABELS[order.status] ?? order.status}
                       </PanelBadge>
+                      {order.payment_method === "mercado_pago" &&
+                        order.status === "nuevo" && (
+                          <>
+                            {" "}
+                            <PanelBadge variant="muted">Sin pagar</PanelBadge>
+                          </>
+                        )}
+                      {Boolean(order.refunds_pending) && (
+                        <>
+                          {" "}
+                          <PanelBadge variant="wait">
+                            Devolución por cerrar
+                          </PanelBadge>
+                        </>
+                      )}
+                      {Boolean(order.alerts_open) && (
+                        <>
+                          {" "}
+                          <PanelBadge variant="block">Alerta</PanelBadge>
+                        </>
+                      )}
                       {hasNotificationFailure(order.email_status) && (
                         <>
                           {" "}

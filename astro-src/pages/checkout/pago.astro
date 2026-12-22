@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { PaymentResultIsland } from "../../components/PaymentResultIsland";
+
+const pathname = Astro.url.pathname;
+---
+
+<BaseLayout
+  title="Pago de tu pedido | Flormorado Café"
+  description="Consulta el estado del pago de tu pedido de Flormorado Café."
+  noindex
+>
+  <PaymentResultIsland client:only="react" pathname={pathname} />
+</BaseLayout>

@@ -109,6 +109,12 @@ export const Terms: React.FC = () => {
         el tiempo de entrega. Ese correo es tu comprobante: guárdalo.
       </p>
       <p>
+        Si eliges pagar con Mercado Pago, guardamos tu pedido y te llevamos a su
+        página. La compra queda en firme{" "}
+        <strong>cuando se aprueba el pago</strong>, y es en ese momento que te
+        llega el correo.
+      </p>
+      <p>
         Si no te llega en unos minutos, revisa el correo no deseado y
         escríbenos. Un pedido existe aunque el correo falle.
       </p>
@@ -125,13 +131,28 @@ export const Terms: React.FC = () => {
           Verifica siempre el nombre del titular antes de confirmar la
           transferencia.
         </li>
+        <li>
+          <strong>
+            Tarjeta, PSE o Transferencia con Bancolombia, a través de Mercado
+            Pago:
+          </strong>{" "}
+          disponible cuando la veas entre las opciones al finalizar la compra.
+          Pagas en la página de Mercado Pago, así que los datos de tu tarjeta o
+          de tu banco nunca pasan por nosotros. Tienes <strong>24 horas</strong>{" "}
+          para pagar; si no lo haces, el pedido se cancela solo y no te cobramos
+          nada.
+        </li>
       </ul>
+      <p>
+        Si un pago con Mercado Pago se te cobra dos veces, o entra cuando el
+        pedido ya se había cancelado, te devolvemos el valor completo.
+      </p>
 
       <h2 className="h5 mt-4">6. Entrega</h2>
       <p>
         Entregamos en <strong>{DELIVERY_WINDOW}</strong> contados desde el día
-        siguiente a tu pedido. Si pagas por transferencia, el plazo corre desde
-        que confirmamos el pago.
+        siguiente a tu pedido. Si pagas por transferencia o con Mercado Pago, el
+        plazo corre desde que se confirma el pago.
       </p>
       <p>
         Si algo que pediste no está disponible, te avisamos de inmediato y

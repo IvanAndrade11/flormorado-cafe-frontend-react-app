@@ -7,21 +7,25 @@ import { Loader } from "@/components/common";
 import { useAppSelector } from "@/app/providers/redux";
 import { setAccountSession } from "@/utils/constants/redux/sets";
 import {
-  ORDER_STATUS_LABELS,
-  PAYMENT_METHOD_LABELS,
   URLS,
+  customerPaymentMethod,
+  customerStatusLabel,
+  customerStatusVariant,
   formatOrderDate,
   formatPrice,
-  orderStatusVariant,
 } from "@/utils/constants";
 import { IAccountOrder } from "@/types/account";
 import {
   AccountUnauthorizedError,
   fetchAccountOrders,
 } from "@/services/account";
+import { appendById } from "../Panel/panelPaging";
 import { AccountBadge } from "./AccountBadge/AccountBadge";
 import { ChangeEmailModal } from "./ChangeEmailModal/ChangeEmailModal";
 import { OrderDetailModal } from "./OrderDetailModal/OrderDetailModal";
+
+// Pocos a propósito: lo que está en curso siempre es lo más reciente, y el resto está a un botón.
+const ORDERS_PAGE = 8;
 
 /** Historial de la cuenta: los pedidos hechos con la sesión iniciada o con su correo (FMC-0053). */
 export const OrderHistory: React.FC = () => {
@@ -35,6 +39,9 @@ export const OrderHistory: React.FC = () => {
   const sessionRef = useRef(session);
 
   const [orders, setOrders] = useState<IAccountOrder[] | null>(null);
+  const [total, setTotal] = useState(0);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [loadMoreFailed, setLoadMoreFailed] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
   const [changingEmail, setChangingEmail] = useState(false);
@@ -63,10 +70,18 @@ export const OrderHistory: React.FC = () => {
       if (!current) return;
 
       try {
-        const { token, pedidos } = await fetchAccountOrders(current.token);
+        const {
+          token,
+          pedidos,
+          total: count,
+        } = await fetchAccountOrders(current.token, {
+          limit: ORDERS_PAGE,
+          offset: 0,
+        });
         // Solo renueva el token: el perfil ya está en Redux, no lo repite esta respuesta.
         setAccountSession({ ...current, token });
         setOrders(pedidos);
+        setTotal(count ?? pedidos.length);
       } catch (requestError) {
         if (requestError instanceof AccountUnauthorizedError) {
           setAccountSession(null);
@@ -85,6 +100,39 @@ export const OrderHistory: React.FC = () => {
     // (ver el comentario sobre `sessionRef` más arriba).
     void Promise.resolve().then(() => load());
   }, [navigate]);
+
+  const loadMore = async () => {
+    const current = sessionRef.current;
+    if (!current || !orders) return;
+
+    setLoadingMore(true);
+    setLoadMoreFailed(false);
+    try {
+      const {
+        token,
+        pedidos,
+        total: count,
+      } = await fetchAccountOrders(current.token, {
+        limit: ORDERS_PAGE,
+        offset: orders.length,
+      });
+      setAccountSession({ ...current, token });
+      const merged = appendById(orders, pedidos);
+      setOrders(merged);
+      // Una tanda incompleta es la última, aunque un pedido hecho mientras tanto haya subido el total.
+      setTotal(
+        pedidos.length < ORDERS_PAGE ? merged.length : (count ?? merged.length),
+      );
+    } catch (requestError) {
+      if (requestError instanceof AccountUnauthorizedError) {
+        handleUnauthorized();
+        return;
+      }
+      setLoadMoreFailed(true);
+    } finally {
+      setLoadingMore(false);
+    }
+  };
 
   // `navigate` recarga la página (ver `StaticRouter`): el loader cubre el
   // instante entre el montaje y esa recarga, en vez de un blanco.
@@ -187,12 +235,16 @@ export const OrderHistory: React.FC = () => {
                     {formatOrderDate(order.created_at)}
                   </td>
                   <td className="d-none d-md-table-cell">
-                    {PAYMENT_METHOD_LABELS[order.payment_method] ??
-                      order.payment_method}
+                    {customerPaymentMethod(order)}
                   </td>
                   <td>
-                    <AccountBadge variant={orderStatusVariant(order.status)}>
-                      {ORDER_STATUS_LABELS[order.status] ?? order.status}
+                    <AccountBadge
+                      variant={customerStatusVariant(
+                        order.status,
+                        order.payment_state,
+                      )}
+                    >
+                      {customerStatusLabel(order.status, order.payment_state)}
                     </AccountBadge>
                   </td>
                   <td className="text-end">$ {formatPrice(order.total)}</td>
@@ -200,6 +252,28 @@ export const OrderHistory: React.FC = () => {
               ))}
             </tbody>
           </Table>
+        )}
+
+        {orders && total > ORDERS_PAGE && (
+          <div className="fmc-account-auth__more">
+            <p className="fmc-account-auth__meta" role="status">
+              Mostrando {orders.length} de {total} pedidos
+            </p>
+            {orders.length < total && (
+              <Button
+                variant="outline-secondary"
+                disabled={loadingMore}
+                onClick={() => void loadMore()}
+              >
+                {loadingMore ? "Cargando…" : "Ver más pedidos"}
+              </Button>
+            )}
+            {loadMoreFailed && (
+              <p className="fmc-account-auth__more-error" role="alert">
+                No pudimos cargar más. Espera un momento e inténtalo de nuevo.
+              </p>
+            )}
+          </div>
         )}
       </div>
 

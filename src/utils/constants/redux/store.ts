@@ -25,8 +25,8 @@ export const initialState: IMainState = {
   // es client:only, nunca se ejecuta en el build, así que si el store los
   // esperaba de un efecto, el HTML estático se quedaba sin productos, posts o
   // cafeteros. useInit() los sigue despachando igual al montar (mismo valor,
-  // sin parpadeo) y de ahí sí sale testFlag, que es el único que sigue siendo
-  // remoto de verdad.
+  // sin parpadeo) y de ahí sí salen testFlag y mercadoPagoEnabled, los únicos que
+  // siguen siendo remotos de verdad.
   flags: {
     storeProducts: STORE_PRODUCTS_JSON,
     storeCategories: STORE_CATEGORIES_JSON,
