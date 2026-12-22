@@ -23,6 +23,13 @@ const ORDER_FLOW: Record<string, string[]> = {
     "por_entregar",
     "entregado",
   ],
+  mercado_pago: [
+    "nuevo",
+    "pago_confirmado",
+    "en_preparacion",
+    "por_entregar",
+    "entregado",
+  ],
 };
 
 export const nextOrderStatuses = (
@@ -30,6 +37,11 @@ export const nextOrderStatuses = (
   current: string,
 ): string[] => {
   if (current === CANCELLED) return [];
+
+  // El pago con Mercado Pago lo confirma solo la pasarela.
+  if (paymentMethod === "mercado_pago" && current === "nuevo") {
+    return [CANCELLED];
+  }
 
   const flow = ORDER_FLOW[paymentMethod] ?? [];
   const index = flow.indexOf(current);
@@ -60,6 +72,9 @@ export const nextStepHint = (
 ): string | null => {
   if (status === "nuevo" && paymentMethod === "bre_b") {
     return 'Verifica que la transferencia a la llave BRE-B haya llegado antes de marcar "Pago confirmado".';
+  }
+  if (status === "nuevo" && paymentMethod === "mercado_pago") {
+    return "Todavía no lo prepares: falta el pago. Mercado Pago lo confirma solo, y si el cliente no paga se cancela solo a las 26 horas.";
   }
   if (status === "nuevo" || status === "pago_confirmado") {
     return 'Cuando lo tengas listo para salir, márcalo "En preparación".';

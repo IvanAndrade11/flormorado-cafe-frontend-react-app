@@ -118,10 +118,15 @@ export const fetchAccountMe = async (
 };
 
 /** Solo renueva el token: el perfil de la sesión ya está en Redux, no hace falta repetirlo. */
-export const fetchAccountOrders = (token: string) =>
-  request<{ token: string; pedidos: IAccountOrder[] }>("/account/orders", {
-    token,
-  });
+export const fetchAccountOrders = (
+  token: string,
+  { limit, offset }: { limit: number; offset: number },
+) =>
+  // Un backend anterior a FMC-0049 ignora el límite: manda todos y sin `total`.
+  request<{ token: string; pedidos: IAccountOrder[]; total?: number }>(
+    `/account/orders?limit=${limit}&offset=${offset}`,
+    { token },
+  );
 
 /** Se pide solo al abrir el modal de detalle: la fila de la lista no trae productos ni dirección. */
 export const fetchAccountOrderDetail = (token: string, orderId: string) =>

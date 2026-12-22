@@ -1,3 +1,5 @@
+import { IFormFields } from "@/types/components";
+
 // Este texto es lo que el cliente autoriza al marcar la casilla (Ley 1581 de
 // 2012), y cada pedido guarda la versión que vio como prueba. Si cambia el
 // texto, tiene que cambiar la versión.
@@ -175,7 +177,9 @@ export const DELIVERY_FORM_FIELDS = [
   },
 ];
 
-export const PAYMENT_FORM_FIELDS = [
+const MERCADO_PAGO = "mercado_pago";
+
+export const PAYMENT_FORM_FIELDS: IFormFields[] = [
   {
     rowId: 1,
     cols: [
@@ -244,6 +248,10 @@ export const PAYMENT_FORM_FIELDS = [
         options: [
           { value: "cash_on_delivery", label: "Pago contraentrega" },
           { value: "bre_b", label: "Llave BRE-B" },
+          {
+            value: MERCADO_PAGO,
+            label: "Tarjeta, PSE o Bancolombia (Mercado Pago)",
+          },
         ],
       },
     ],
@@ -263,7 +271,7 @@ export const PAYMENT_FORM_FIELDS = [
         minLength: 0,
         maxLength: 0,
         feedback: "",
-        hideWhen: { field: "paymentMethod", equals: "bre_b" },
+        hideWhen: { field: "paymentMethod", equals: ["bre_b", MERCADO_PAGO] },
       },
     ],
   },
@@ -286,4 +294,43 @@ export const PAYMENT_FORM_FIELDS = [
       },
     ],
   },
+  {
+    rowId: 5,
+    cols: [
+      {
+        colId: 1,
+        md: 12,
+        name: "mercadoPagoNote",
+        label:
+          "Al realizar el pedido te llevamos a la página de Mercado Pago para que pagues con tarjeta, PSE o Transferencia con Bancolombia. Tienes 24 horas para hacerlo, y cuando se apruebe el pago te enviamos la confirmación a tu correo electrónico.",
+        type: "note",
+        required: false,
+        pattern: undefined,
+        minLength: 0,
+        maxLength: 0,
+        feedback: "",
+        showWhen: { field: "paymentMethod", equals: MERCADO_PAGO },
+      },
+    ],
+  },
 ];
+
+/** Los campos de pago; con el flag `mercadoPagoEnabled` apagado, sin Mercado Pago (FMC-0049). */
+export const paymentFormFields = (
+  mercadoPagoEnabled: boolean,
+): IFormFields[] =>
+  mercadoPagoEnabled
+    ? PAYMENT_FORM_FIELDS
+    : PAYMENT_FORM_FIELDS.map((row) => ({
+        ...row,
+        cols: row.cols.map((col) =>
+          col.name === "paymentMethod"
+            ? {
+                ...col,
+                options: col.options?.filter(
+                  (option) => option.value !== MERCADO_PAGO,
+                ),
+              }
+            : col,
+        ),
+      }));

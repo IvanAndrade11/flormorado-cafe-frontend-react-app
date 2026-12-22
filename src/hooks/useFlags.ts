@@ -7,20 +7,20 @@ import {
 } from "@/utils/constants/content";
 
 export const useFlags = () => {
-  // Único flag que sigue viniendo de ConfigCat (FMC-0045): el resto del
-  // contenido pasó a src/content/*.json porque cambia poco y ya no vale la
-  // pena cargar con la dependencia de red en build time que pedía Astro.
-  const { value: testFlag, loading } = configCat.useFeatureFlag(
-    "testFlag",
-    false,
-  );
+  // Lo único que sigue viniendo de ConfigCat son los interruptores (FMC-0045):
+  // el contenido pasó a src/content/*.json.
+  const { value: testFlag, loading: testFlagLoading } =
+    configCat.useFeatureFlag("testFlag", false);
+  const { value: mercadoPagoEnabled, loading: mercadoPagoLoading } =
+    configCat.useFeatureFlag("mercadoPagoEnabled", false);
 
   return {
     testFlag,
+    mercadoPagoEnabled,
     storeProducts: STORE_PRODUCTS_JSON,
     storeCategories: STORE_CATEGORIES_JSON,
     coffeeGrowers: COFFEE_GROWERS_JSON,
     blog: BLOG_JSON,
-    loading,
+    loading: testFlagLoading || mercadoPagoLoading,
   };
 };

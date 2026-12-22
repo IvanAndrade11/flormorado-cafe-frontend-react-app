@@ -26,8 +26,8 @@ export const DATA_CONTROLLER = {
 } as const;
 
 export const DATA_POLICY = {
-  version: "1.0",
-  effectiveDate: "11 de noviembre de 2026",
+  version: "1.1",
+  effectiveDate: "22 de diciembre de 2026",
 } as const;
 
 // Términos y condiciones (FMC-0029). Van aparte de la política porque son otra
@@ -35,8 +35,8 @@ export const DATA_POLICY = {
 // viaja con cada pedido, así que subirla al reescribirlos no es contabilidad —
 // es lo que permite saber qué condiciones aceptó cada cliente.
 export const TERMS = {
-  version: "1.0",
-  effectiveDate: "11 de noviembre de 2026",
+  version: "1.1",
+  effectiveDate: "22 de diciembre de 2026",
 } as const;
 
 // El artículo 50 de la Ley 1480 obliga a informar el plazo de entrega antes de

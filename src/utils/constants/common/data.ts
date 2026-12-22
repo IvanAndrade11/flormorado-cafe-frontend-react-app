@@ -10,6 +10,7 @@ export const URLS = {
   store: "/tienda",
   categories: "/tienda/categorias",
   checkout: "/checkout",
+  checkoutPayment: "/checkout/pago",
   terms: "/terminos-y-condiciones",
   privacy: "/politica-de-datos",
   panel: "/panel",

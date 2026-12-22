@@ -1,7 +1,7 @@
 // Contrato de POST /orders del backend (flormorado-cafe-backend-orders,
 // src/schemas/order.ts). Si el backend cambia su esquema, esto cambia con él.
 
-export type PaymentMethod = "cash_on_delivery" | "bre_b";
+export type PaymentMethod = "cash_on_delivery" | "bre_b" | "mercado_pago";
 
 export interface IOrderItemPayload {
   productId: string;
@@ -18,7 +18,7 @@ interface IPaymentIdentity {
 }
 
 export type IOrderPaymentPayload = {
-  method: "cash_on_delivery" | "bre_b";
+  method: PaymentMethod;
 } & IPaymentIdentity;
 
 export interface IOrderPayload {
@@ -68,11 +68,15 @@ export type SubmitOrderResult =
       total: number;
       alreadyExisted: boolean;
       breB?: IBreBInstructions;
+      // Solo con Mercado Pago; `null` si no respondió y hay que pedirlo otra vez.
+      checkoutUrl?: string | null;
     }
   | { kind: "stale_cart"; failures: OrderFailure[] }
   | { kind: "invalid" }
   // Turnstile no pudo confirmar que quien envía es una persona.
   | { kind: "verification_failed" }
+  // Mercado Pago no puede cobrar ahora; el pedido no se creó.
+  | { kind: "payment_unavailable" }
   | { kind: "unavailable" };
 
 /** Lo que muestra la pantalla de confirmación, capturado antes de vaciar el carrito. */
@@ -81,6 +85,8 @@ export interface IOrderConfirmation {
   email: string;
   paymentMethod: PaymentMethod;
   breB?: IBreBInstructions;
+  // Con Mercado Pago, la credencial para consultar el pago al volver.
+  paymentKey?: string;
   items: {
     key: string;
     name: string;
@@ -98,3 +104,21 @@ export interface IOrderConfirmation {
     additionalInfo?: string;
   };
 }
+
+export type PaymentState = "aprobado" | "pendiente" | "rechazado" | "sin_pago";
+
+/** Respuesta de `GET /orders/:id/pago`. */
+export interface IOrderPayment {
+  orderId: string;
+  status: string;
+  state: PaymentState;
+  total: number;
+  // `null` si ya no se puede pagar o si Mercado Pago no respondió: ofrecerlo invitaría a pagar dos veces.
+  payUrl: string | null;
+  payUntil: string | null;
+}
+
+export type OrderPaymentResult =
+  | { kind: "found"; payment: IOrderPayment }
+  | { kind: "not_found" }
+  | { kind: "unavailable" };

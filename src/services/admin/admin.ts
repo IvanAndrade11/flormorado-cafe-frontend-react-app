@@ -1,11 +1,13 @@
 import { ORDERS_API_URL } from "@/services/orders";
 import {
   ContactMessageStatus,
+  IAdminAlert,
   IAdminContactMessage,
   IAdminCustomer,
   IAdminCustomerDetail,
   IAdminOrderDetail,
   IAdminOrderListItem,
+  RefundMovementInput,
 } from "@/types/admin";
 
 // Un solo usuario (el negocio), así que el panel no maneja sesiones ni
@@ -43,8 +45,19 @@ export const hasStoredAdminKey = (): boolean => readStoredKey() !== null;
 
 export class AdminUnauthorizedError extends Error {}
 
+/** Un rechazo del backend: `code` es su campo `error` y `body`, la respuesta completa. */
+export class AdminRequestError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string | null,
+    readonly body: Record<string, unknown>,
+  ) {
+    super(`admin ${status}${code ? ` ${code}` : ""}`);
+  }
+}
+
 interface RequestOptions {
-  method?: "GET" | "PATCH";
+  method?: "GET" | "POST" | "PATCH";
   body?: unknown;
   /** Clave a probar en vez de la guardada — solo la usa `loginToPanel`. */
   key?: string;
@@ -72,7 +85,15 @@ const request = async <T>(
   }
 
   if (!response.ok) {
-    throw new Error(`admin ${response.status}`);
+    const detail = (await response.json().catch(() => ({}))) as Record<
+      string,
+      unknown
+    >;
+    throw new AdminRequestError(
+      response.status,
+      typeof detail.error === "string" ? detail.error : null,
+      detail,
+    );
   }
 
   return (await response.json()) as T;
@@ -105,12 +126,17 @@ const setPage = (search: URLSearchParams, { limit, offset }: PageParams) => {
 export interface FetchOrdersParams extends PageParams {
   q?: string;
   status?: string;
+  /** Situación del reembolso; "pendiente" reúne los que faltan por cerrar. */
+  refund?: string;
+  withAlerts?: boolean;
 }
 
 export const fetchOrders = (params: FetchOrdersParams = {}) => {
   const search = new URLSearchParams();
   if (params.q) search.set("q", params.q);
   if (params.status) search.set("status", params.status);
+  if (params.refund) search.set("reembolso", params.refund);
+  if (params.withAlerts) search.set("alertas", "1");
   setPage(search, params);
   const qs = search.toString();
 
@@ -126,6 +152,55 @@ export const updateOrderStatus = (id: string, status: string) =>
   request<{ ok: true }>(`/admin/orders/${encodeURIComponent(id)}/status`, {
     method: "PATCH",
     body: { status },
+  });
+
+export const registerRefundMovement = (
+  orderId: string,
+  paymentId: string,
+  movement: RefundMovementInput,
+) =>
+  request<{ ok: true; movimiento: number }>(
+    `/admin/orders/${encodeURIComponent(orderId)}/payments/${encodeURIComponent(paymentId)}/movements`,
+    { method: "POST", body: movement },
+  );
+
+export interface FetchAlertsParams extends PageParams {
+  state?: string;
+}
+
+export interface AlertsPage {
+  alertas: IAdminAlert[];
+  total: number;
+  abiertas: number;
+  sinVer: number;
+}
+
+export const fetchAlerts = async (
+  params: FetchAlertsParams = {},
+): Promise<AlertsPage> => {
+  const search = new URLSearchParams();
+  if (params.state) search.set("estado", params.state);
+  setPage(search, params);
+  const qs = search.toString();
+
+  try {
+    return await request<AlertsPage>(`/admin/alerts${qs ? `?${qs}` : ""}`);
+  } catch (error) {
+    // Un backend anterior a FMC-0049 no tiene la ruta: es lo mismo que no tener alertas.
+    if (error instanceof AdminRequestError && error.status === 404) {
+      return { alertas: [], total: 0, abiertas: 0, sinVer: 0 };
+    }
+    throw error;
+  }
+};
+
+export const acknowledgeAlert = (id: number) =>
+  request<{ ok: true }>(`/admin/alerts/${id}/acknowledge`, { method: "PATCH" });
+
+export const resolveAlert = (id: number, note: string) =>
+  request<{ ok: true }>(`/admin/alerts/${id}/resolve`, {
+    method: "PATCH",
+    body: { nota: note },
   });
 
 export interface FetchCustomersParams extends PageParams {

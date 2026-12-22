@@ -3,6 +3,7 @@ import {
   IOrderConfirmation,
   IOrderPayload,
   OrderFailure,
+  PaymentMethod,
   SubmitOrderResult,
 } from "@/types/orders";
 import {
@@ -32,6 +33,12 @@ const text = (form: FormValues, key: string) => {
   const value = form[key];
   return typeof value === "string" ? value.trim() : "";
 };
+
+const PAYMENT_METHODS: PaymentMethod[] = [
+  "cash_on_delivery",
+  "bre_b",
+  "mercado_pago",
+];
 
 const checked = (form: FormValues, key: string) => form[key] === true;
 
@@ -91,7 +98,9 @@ export const buildOrderPayload = (
     },
     payment: {
       method:
-        text(form, "paymentMethod") === "bre_b" ? "bre_b" : "cash_on_delivery",
+        PAYMENT_METHODS.find(
+          (method) => method === text(form, "paymentMethod"),
+        ) ?? "cash_on_delivery",
       ...identity,
     },
     items: cart.map((item) => ({
@@ -122,6 +131,9 @@ export const buildConfirmation = (
     email: payload.contact.email,
     paymentMethod: payment.method,
     ...(breB ? { breB } : {}),
+    ...(payment.method === "mercado_pago"
+      ? { paymentKey: payload.idempotencyKey }
+      : {}),
     items: cart.map((item) => ({
       key: item.id,
       name: item.name,
@@ -165,6 +177,12 @@ export interface SubmitOrderOptions {
 
 type Attempt = SubmitOrderResult | "retry";
 
+// El backend rechaza antes de guardar: se puede elegir otro medio sin duplicar el pedido.
+const PAYMENT_UNAVAILABLE = [
+  "pasarela_no_disponible",
+  "catalogo_no_disponible",
+];
+
 const attemptOnce = async (
   payload: IOrderPayload,
   fetchImpl: typeof fetch,
@@ -194,6 +212,7 @@ const attemptOnce = async (
         total: number;
         yaExistia?: boolean;
         instruccionesPago?: { llave: string; titular: string };
+        pagoUrl?: string | null;
       };
       const pago = body.instruccionesPago;
       return {
@@ -202,6 +221,7 @@ const attemptOnce = async (
         total: body.total,
         alreadyExisted: body.yaExistia === true,
         ...(pago ? { breB: { key: pago.llave, holder: pago.titular } } : {}),
+        ...(body.pagoUrl !== undefined ? { checkoutUrl: body.pagoUrl } : {}),
       };
     }
 
@@ -213,6 +233,15 @@ const attemptOnce = async (
     if (response.status === 400) return { kind: "invalid" };
 
     if (response.status === 403) return { kind: "verification_failed" };
+
+    if (response.status === 503 && payload.payment.method === "mercado_pago") {
+      const { error } = (await response.json().catch(() => ({}))) as {
+        error?: string;
+      };
+      if (error && PAYMENT_UNAVAILABLE.includes(error)) {
+        return { kind: "payment_unavailable" };
+      }
+    }
 
     // Solo se reintentan fallas que pueden ser pasajeras. Un 4xx no va a
     // cambiar por insistir.

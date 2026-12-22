@@ -1,20 +1,24 @@
 import "./Panel.scss";
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { Button, Tab, Tabs } from "react-bootstrap";
 
 import { hasStoredAdminKey, logoutOfPanel } from "@/services/admin";
 
+import { AlertsPanel } from "./AlertsPanel/AlertsPanel";
 import { ContactMessagesPanel } from "./ContactMessagesPanel/ContactMessagesPanel";
 import { CustomersPanel } from "./CustomersPanel/CustomersPanel";
 import { OrdersPanel } from "./OrdersPanel/OrdersPanel";
+import { PanelBadge } from "./PanelBadge/PanelBadge";
 import { PanelLogin } from "./PanelLogin/PanelLogin";
 
 export const Panel: React.FC = () => {
   const [authed, setAuthed] = useState(hasStoredAdminKey());
+  const [openAlerts, setOpenAlerts] = useState(0);
 
   // Cualquier vista puede llamar esto cuando una petición responde 401 (clave
   // vencida o rotada a mitad de sesión), no solo el formulario de entrada.
-  const handleUnauthorized = () => setAuthed(false);
+  // Estable a propósito: si cambiara en cada render, el contador de alertas haría recargar todas las pestañas.
+  const handleUnauthorized = useCallback(() => setAuthed(false), []);
 
   const handleLogout = () => {
     logoutOfPanel();
@@ -58,6 +62,23 @@ export const Panel: React.FC = () => {
         >
           <Tab eventKey="pedidos" title="Pedidos">
             <OrdersPanel onUnauthorized={handleUnauthorized} />
+          </Tab>
+          <Tab
+            eventKey="alertas"
+            title={
+              openAlerts > 0 ? (
+                <>
+                  Alertas <PanelBadge variant="block">{openAlerts}</PanelBadge>
+                </>
+              ) : (
+                "Alertas"
+              )
+            }
+          >
+            <AlertsPanel
+              onOpenCount={setOpenAlerts}
+              onUnauthorized={handleUnauthorized}
+            />
           </Tab>
           <Tab eventKey="clientes" title="Clientes">
             <CustomersPanel onUnauthorized={handleUnauthorized} />

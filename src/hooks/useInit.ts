@@ -9,6 +9,7 @@ export const useInit = () => {
   const {
     loading,
     testFlag,
+    mercadoPagoEnabled,
     storeProducts,
     storeCategories,
     coffeeGrowers,
@@ -19,6 +20,7 @@ export const useInit = () => {
     if (!loading) {
       setFlags({
         testFlag,
+        mercadoPagoEnabled,
         storeProducts,
         storeCategories,
         coffeeGrowers,
@@ -26,7 +28,15 @@ export const useInit = () => {
       });
       setLoader(false);
     }
-  }, [loading, testFlag, storeProducts, storeCategories, coffeeGrowers, blog]);
+  }, [
+    loading,
+    testFlag,
+    mercadoPagoEnabled,
+    storeProducts,
+    storeCategories,
+    coffeeGrowers,
+    blog,
+  ]);
 
   return { loader };
 };

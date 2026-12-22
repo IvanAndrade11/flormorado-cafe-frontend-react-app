@@ -41,6 +41,11 @@ export interface IFormFields {
   cols: IFormCols[];
 }
 
+export interface IFieldCondition {
+  field: string;
+  equals: string | string[];
+}
+
 export interface IFormCols {
   colId: number;
   md: number;
@@ -53,8 +58,8 @@ export interface IFormCols {
   maxLength: number;
   feedback: string;
   options?: { value: string; label: string }[];
-  showWhen?: { field: string; equals: string };
-  hideWhen?: { field: string; equals: string };
+  showWhen?: IFieldCondition;
+  hideWhen?: IFieldCondition;
 }
 
 // Contenido de las páginas de relato (propósito, orígenes), que lo pintan con

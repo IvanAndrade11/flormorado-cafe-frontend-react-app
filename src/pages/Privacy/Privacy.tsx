@@ -86,8 +86,30 @@ export const Privacy: React.FC = () => {
           de pago elegido, fecha y estado.
         </li>
         <li>
+          Si pagas con Mercado Pago, el número de la operación, su valor, su
+          estado y con qué se pagó (por ejemplo, tarjeta de crédito o PSE). Los
+          datos de tu tarjeta o de tu banco los escribes en la página de Mercado
+          Pago y <strong>nunca llegan a nosotros</strong>.
+        </li>
+        <li>
           Tu respuesta a la casilla de novedades por WhatsApp, marcada o no, y
           la versión del texto que viste al responderla.
+        </li>
+      </ul>
+      <h3 className="h6 mt-3">Cuando creas una cuenta</h3>
+      <p>No necesitas una cuenta para comprar. Si la creas, guardamos:</p>
+      <ul>
+        <li>
+          Tu correo, que verificamos con un código de un solo uso. No hay
+          contraseña.
+        </li>
+        <li>
+          Los correos que hayas tenido antes en la cuenta, si lo cambias, y
+          desde cuándo hasta cuándo.
+        </li>
+        <li>
+          Cuáles pedidos son de tu cuenta: los que haces con la sesión iniciada
+          y los que hiciste antes, sin sesión, con ese mismo correo.
         </li>
       </ul>
       <h3 className="h6 mt-3">Cuando nos escribes</h3>
@@ -105,7 +127,7 @@ export const Privacy: React.FC = () => {
       <p>
         El sitio no usa cookies de publicidad ni de seguimiento. Lo que guarda
         queda <strong>en tu propio navegador</strong> y no llega a nosotros
-        hasta que envías un pedido o un mensaje:
+        hasta que envías un pedido o un mensaje, o usas tu cuenta:
       </p>
       <ul>
         <li>Tu carrito, durante 14 días.</li>
@@ -116,7 +138,13 @@ export const Privacy: React.FC = () => {
         </li>
         <li>
           La confirmación de tu último pedido, mientras dure la pestaña, para
-          que puedas recargar la página sin perderla.
+          que puedas recargar la página sin perderla y consultar cómo va tu
+          pago.
+        </li>
+        <li>
+          Si entras a tu cuenta, tu sesión, con tu nombre, correo, celular y
+          ciudad, para no volver a pedírtelos en el checkout. Se borra al cerrar
+          sesión o tras 14 días sin usarla.
         </li>
       </ul>
       <p>
@@ -127,10 +155,14 @@ export const Privacy: React.FC = () => {
 
       <h2 className="h5 mt-4">3. Para qué los usamos</h2>
       <ul>
-        <li>Recibir, preparar, cobrar y entregar tu pedido.</li>
         <li>
-          Enviarte la confirmación del pedido y mantenerte al tanto de su
-          estado.
+          Recibir, preparar, cobrar y entregar tu pedido, y devolverte el dinero
+          cuando corresponda.
+        </li>
+        <li>Darte acceso a tu cuenta y mostrarte en ella tus pedidos.</li>
+        <li>
+          Enviarte la confirmación del pedido, mantenerte al tanto de su estado
+          y recordarte por correo si le falta el pago.
         </li>
         <li>Responder tus preguntas, quejas y reclamos.</li>
         <li>
@@ -203,7 +235,18 @@ export const Privacy: React.FC = () => {
           </tr>
           <tr>
             <td>Resend</td>
-            <td>Envío de los correos de confirmación</td>
+            <td>
+              Envío de los correos de tu pedido y de los códigos para entrar a
+              tu cuenta
+            </td>
+          </tr>
+          <tr>
+            <td>Mercado Pago</td>
+            <td>
+              Cobro con tarjeta, PSE o Transferencia con Bancolombia, solo si
+              eliges esa opción. Le enviamos tu nombre, tu correo y el número y
+              el valor del pedido
+            </td>
           </tr>
           <tr>
             <td>GitHub Pages</td>
@@ -215,6 +258,11 @@ export const Privacy: React.FC = () => {
           </tr>
         </tbody>
       </Table>
+      <p>
+        Los datos de pago que escribes en la página de Mercado Pago —tu tarjeta,
+        tu banco, tu identificación— los trata Mercado Pago como responsable,
+        con su propia política de privacidad.
+      </p>
       <p>
         Quien realiza la entrega recibe tu nombre, dirección, teléfono y el
         detalle del pedido, que es lo mínimo para poder entregártelo. También
@@ -236,6 +284,10 @@ export const Privacy: React.FC = () => {
           tributarias, hoy diez años.
         </li>
         <li>
+          <strong>Tu cuenta:</strong> mientras la tengas. Si pides que la
+          eliminemos, tus pedidos se conservan por la razón anterior.
+        </li>
+        <li>
           <strong>Mensajes de contacto:</strong> hasta resolver lo que nos
           planteas y un tiempo prudencial después, por si vuelves sobre el mismo
           asunto.
@@ -247,8 +299,9 @@ export const Privacy: React.FC = () => {
         </li>
         <li>
           <strong>Lo que guarda tu navegador:</strong> el carrito caduca a los
-          14 días y los datos de «guardar mi información» siguen ahí hasta que
-          los borres desde tu navegador.
+          14 días, la sesión de tu cuenta tras 14 días sin usarla, y los datos
+          de «guardar mi información» siguen ahí hasta que los borres desde tu
+          navegador.
         </li>
       </ul>
 
@@ -271,13 +324,13 @@ export const Privacy: React.FC = () => {
 
       <p>
         Cuando pidas que <strong>suprimamos</strong> tus datos, borramos tu
-        ficha de cliente —nombre, correo, documento y celular— y los mensajes
-        que nos hayas enviado por el formulario.{" "}
-        <strong>Tus pedidos se conservan</strong> tal como están: son el soporte
-        contable que las normas comerciales y tributarias nos obligan a guardar,
-        y la ley permite negar la supresión en ese caso. Cuando venza ese plazo,
-        también se van. Te lo decimos de frente para que sepas exactamente qué
-        queda.
+        ficha de cliente —nombre, correo, documento y celular—, las cuentas con
+        que hiciste tus pedidos y los mensajes que nos hayas enviado por el
+        formulario. <strong>Tus pedidos se conservan</strong> tal como están:
+        son el soporte contable que las normas comerciales y tributarias nos
+        obligan a guardar, y la ley permite negar la supresión en ese caso.
+        Cuando venza ese plazo, también se van. Te lo decimos de frente para que
+        sepas exactamente qué queda.
       </p>
 
       <h2 className="h5 mt-4">8. Cómo ejercerlos</h2>

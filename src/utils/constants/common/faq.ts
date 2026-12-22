@@ -44,7 +44,9 @@ export const FAQ_GROUPS: IFaqGroup[] = [
             WHATSAPP,
             ".",
           ],
-          ["Contamos con dos opciones de pago:"],
+          [
+            "Al finalizar la compra eliges entre las opciones de pago disponibles:",
+          ],
         ],
         points: [
           {
@@ -57,6 +59,12 @@ export const FAQ_GROUPS: IFaqGroup[] = [
             title: "Transferencia por llave BRE-B",
             description:
               "Al confirmar tu compra te mostramos la llave, el nombre del titular que debe aparecer en tu banco y el valor exacto. Empezamos a preparar el pedido una vez confirmamos el pago.",
+          },
+          {
+            id: "mercado-pago",
+            title: "Tarjeta, PSE o Transferencia con Bancolombia",
+            description:
+              "Cuando la opción aparezca en el checkout, te llevamos a la página de Mercado Pago para que pagues allí. Tienes 24 horas para hacerlo, y empezamos a preparar el pedido apenas se apruebe el pago. Si cerraste la página, retómalo desde «Mis pedidos»: entra a tu cuenta con el correo de la compra.",
           },
         ],
       },
@@ -79,7 +87,7 @@ export const FAQ_GROUPS: IFaqGroup[] = [
           "¿Cuánto tarda en llegar mi pedido y cuál es el costo de envío?",
         paragraphs: [
           [
-            `El tiempo de entrega es de ${DELIVERY_WINDOW}, contados desde el día siguiente a la confirmación del pedido (o desde la confirmación del pago, si eliges transferencia).`,
+            `El tiempo de entrega es de ${DELIVERY_WINDOW}, contados desde el día siguiente a la confirmación del pedido (o desde la confirmación del pago, si eliges transferencia o Mercado Pago).`,
           ],
           [
             `Verás el costo del envío al finalizar la compra, calculado según la dirección de envío que nos suministres. Si tu compra supera los $${formatPrice(FREE_SHIPPING_FROM)} y la entrega es en Bogotá D. C. o los municipios aledaños mencionados, el envío es gratis.`,

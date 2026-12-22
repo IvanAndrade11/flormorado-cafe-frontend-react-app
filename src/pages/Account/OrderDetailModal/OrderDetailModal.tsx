@@ -1,17 +1,20 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Alert, Modal, Spinner } from "react-bootstrap";
+import { Alert, Button, Modal, Spinner } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import { useAppSelector } from "@/app/providers/redux";
 import { setAccountSession } from "@/utils/constants/redux/sets";
 import {
-  ORDER_STATUS_LABELS,
-  PAYMENT_METHOD_LABELS,
+  URLS,
   customerStatusCalloutLabel,
+  customerPaymentMethod,
   customerStatusHint,
+  customerStatusLabel,
+  customerStatusVariant,
   formatOrderDate,
   formatPrice,
   getProductImages,
   icons,
-  orderStatusVariant,
+  pendingPaymentHint,
 } from "@/utils/constants";
 import { ICoffeeProduct } from "@/types/configCat";
 import { IAccountOrderDetail } from "@/types/account";
@@ -19,7 +22,8 @@ import {
   AccountUnauthorizedError,
   fetchAccountOrderDetail,
 } from "@/services/account";
-import { cityLabel } from "@/services/orders";
+import { cityLabel, paymentPageUrl } from "@/services/orders";
+import { formatDeadline } from "../../Checkout/checkoutFormat";
 import { AccountBadge } from "../AccountBadge/AccountBadge";
 
 interface OrderDetailModalProps {
@@ -46,6 +50,23 @@ const useCatalogImage = () => {
     // y la bolsa genérica evita dejar el hueco de una imagen rota.
     return product ? getProductImages(product)[0] : icons.CoffeeBag;
   };
+};
+
+const statusHint = (detail: IAccountOrderDetail): string => {
+  const { payment_state: state, payment_key: key } = detail;
+  if (detail.status !== "nuevo" || !state || state === "aprobado") {
+    return customerStatusHint(
+      detail.payment_method,
+      detail.status,
+      detail.total,
+    );
+  }
+  return pendingPaymentHint(
+    state,
+    key && detail.payment_expires_at
+      ? formatDeadline(detail.payment_expires_at)
+      : null,
+  );
 };
 
 export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
@@ -116,13 +137,17 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
         {detail && (
           <>
             <div className="d-flex justify-content-between align-items-center mb-4">
-              <AccountBadge variant={orderStatusVariant(detail.status)}>
-                {ORDER_STATUS_LABELS[detail.status] ?? detail.status}
+              <AccountBadge
+                variant={customerStatusVariant(
+                  detail.status,
+                  detail.payment_state,
+                )}
+              >
+                {customerStatusLabel(detail.status, detail.payment_state)}
               </AccountBadge>
               <span className="fmc-account-auth__meta">
                 {formatOrderDate(detail.created_at)} ·{" "}
-                {PAYMENT_METHOD_LABELS[detail.payment_method] ??
-                  detail.payment_method}
+                {customerPaymentMethod(detail)}
               </span>
             </div>
 
@@ -139,12 +164,32 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
                 {customerStatusCalloutLabel(detail.status)}
               </p>
               <p className="fmc-account-auth__callout-body">
-                {customerStatusHint(
-                  detail.payment_method,
-                  detail.status,
-                  detail.total,
+                {statusHint(detail)}
+                {detail.status === "cancelado" && (
+                  <>
+                    {" "}
+                    Si tienes dudas,{" "}
+                    <Link
+                      className="fmc-account-auth__link-button"
+                      to={URLS.contact}
+                    >
+                      contáctanos
+                    </Link>
+                    .
+                  </>
                 )}
               </p>
+              {/* Lleva a nuestra página, no a Mercado Pago: comprueba el pago antes de ofrecer otro. */}
+              {detail.payment_key && (
+                <Button
+                  className="fmc-button fmc-account-auth__callout-action"
+                  href={paymentPageUrl(detail.id, detail.payment_key)}
+                >
+                  {detail.payment_state === "pendiente"
+                    ? "Ver cómo va el pago"
+                    : "Continuar con el pago"}
+                </Button>
+              )}
             </div>
 
             <div className="fmc-account-auth__detail-section">

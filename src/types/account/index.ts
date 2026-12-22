@@ -2,6 +2,8 @@
 // src/routes/account.ts). `/account/me` y `/account/orders` necesitan
 // `Authorization: Bearer <token>` y devuelven un token renovado en cada llamada.
 
+import { PaymentState } from "@/types/orders";
+
 export interface IAccountCustomer {
   correo: string;
   // Vacíos si la cuenta todavía no tiene pedidos: los trae el último. Solo
@@ -31,12 +33,16 @@ export interface IAccountSession {
   customer: IAccountCustomer;
 }
 
+// Los `payment_*` y `paid_*` son opcionales: un backend anterior a FMC-0049 no los manda.
 export interface IAccountOrder {
   id: string;
   created_at: string;
   status: string;
   payment_method: string;
   total: number;
+  payment_state?: PaymentState | null;
+  paid_method_type?: string | null;
+  paid_method_id?: string | null;
 }
 
 export interface IAccountOrderItem {
@@ -61,5 +67,10 @@ export interface IAccountOrderDetail {
   neighborhood: string;
   address: string;
   additional_info: string | null;
+  payment_state?: PaymentState | null;
+  payment_key?: string | null;
+  payment_expires_at?: string | null;
+  paid_method_type?: string | null;
+  paid_method_id?: string | null;
   items: IAccountOrderItem[];
 }

@@ -10,7 +10,7 @@ import {
   Row,
   Spinner,
 } from "react-bootstrap";
-import { ICheckoutForm, IFormCols } from "@/types/components";
+import { ICheckoutForm, IFieldCondition, IFormCols } from "@/types/components";
 import { CheckoutHeader } from "../CheckoutHeader/CheckoutHeader";
 
 export const CheckoutForm: React.FC<ICheckoutForm> = ({
@@ -33,13 +33,19 @@ export const CheckoutForm: React.FC<ICheckoutForm> = ({
   const setFieldValue = (name: string, value: string | boolean) =>
     setValues((prev) => ({ ...prev, [name]: value }));
 
-  const isVisible = (col: IFormCols) => {
-    const showOk =
-      !col.showWhen || values[col.showWhen.field] === col.showWhen.equals;
-    const hideOk =
-      !col.hideWhen || values[col.hideWhen.field] !== col.hideWhen.equals;
-    return showOk && hideOk;
+  const matches = ({ field, equals }: IFieldCondition) => {
+    const value = values[field];
+    return typeof value === "string" && [equals].flat().includes(value);
   };
+
+  const isVisible = (col: IFormCols) =>
+    (!col.showWhen || matches(col.showWhen)) &&
+    (!col.hideWhen || !matches(col.hideWhen));
+
+  // Un flag que se apaga con la página abierta quita la opción elegida: hay que volver a elegir.
+  const selectedOption = (col: IFormCols) =>
+    col.options?.find((option) => option.value === values[col.name])?.value ??
+    "";
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -130,7 +136,7 @@ export const CheckoutForm: React.FC<ICheckoutForm> = ({
                             <Form.Select
                               required={col.required}
                               name={col.name}
-                              value={(values[col.name] as string) ?? ""}
+                              value={selectedOption(col)}
                               onChange={(e) =>
                                 setFieldValue(col.name, e.target.value)
                               }

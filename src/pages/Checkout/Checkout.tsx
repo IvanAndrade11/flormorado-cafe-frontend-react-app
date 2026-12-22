@@ -17,19 +17,18 @@ import { DELIVERY_WINDOW, images, URLS } from "@/utils/constants";
 import { Link, useNavigate } from "react-router-dom";
 import { CheckoutForm } from "./CheckoutForm/CheckoutForm";
 import { OrderConfirmation } from "./OrderConfirmation/OrderConfirmation";
+import { PaymentResult } from "./PaymentResult";
+import { loadLastOrder, saveLastOrder } from "./lastOrder";
 import {
   CONTACT_FORM_FIELDS,
   DELIVERY_FORM_FIELDS,
-  PAYMENT_FORM_FIELDS,
+  paymentFormFields,
 } from "@/utils/constants/common/forms";
 import { IFormFields } from "@/types/components";
 import { ICoffeeProduct } from "@/types/configCat";
 import { IOrderConfirmation } from "@/types/orders";
 import { IAccountSession } from "@/types/account";
-import {
-  CHECKOUT_STORAGE_KEY,
-  LAST_ORDER_STORAGE_KEY,
-} from "@/utils/constants/storage/data";
+import { CHECKOUT_STORAGE_KEY } from "@/utils/constants/storage/data";
 import { useAppSelector } from "@/app/providers/redux";
 import { setCart } from "@/utils/constants/redux/sets";
 import { reconcileCart } from "@/utils/constants/store/cart";
@@ -37,6 +36,7 @@ import {
   buildConfirmation,
   buildOrderPayload,
   createIdempotencyKey,
+  paymentPageUrl,
   submitOrder,
 } from "@/services/orders";
 
@@ -99,26 +99,6 @@ const saveInfoIfRequested = (values: FormValues) => {
   }
 };
 
-const loadLastOrder = (): IOrderConfirmation | null => {
-  try {
-    const raw = sessionStorage.getItem(LAST_ORDER_STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as IOrderConfirmation) : null;
-  } catch {
-    return null;
-  }
-};
-
-const saveLastOrder = (confirmation: IOrderConfirmation) => {
-  try {
-    sessionStorage.setItem(
-      LAST_ORDER_STORAGE_KEY,
-      JSON.stringify(confirmation),
-    );
-  } catch {
-    // sessionStorage unavailable — a reload just won't show the confirmation
-  }
-};
-
 const parseCatalog = (storeProducts?: string): ICoffeeProduct[] => {
   if (!storeProducts) return [];
   try {
@@ -139,6 +119,9 @@ const INVALID_MESSAGE =
 
 const VERIFICATION_MESSAGE =
   "No pudimos verificar que eres una persona. Recarga la página, revisa que ningún bloqueador de contenido esté frenando la verificación e inténtalo de nuevo. Tu carrito sigue guardado.";
+
+const PAYMENT_UNAVAILABLE_MESSAGE =
+  "El pago con tarjeta, PSE o Bancolombia no está disponible en este momento. Elige otro método de pago o inténtalo más tarde. Tu pedido no se creó y tu carrito sigue guardado.";
 
 const staleCartMessage = (
   repriced: string[],
@@ -187,6 +170,9 @@ export const Checkout: React.FC = () => {
     (state) => state.main.flags.storeProducts,
   );
   const accountSession = useAppSelector((state) => state.main.session.account);
+  const mercadoPagoEnabled = useAppSelector(
+    (state) => state.main.flags.mercadoPagoEnabled === true,
+  );
 
   const [activeKey, setActiveKey] = useState<string>("contact");
   const [form, setForm] = useState<FormValues>(() => ({
@@ -195,6 +181,10 @@ export const Checkout: React.FC = () => {
   }));
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<React.ReactNode>(null);
+  const [redirect, setRedirect] = useState<{
+    payUrl: string;
+    statusUrl: string;
+  } | null>(null);
   // Si el carrito está vacío al entrar, lo más probable es que el cliente haya
   // recargado la confirmación: se la volvemos a mostrar.
   const [confirmation, setConfirmation] = useState<IOrderConfirmation | null>(
@@ -244,12 +234,24 @@ export const Checkout: React.FC = () => {
       case "created": {
         const snapshot = buildConfirmation(payload, cart, result);
         saveLastOrder(snapshot);
-        setConfirmation(snapshot);
         // El carrito se vacía solo aquí, con el pedido ya confirmado: si algo
         // falla antes, el cliente conserva su carrito para reintentar.
         setCart([]);
         attempt.current = null;
         window.scrollTo({ top: 0 });
+
+        if (snapshot.paymentKey) {
+          const statusUrl = paymentPageUrl(
+            snapshot.orderId,
+            snapshot.paymentKey,
+          );
+          // Sin enlace, la página del pago lo vuelve a pedir.
+          const payUrl = result.checkoutUrl ?? statusUrl;
+          setRedirect({ payUrl, statusUrl });
+          window.location.assign(payUrl);
+          return;
+        }
+        setConfirmation(snapshot);
         return;
       }
       case "stale_cart": {
@@ -276,6 +278,9 @@ export const Checkout: React.FC = () => {
       case "verification_failed":
         setSubmitError(VERIFICATION_MESSAGE);
         return;
+      case "payment_unavailable":
+        setSubmitError(PAYMENT_UNAVAILABLE_MESSAGE);
+        return;
       default:
         setSubmitError(UNAVAILABLE_MESSAGE);
     }
@@ -289,7 +294,24 @@ export const Checkout: React.FC = () => {
         </Link>
       </Row>
 
-      {confirmation ? (
+      {redirect ? (
+        // Se queda en pantalla si el cliente vuelve con «atrás» desde Mercado Pago.
+        <div className="fmc-checkout-empty">
+          <h1>Te estamos llevando a pagar</h1>
+          <p>
+            Tu pedido ya está guardado. Si la página de Mercado Pago no se abre,
+            entra desde aquí.
+          </p>
+          <Button className="fmc-button" href={redirect.payUrl}>
+            Ir a pagar
+          </Button>
+          <p className="mt-3">
+            <a href={redirect.statusUrl}>Ver el estado de mi pago</a>
+          </p>
+        </div>
+      ) : confirmation?.paymentKey ? (
+        <PaymentResult />
+      ) : confirmation ? (
         <OrderConfirmation confirmation={confirmation} />
       ) : cart.length === 0 ? (
         <div className="fmc-checkout-empty">
@@ -325,7 +347,7 @@ export const Checkout: React.FC = () => {
               />
               <CheckoutForm
                 title="Pago"
-                formFields={PAYMENT_FORM_FIELDS}
+                formFields={paymentFormFields(mercadoPagoEnabled)}
                 eventKey={"payment"}
                 setActiveKey={setActiveKey}
                 setForm={(values) => {
