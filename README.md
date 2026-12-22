@@ -33,7 +33,7 @@
 - **Carrito de compras** con agrupación inteligente de productos por tipo de molienda y persistencia en `localStorage`.
 - **Checkout** en 3 pasos (contacto, entrega y pago) con guardado opcional de datos para compras futuras. Al confirmar, envía el pedido al backend de pedidos y muestra una pantalla de confirmación con el número de pedido.
 - **Contacto** con formulario de un solo paso (nombre, teléfono opcional, correo, asunto y mensaje) que envía el mensaje al backend, el cual lo guarda y lo reenvía por correo al negocio.
-- **Cuenta de cliente** (`/cuenta`, `FMC-0048` y `FMC-0053`): se entra con el correo y un código de 6 dígitos, sin contraseña ni registro aparte. Muestra los pedidos de la cuenta y permite cambiar el correo. Con la sesión iniciada, el checkout precarga los datos y el pedido queda en la cuenta.
+- **Cuenta de cliente** (`/cuenta`, `FMC-0048` y `FMC-0053`): se entra con el correo y un código de 6 dígitos, sin contraseña ni registro aparte. Muestra los pedidos de la cuenta, deja retomar el pago de uno de Mercado Pago que quedó sin pagar y permite cambiar el correo. Con la sesión iniciada, el checkout precarga los datos y el pedido queda en la cuenta.
 - **Panel de control** (`/panel`, `FMC-0020`) protegido por clave: pedidos con búsqueda (número, documento, celular, correo o nombre) y cambio de estado, clientes con búsqueda, filtro por novedades, historial, baja de novedades por WhatsApp, supresión de datos, los celulares, correos y cuentas de cada ficha con «Cerrar sesiones», y mensajes de contacto con seguimiento. Cada fila abre su detalle en un modal. Consume la API del backend de pedidos.
 - **Feature flags** con ConfigCat para habilitar o deshabilitar funcionalidades de forma remota.
 - **Diseño responsive** optimizado para desktop y dispositivos móviles.
@@ -201,6 +201,8 @@ Este comando ejecuta automáticamente:
 >
 > **`FMC-0054` va al revés:** primero se despliega esta tienda, que publica `/catalogo.json`, y después se mezcla el backend que lo lee.
 
+> **`FMC-0049` (Mercado Pago):** primero el backend, con sus secretos, y después esta tienda. Antes de desplegar, revisa que `effectiveDate` de la política y de los términos (`src/utils/constants/common/legal.ts`) sea el día del despliegue. El pago aparece en el checkout solo cuando se enciende el flag `mercadoPagoEnabled` en ConfigCat (`docs/configCat/mercadoPagoEnabled.jsonc`).
+
 ### Dominio personalizado
 
 La aplicación utiliza **HashRouter** (`/#/ruta`) para garantizar compatibilidad con GitHub Pages, que no soporta enrutamiento del lado del servidor.
@@ -257,10 +259,10 @@ flormorado-cafe-frontend-react-app/
 │   │   ├── Contact/            # Página de contacto
 │   │   ├── Blog/               # Lista de artículos
 │   │   │   └── BlogPost/       # Artículo individual (con sanitización DOMPurify)
-│   │   ├── Checkout/           # Flujo de checkout (contacto → entrega → pago)
+│   │   ├── Checkout/           # Flujo de checkout (contacto → entrega → pago) y estado del pago con Mercado Pago
 │   │   ├── Terms/              # Términos y condiciones (contenido de ejemplo)
 │   │   ├── Account/            # Cuenta de cliente: ingreso por código, pedidos y cambio de correo
-│   │   └── Panel/              # Panel de control (pedidos, clientes, mensajes de contacto)
+│   │   └── Panel/              # Panel de control (pedidos, pagos, alertas, clientes, mensajes de contacto)
 │   │
 │   ├── services/               # Integraciones externas (orders: envío de pedidos; contact: envío de mensajes; admin: API del panel; account: cuentas de cliente)
 │   │
@@ -317,9 +319,10 @@ flormorado-cafe-frontend-react-app/
 | `/blog`                 | Blog              | Lista de artículos del blog                  |
 | `/blog/:slug`           | BlogPost          | Artículo individual del blog                 |
 | `/checkout`             | Checkout          | Flujo de compra: contacto, entrega y pago    |
+| `/checkout/pago`        | PaymentResult     | Estado del pago con Mercado Pago; a esta página vuelve el comprador (`FMC-0049`) |
 | `/terminos-y-condiciones` | Terms           | Términos y condiciones de venta (Ley 1480 de 2011) |
 | `/politica-de-datos` | Privacy         | Política de tratamiento de datos personales (Ley 1581 de 2012) |
-| `/panel`                | Panel             | Panel de control (pedidos, clientes, mensajes de contacto), protegido por clave |
+| `/panel`                | Panel             | Panel de control (pedidos, pagos y devoluciones, alertas, clientes, mensajes de contacto), protegido por clave |
 | `/cuenta/ingresar`      | AccountAuth       | Ingreso con código de 6 dígitos al correo; la primera vez crea la cuenta |
 | `/catalogo.json`        | —                 | Catálogo de productos en JSON; el backend verifica cada pedido contra él (`FMC-0054`) |
 | `/cuenta/pedidos`       | OrderHistory      | Historial de pedidos de la cuenta, cambio de correo y cierre de sesión |

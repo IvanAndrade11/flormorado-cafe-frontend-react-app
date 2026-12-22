@@ -1,0 +1,32 @@
+// Estructura del flag `mercadoPagoEnabled` de ConfigCat (FMC-0049).
+//
+// Booleano nativo, como `testFlag`: llega ya como `true`/`false`, sin
+// JSON.parse.
+//
+// Es el interruptor del pago con tarjeta, PSE o Bancolombia (Mercado Pago). Se
+// lee en src/hooks/useFlags.ts, useInit.ts lo guarda en Redux
+// (`main.flags.mercadoPagoEnabled`) y el checkout lo usa para mostrar u ocultar
+// esa opción en «Método de pago».
+//
+// Tipo correspondiente: `mercadoPagoEnabled: boolean` dentro de `IFeatureFlags`
+// (src/types/configCat/index.ts)
+
+{
+  "mercadoPagoEnabled": false // Apagado hasta que el backend tenga MP_ACCESS_TOKEN y MP_WEBHOOK_SECRET en producción
+}
+
+// Notas que no se ven en la estructura:
+//
+// 1. Todavía no existe en ConfigCat: hay que crearlo como booleano, apagado, en
+//    los dos ambientes (la clave de `.env.development` y la de
+//    `.env.production` son distintas). Mientras no exista, el SDK devuelve el
+//    default, `false`, y el checkout se comporta como antes.
+//
+// 2. Solo decide si se ofrece la opción. Apagarlo no afecta a quien ya pidió:
+//    /checkout/pago, el panel y el historial siguen mostrando esos pedidos, y el
+//    enlace de Mercado Pago sigue cobrando.
+//
+// 3. Se puede apagar con clientes en el checkout: ConfigCat se consulta cada 10
+//    segundos, la opción desaparece y quien la tenía elegida debe escoger otra.
+//
+// 4. Entra en el `loading` agregado de `useFlags`, como `testFlag`.
