@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime.Dl_DZoUm.js";import{t}from"./react.BRuyTisD.js";var n=e(t()).createContext(null);n.displayName=`CardHeaderContext`;export{n as t};
