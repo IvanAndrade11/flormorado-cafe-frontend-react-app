@@ -4,4 +4,12 @@
 .fmc-carousel-category-section {
   background-color: $fm-surface-section;
   padding: var(--fm-section-gap) 0;
+
+  // El título acompaña a la rejilla, que va centrada. Por debajo de este ancho
+  // es una pista que arranca a la izquierda, y el título se queda con ella.
+  @media screen and (min-width: 768px) {
+    .fmc-section-head {
+      justify-content: center;
+    }
+  }
 }

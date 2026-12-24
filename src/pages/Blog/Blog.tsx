@@ -36,10 +36,6 @@ export const Blog: React.FC = () => {
 
   return (
     <>
-      <div className="container">
-        <Title title="FLORMORADO BLOG" />
-      </div>
-
       <Container className="py-5 blog-page">
         <Row className="g-4">
           {blogList.map((entry) => (

@@ -14,8 +14,14 @@ import {
 import { IBlog, IBlogFlormorado } from "@/types/configCat";
 import { setLoader } from "@/utils/constants/redux/sets";
 import { useHideOnScroll } from "@/hooks/useHideOnScroll";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { MenuMobile } from "./MenuMobile/MenuMobile";
 import { NavContent } from "./NavContent/NavContent";
 import { useAppSelector } from "@/app/providers/redux";
+
+// La lee `styles.scss` para apartar los botones flotantes, que viven en otra
+// isla.
+const MENU_OPEN_CLASS = "fmc-menu-open";
 
 export const Navbar: React.FC = () => {
   const { pathname } = useLocation();
@@ -23,6 +29,11 @@ export const Navbar: React.FC = () => {
   const overlay = OVERLAY_NAVBAR_URLS.includes(pathname);
 
   const [show, setShow] = useState(false);
+
+  // Quien decide si hay hamburguesa es el `expand="lg"` de Bootstrap, no el
+  // user agent: una ventana de escritorio estrecha también lleva el menú móvil.
+  const isDesktop = useMediaQuery("(min-width: 992px)");
+  const menuOpen = show && !isDesktop;
 
   const { hidden, scrolled } = useHideOnScroll(pathname);
 
@@ -69,12 +80,18 @@ export const Navbar: React.FC = () => {
     if (blog) setLoader(false);
   }, [blog]);
 
+  useEffect(() => {
+    document.documentElement.classList.toggle(MENU_OPEN_CLASS, menuOpen);
+
+    return () => document.documentElement.classList.remove(MENU_OPEN_CLASS);
+  }, [menuOpen]);
+
   return (
     <div
       className={`flormorado-navbar${overlay ? " flormorado-navbar--overlay" : ""}`}
       // Con el menú abierto la barra no puede irse: el panel quedaría colgando
       // de algo que ya no está.
-      data-hidden={hidden && !show ? "true" : "false"}
+      data-hidden={hidden && !menuOpen ? "true" : "false"}
       data-scrolled={scrolled ? "true" : "false"}
     >
       <CarouselMessage />
@@ -93,23 +110,43 @@ export const Navbar: React.FC = () => {
               </NavbarBs.Brand>
               <NavbarBs.Toggle
                 aria-controls={`fmc-principal-navbar`}
+                aria-expanded={menuOpen}
+                label="Abrir el menú"
                 onClick={toggleShow}
               />
               <NavbarBs.Offcanvas
                 id={`fmc-principal-navbar`}
-                aria-labelledby={`fmc-principal-navbar-label`}
+                aria-label="Menú"
                 placement="end"
-                show={show}
+                show={menuOpen}
                 className="fmc-offcanvas"
                 onHide={handleClose}
+                // Devolver el foco al botón no puede deshacer el salto a una
+                // ancla de la misma página.
+                restoreFocusOptions={{ preventScroll: true }}
               >
-                <Offcanvas.Header closeButton>
-                  <Offcanvas.Title id={`fmc-principal-navbar-label`}>
+                <Offcanvas.Header closeButton closeLabel="Cerrar el menú">
+                  <a
+                    href={URLS.home}
+                    className="fmc-offcanvas__brand"
+                    aria-label="Flormorado Café, ir al inicio"
+                    onClick={handleClose}
+                  >
                     <Wordmark className="fmc-offcanvas-title" />
-                  </Offcanvas.Title>
+                  </a>
                 </Offcanvas.Header>
                 <Offcanvas.Body>
-                  <NavContent items={menuItems} handleClose={handleClose} />
+                  {isDesktop ? (
+                    <NavContent items={menuItems} handleClose={handleClose} />
+                  ) : (
+                    <MenuMobile
+                      pathname={pathname}
+                      accountUrl={
+                        accountSession ? URLS.accountOrders : URLS.accountAuth
+                      }
+                      handleClose={handleClose}
+                    />
+                  )}
                 </Offcanvas.Body>
               </NavbarBs.Offcanvas>
             </Container>

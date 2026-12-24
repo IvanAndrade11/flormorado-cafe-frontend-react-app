@@ -360,6 +360,11 @@ html {
   @include fabs-aside;
 }
 
+// Con el menú de celular abierto quedaban encima del panel.
+.fmc-menu-open {
+  @include fabs-aside;
+}
+
 @media screen and (max-width: 1099.98px) {
   .fmc-buy-box-on-screen {
     @include fabs-aside;

@@ -38,7 +38,12 @@ export const Categories: React.FC = () => {
             className={revealClassName}
             suppressHydrationWarning={suppressHydrationWarning}
           >
-            <Row xs={1} sm={2} lg={3} className="g-4 mt-2 mb-5">
+            <Row
+              xs={1}
+              sm={2}
+              lg={3}
+              className="g-4 mt-2 mb-5 justify-content-center"
+            >
               {categoriesList.map((item: ICategory, index: number) => (
                 <Col key={item.id} data-fm-delay={(index % 3) + 1}>
                   <CategoryCard {...item} />

@@ -102,3 +102,18 @@ export const NAVBAR_MENU_ITEMS: NavbarMenuItem[] = [
     url: URLS.accountAuth,
   },
 ];
+
+// El menú de celular va aparte del de escritorio: sin subniveles, que casi todos
+// son secciones de una misma página. La tienda, la cuenta y WhatsApp los pinta
+// `MenuMobile` por fuera de la lista.
+export const MOBILE_MENU_LINKS: NavbarMenuItem[] = [
+  { id: "origins", title: "Orígenes", url: URLS.origins },
+  { id: "purpose", title: "Nuestro propósito", url: URLS.purpose },
+  { id: "blog", title: "Blog", url: URLS.blog },
+  {
+    id: "faq",
+    title: "Preguntas frecuentes",
+    url: `${URLS.contact}#preguntas-frecuentes`,
+  },
+  { id: "contact", title: "Contáctanos", url: URLS.contact },
+];

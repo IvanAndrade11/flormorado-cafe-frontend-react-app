@@ -28,7 +28,7 @@ export interface ICoffeeGrower {
   productId?: string;
 }
 
-export type ProductCategory = "CAFÉ" | "SAGÚ" | "OTROS PRODUCTOS";
+export type ProductCategory = "CAFÉ" | "SAGÚ"; // | ?"OTROS PRODUCTOS";
 
 export interface IFeatureFlags {
   testFlag: boolean;
