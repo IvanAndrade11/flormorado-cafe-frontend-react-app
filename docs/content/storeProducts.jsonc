@@ -9,6 +9,9 @@
 //   opción nueva aparece sola con que algún producto la tenga.
 // - grinding es solo el valor inicial; el configurador lo reemplaza al elegir.
 // - images y createdAt son opcionales; hoy ningún producto los trae.
+// - suscripcion: true deja pedir el café con suscripción mensual, en todos sus
+//   tamaños (FMC-0049). Sin el campo, solo se vende en compra única. Quitarlo no
+//   toca a quien ya está suscrito.
 // - El departamento del filtro se deriva de origin contra ORIGINS, no es un
 //   campo del catálogo.
 // - El envío del carrito sale del primer producto del carrito, no de la suma.
@@ -42,7 +45,8 @@
       "productDescription": "", // vacía no se muestra
       "tags": ["Café de origen", "Caficultor", "Flormorado Café", "Boyacá"],
       "category": "CAFÉ",
-      "origin": "somondoco"
+      "origin": "somondoco",
+      "suscripcion": true
     },
     {
       "...": "los demás productos tienen los mismos campos"

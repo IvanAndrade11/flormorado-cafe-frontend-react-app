@@ -198,6 +198,12 @@ export const OrdersPanel: React.FC<OrdersPanelProps> = ({ onUnauthorized }) => {
                       <PanelBadge variant={orderStatusVariant(order.status)}>
                         {ORDER_STATUS_LABELS[order.status] ?? order.status}
                       </PanelBadge>
+                      {order.subscription_id && (
+                        <>
+                          {" "}
+                          <PanelBadge variant="plum">Suscripción</PanelBadge>
+                        </>
+                      )}
                       {order.payment_method === "mercado_pago" &&
                         order.status === "nuevo" && (
                           <>

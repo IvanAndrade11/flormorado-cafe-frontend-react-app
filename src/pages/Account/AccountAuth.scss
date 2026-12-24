@@ -71,6 +71,31 @@ $account-block-wash: #f6ded3;
     }
   }
 
+  &__nav {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid $fm-border-soft;
+
+    a {
+      padding-bottom: 0.6rem;
+      border-bottom: 3px solid transparent;
+      color: $fm-text-muted;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        color: $principal-purple;
+      }
+
+      &[aria-current="page"] {
+        border-bottom-color: $principal-purple;
+        color: $principal-purple;
+      }
+    }
+  }
+
   &__link-button {
     background: none;
     border: none;

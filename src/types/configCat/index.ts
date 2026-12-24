@@ -33,6 +33,7 @@ export type ProductCategory = "CAFÉ" | "SAGÚ"; // | ?"OTROS PRODUCTOS";
 export interface IFeatureFlags {
   testFlag: boolean;
   mercadoPagoEnabled: boolean;
+  subscriptionsEnabled: boolean;
   storeProducts: string;
   storeCategories: string;
   coffeeGrowers: string;
@@ -67,6 +68,8 @@ interface ICoffee {
   tags: string[];
   category: ProductCategory;
   origin: string;
+  // Se puede pedir con suscripción mensual (FMC-0049). El backend lo lee del catálogo publicado.
+  suscripcion?: boolean;
 
   createdAt?: string | number | Date;
 }

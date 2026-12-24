@@ -21,6 +21,7 @@ import {
 } from "@/services/account";
 import { appendById } from "../Panel/panelPaging";
 import { AccountBadge } from "./AccountBadge/AccountBadge";
+import { AccountNav } from "./AccountNav/AccountNav";
 import { ChangeEmailModal } from "./ChangeEmailModal/ChangeEmailModal";
 import { OrderDetailModal } from "./OrderDetailModal/OrderDetailModal";
 
@@ -141,6 +142,8 @@ export const OrderHistory: React.FC = () => {
   return (
     <div className="container fmc-account-auth fmc-account-auth--wide">
       <div className="fmc-account-auth__surface">
+        <AccountNav current="pedidos" />
+
         <div className="d-flex justify-content-between align-items-start mb-3">
           <div>
             <h1 className="fmc-account-auth__title fmc-account-auth__title--inline">

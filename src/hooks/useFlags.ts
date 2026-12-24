@@ -13,14 +13,17 @@ export const useFlags = () => {
     configCat.useFeatureFlag("testFlag", false);
   const { value: mercadoPagoEnabled, loading: mercadoPagoLoading } =
     configCat.useFeatureFlag("mercadoPagoEnabled", false);
+  const { value: subscriptionsEnabled, loading: subscriptionsLoading } =
+    configCat.useFeatureFlag("subscriptionsEnabled", false);
 
   return {
     testFlag,
     mercadoPagoEnabled,
+    subscriptionsEnabled,
     storeProducts: STORE_PRODUCTS_JSON,
     storeCategories: STORE_CATEGORIES_JSON,
     coffeeGrowers: COFFEE_GROWERS_JSON,
     blog: BLOG_JSON,
-    loading: testFlagLoading || mercadoPagoLoading,
+    loading: testFlagLoading || mercadoPagoLoading || subscriptionsLoading,
   };
 };

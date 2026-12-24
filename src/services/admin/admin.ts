@@ -7,8 +7,11 @@ import {
   IAdminCustomerDetail,
   IAdminOrderDetail,
   IAdminOrderListItem,
+  IAdminSubscriptionDetail,
+  IAdminSubscriptionItem,
   RefundMovementInput,
 } from "@/types/admin";
+import { SubscriptionChange } from "@/types/subscriptions";
 
 // Un solo usuario (el negocio), así que el panel no maneja sesiones ni
 // tokens con expiración: la clave misma es lo que se manda como
@@ -202,6 +205,45 @@ export const resolveAlert = (id: number, note: string) =>
     method: "PATCH",
     body: { nota: note },
   });
+
+export interface FetchSubscriptionsParams extends PageParams {
+  q?: string;
+  status?: string;
+}
+
+export const fetchSubscriptions = async (
+  params: FetchSubscriptionsParams = {},
+) => {
+  const search = new URLSearchParams();
+  if (params.q) search.set("q", params.q);
+  if (params.status) search.set("estado", params.status);
+  setPage(search, params);
+  const qs = search.toString();
+
+  try {
+    return await request<{
+      suscripciones: IAdminSubscriptionItem[];
+      total: number;
+    }>(`/admin/subscriptions${qs ? `?${qs}` : ""}`);
+  } catch (error) {
+    // Un backend anterior a la suscripción no tiene la ruta: es lo mismo que no tener ninguna.
+    if (error instanceof AdminRequestError && error.status === 404) {
+      return { suscripciones: [], total: 0 };
+    }
+    throw error;
+  }
+};
+
+export const fetchSubscriptionDetail = (id: string) =>
+  request<IAdminSubscriptionDetail>(
+    `/admin/subscriptions/${encodeURIComponent(id)}`,
+  );
+
+export const changeSubscription = (id: string, change: SubscriptionChange) =>
+  request<IAdminSubscriptionDetail>(
+    `/admin/subscriptions/${encodeURIComponent(id)}`,
+    { method: "PATCH", body: change },
+  );
 
 export interface FetchCustomersParams extends PageParams {
   q?: string;

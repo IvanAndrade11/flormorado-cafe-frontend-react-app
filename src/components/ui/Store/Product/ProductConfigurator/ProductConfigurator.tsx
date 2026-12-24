@@ -10,15 +10,21 @@ import { GrindingModal } from "../GrindingModal/GrindingModal";
 import { QuantitySelector } from "../QuantitySelector/QuantitySelector";
 import {
   GRINDING_OPTIONS,
+  SUBSCRIPTION_BAGS,
+  SUBSCRIPTION_DISCOUNT_PERCENT,
+  SUBSCRIPTION_GIFT,
   URLS,
+  bagsLabel,
   formatPrice,
   formatSize,
   getCheapestSize,
   getCups,
   getShippingLabel,
+  newSubscriptionUrl,
   getSizeSavings,
   parseCopPrice,
   pricePerGram,
+  subscriptionPrice,
   toCoffeeProduct,
 } from "@/utils/constants";
 import { setCart, setShowCart, setToast } from "@/utils/constants/redux/sets";
@@ -26,12 +32,13 @@ import { ICoffeeProduct, IStoreProduct } from "@/types/configCat";
 import { useAppSelector } from "@/app/providers/redux";
 
 /** Lo que se tocó en la barra de compra. */
-type Purchase = "cart" | "buy";
+type Purchase = "cart" | "buy" | "subscribe";
 
 // Qué pasa al elegir la molienda en el modal, según lo que se había tocado.
 const NEXT_STEP: Record<Purchase, string> = {
   cart: "Elígela y agregamos el café a tu carrito.",
   buy: "Elígela y te llevamos al pago.",
+  subscribe: "Elígela y seguimos con tu suscripción.",
 };
 
 // La lee `styles.scss` para apartar los botones flotantes, que en pantallas
@@ -55,6 +62,8 @@ export const ProductConfigurator = ({
   const navigate = useNavigate();
 
   const [quantity, setQuantity] = useState(1);
+  const [monthly, setMonthly] = useState(false);
+  const [bags, setBags] = useState(SUBSCRIPTION_BAGS[0]);
   // Abre en el tamaño del «desde», para que el precio sea el mismo que traía la
   // tarjeta.
   const [size, setSize] = useState(() => getCheapestSize(coffee).size);
@@ -83,6 +92,13 @@ export const ProductConfigurator = ({
   // esto solo funcionaba de rebote, porque `useInit` está suscrito a la
   // sesión entera y repintaba la app.
   const cart = useAppSelector((state) => state.main.session.cart);
+  const subscriptionsEnabled = useAppSelector(
+    (state) => state.main.flags.subscriptionsEnabled === true,
+  );
+
+  const canSubscribe = subscriptionsEnabled && coffee.suscripcion === true;
+  // El flag se puede apagar con la suscripción elegida: ahí vuelve a ser compra única.
+  const subscribing = canSubscribe && monthly;
 
   const selected =
     coffee.sizes.find((option) => option.size === size) ??
@@ -93,6 +109,7 @@ export const ProductConfigurator = ({
   const perGram = pricePerGram(product);
   const cups = getCups(product.size);
   const chosen = GRINDING_OPTIONS.find((option) => option.id === grinding);
+  const plan = subscriptionPrice(product, bags);
   const total = parseCopPrice(product.price) * quantity;
   // Sobre el total y no sobre una bolsa: con varias se llega al envío gratis.
   const shipping = getShippingLabel({ ...product, price: formatPrice(total) });
@@ -120,7 +137,20 @@ export const ProductConfigurator = ({
     setCart(newCart);
   };
 
+  const subscriptionUrl = (grind: string) =>
+    newSubscriptionUrl({
+      coffee: coffee.id,
+      size: product.size,
+      grinding: grind,
+      bags,
+    });
+
   const run = (purchase: Purchase, grind: string, replace = false) => {
+    if (purchase === "subscribe") {
+      navigate(subscriptionUrl(grind), { replace });
+      return;
+    }
+
     if (purchase === "buy") {
       // No suma si el café ya estaba: quien lo añadió y después toca «Comprar
       // ahora», o vuelve atrás desde el checkout y lo repite, pagaría el doble.
@@ -152,6 +182,10 @@ export const ProductConfigurator = ({
     <Button className="fmc-buy-bar__button" disabled>
       Producto agotado
     </Button>
+  ) : subscribing ? (
+    <Button className="fmc-buy-bar__button" onClick={() => start("subscribe")}>
+      Suscribirme
+    </Button>
   ) : (
     <>
       <Button
@@ -171,16 +205,33 @@ export const ProductConfigurator = ({
       <div className="fmc-buy-price">
         {/* El precio cambia al elegir otro tamaño: hay que anunciarlo. */}
         <p className="fmc-buy-price__amount" aria-live="polite">
-          ${product.price} <span>COP</span>
+          ${subscribing ? formatPrice(plan.subtotal) : product.price}{" "}
+          <span>{subscribing ? "COP al mes" : "COP"}</span>
         </p>
 
-        <ul className="fmc-buy-price__meta">
-          <li>{formatSize(product.size)}</li>
-          {perGram !== undefined && (
-            <li>${perGram.toLocaleString("es-CO")} por gramo</li>
-          )}
-          <li className="is-shipping">{shipping}</li>
-        </ul>
+        {subscribing ? (
+          <ul className="fmc-buy-price__meta">
+            <li>
+              {bagsLabel(bags)} de {formatSize(product.size)}
+            </li>
+            <li>
+              En compra única <s>${formatPrice(plan.listPrice * bags)}</s>
+            </li>
+            <li className="is-shipping">
+              {plan.shipping === 0
+                ? "Envío gratis"
+                : `Envío $${formatPrice(plan.shipping)}`}
+            </li>
+          </ul>
+        ) : (
+          <ul className="fmc-buy-price__meta">
+            <li>{formatSize(product.size)}</li>
+            {perGram !== undefined && (
+              <li>${perGram.toLocaleString("es-CO")} por gramo</li>
+            )}
+            <li className="is-shipping">{shipping}</li>
+          </ul>
+        )}
       </div>
 
       {!product.stock && <p className="fmc-buy-sold">Agotado por ahora</p>}
@@ -262,16 +313,83 @@ export const ProductConfigurator = ({
         </p>
       </fieldset>
 
-      <QuantitySelector quantity={quantity} setQuantity={setQuantity} />
+      {!subscribing && (
+        <QuantitySelector quantity={quantity} setQuantity={setQuantity} />
+      )}
+
+      {canSubscribe && (
+        <div className="fmc-subscribe">
+          <Form.Check
+            type="switch"
+            id={`subscribe-${coffee.id}`}
+            label={`Suscríbete y paga ${SUBSCRIPTION_DISCOUNT_PERCENT} % menos`}
+            checked={monthly}
+            onChange={(event) => setMonthly(event.target.checked)}
+          />
+
+          {subscribing && (
+            <>
+              <fieldset className="fmc-options">
+                <legend>Bolsas al mes</legend>
+
+                <div className="fmc-options__list">
+                  {SUBSCRIPTION_BAGS.map((option) => (
+                    <label
+                      key={option}
+                      className={`fmc-options__option${
+                        bags === option ? " is-selected" : ""
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name={`bags-${coffee.id}`}
+                        value={option}
+                        checked={bags === option}
+                        onChange={() => setBags(option)}
+                      />
+                      <span className="fmc-options__name">
+                        {bagsLabel(option)}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <p className="fmc-options__hint">
+                {product.stock && (
+                  <>
+                    Pagas <strong>${formatPrice(plan.amount)} cada mes</strong>,
+                    con el envío incluido, con tarjeta de crédito.{" "}
+                  </>
+                )}
+                Sin tiempo mínimo: la pausas o la cancelas cuando quieras. La
+                primera entrega lleva {SUBSCRIPTION_GIFT}.
+              </p>
+            </>
+          )}
+        </div>
+      )}
 
       <BuyBar
         name={coffee.name}
         choice={`${formatSize(product.size)} · ${
           chosen?.value ?? "Elige la molienda"
         }`}
-        amount={`${quantity} ${quantity === 1 ? "unidad" : "unidades"}`}
-        price={`$${formatPrice(total)}`}
-        shipping={shipping}
+        amount={
+          subscribing
+            ? `${bagsLabel(bags)} al mes`
+            : `${quantity} ${quantity === 1 ? "unidad" : "unidades"}`
+        }
+        price={`$${
+          subscribing ? formatPrice(plan.subtotal) : formatPrice(total)
+        }`}
+        shipping={
+          !subscribing
+            ? shipping
+            : plan.shipping === 0
+              ? "Envío gratis"
+              : `Envío $${formatPrice(plan.shipping)}`
+        }
       >
         {purchaseButtons}
       </BuyBar>

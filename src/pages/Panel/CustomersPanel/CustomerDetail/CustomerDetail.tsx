@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Button, Modal, Spinner, Table } from "react-bootstrap";
 
 import {
+  AdminRequestError,
   AdminUnauthorizedError,
   closeAccountSessions,
   fetchCustomerDetail,
@@ -29,6 +30,18 @@ const UsedContactRows: React.FC<{
       <td>{formatDate(contact.ultima_vez)}</td>
     </tr>
   ));
+
+/** Con una suscripción abierta no se suprime: se borraría a quién entregarle lo que le siguen cobrando. */
+const suppressErrorMessage = (error: unknown): string => {
+  if (
+    error instanceof AdminRequestError &&
+    error.code === "suscripcion_activa"
+  ) {
+    const ids = error.body.suscripciones;
+    return `Este cliente tiene suscripciones abiertas${Array.isArray(ids) ? ` (${ids.join(", ")})` : ""} y Mercado Pago le seguiría cobrando. Cancélalas primero en la pestaña Suscripciones y después suprime sus datos.`;
+  }
+  return "No se pudieron suprimir los datos del cliente. Intenta de nuevo.";
+};
 
 interface CustomerDetailProps {
   customerId: number;
@@ -78,7 +91,7 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({
   // que cambia es qué se llama y qué decir si sale bien o mal.
   const run = async (
     accion: () => Promise<unknown>,
-    error: string,
+    error: string | ((e: unknown) => string),
     success?: string,
   ) => {
     setUpdating(true);
@@ -95,10 +108,15 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({
         onUnauthorized();
         return;
       }
-      setActionError(error);
+      setActionError(typeof error === "string" ? error : error(e));
     } finally {
       setUpdating(false);
     }
+  };
+
+  const cancelConfirming = () => {
+    setActionError(null);
+    setConfirming(null);
   };
 
   const handleOptOut = () =>
@@ -108,10 +126,7 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({
     );
 
   const handleSuppress = () =>
-    run(
-      () => suppressCustomer(customerId),
-      "No se pudieron suprimir los datos del cliente. Intenta de nuevo.",
-    );
+    run(() => suppressCustomer(customerId), suppressErrorMessage);
 
   const handleCloseSessions = (accountId: number, email: string) =>
     run(
@@ -207,7 +222,7 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({
                 </p>
               </div>
 
-              {actionError && (
+              {actionError && confirming !== "supresion" && (
                 <div className="fmc-panel__error mb-3" role="alert">
                   {actionError}
                 </div>
@@ -246,7 +261,7 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({
                       variant="outline-secondary"
                       className="fmc-panel__status-button"
                       disabled={updating}
-                      onClick={() => setConfirming(null)}
+                      onClick={cancelConfirming}
                     >
                       Cancelar
                     </Button>
@@ -374,7 +389,7 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({
                             variant="outline-secondary"
                             className="fmc-panel__status-button"
                             disabled={updating}
-                            onClick={() => setConfirming(null)}
+                            onClick={cancelConfirming}
                           >
                             Cancelar
                           </Button>
@@ -415,7 +430,7 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({
                 <p className="fmc-panel__callout-body">
                   {suppressed
                     ? `Se atendió el ${formatDate(customer.suppressed_at as string)}. Esta ficha ya no conserva nombre, correo, documento ni celular, las cuentas con que hizo sus pedidos quedaron eliminadas y sus mensajes del formulario de contacto se borraron. Sus pedidos siguen abajo: la ley permite conservarlos porque son soporte contable.`
-                    : "Si el cliente pide que borres sus datos tienes quince días hábiles para resolver. Al suprimir desaparecen de esta ficha su nombre, correo, documento y celular, se eliminan las cuentas con que hizo sus pedidos y se borran todos sus mensajes del formulario de contacto. Sus pedidos se conservan tal como están, con los datos que llevan, porque son el soporte contable que las normas obligan a guardar: la ley permite negar la supresión en ese caso. Si te pregunta, esa es la respuesta exacta."}
+                    : "Si el cliente pide que borres sus datos tienes quince días hábiles para resolver. Al suprimir desaparecen de esta ficha su nombre, correo, documento y celular, se eliminan las cuentas con que hizo sus pedidos, se borran sus datos en las suscripciones canceladas y todos sus mensajes del formulario de contacto. Si tiene una suscripción sin cancelar, cancélala primero. Sus pedidos se conservan tal como están, con los datos que llevan, porque son el soporte contable que las normas obligan a guardar: la ley permite negar la supresión en ese caso. Si te pregunta, esa es la respuesta exacta."}
                 </p>
               </div>
 
@@ -433,6 +448,12 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({
                     </p>
                   </div>
                 )}
+
+              {actionError && confirming === "supresion" && (
+                <div className="fmc-panel__error mb-3" role="alert">
+                  {actionError}
+                </div>
+              )}
 
               {!suppressed &&
                 (confirming === "supresion" ? (
@@ -460,7 +481,7 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({
                       variant="outline-secondary"
                       className="fmc-panel__status-button"
                       disabled={updating}
-                      onClick={() => setConfirming(null)}
+                      onClick={cancelConfirming}
                     >
                       Cancelar
                     </Button>

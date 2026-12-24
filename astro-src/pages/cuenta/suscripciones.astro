@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { CuentaSuscripcionesIsland } from "../../components/CuentaSuscripcionesIsland";
+
+const pathname = Astro.url.pathname;
+---
+
+<BaseLayout
+  title="Mis suscripciones | Flormorado Café"
+  description="Tus suscripciones de café en Flormorado."
+  noindex
+>
+  <CuentaSuscripcionesIsland client:only="react" pathname={pathname} />
+</BaseLayout>

@@ -190,3 +190,45 @@
     }
   }
 }
+
+.fmc-subscribe {
+  padding-top: 1rem;
+  border-top: 1px solid $fm-border-soft;
+
+  .form-check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .form-check-input {
+    flex: none;
+    width: 2.6em;
+    height: 1.4em;
+    margin: 0;
+    cursor: pointer;
+
+    &:checked {
+      background-color: $principal-purple;
+      border-color: $principal-purple;
+    }
+
+    &:focus {
+      border-color: $principal-purple;
+      box-shadow: 0 0 0 0.2rem rgba($principal-purple, 0.2);
+    }
+  }
+
+  .form-check-label {
+    color: $principal-verde;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .fmc-options {
+    margin-top: 0.75rem;
+  }
+}

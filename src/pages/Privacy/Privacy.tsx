@@ -1,5 +1,10 @@
 import { Title } from "@/components/ui";
-import { DATA_CONTROLLER, DATA_POLICY, URLS } from "@/utils/constants";
+import {
+  DATA_CONTROLLER,
+  DATA_POLICY,
+  SUBSCRIPTION_PENDING_HOURS,
+  URLS,
+} from "@/utils/constants";
 
 import React from "react";
 import { Table } from "react-bootstrap";
@@ -112,6 +117,27 @@ export const Privacy: React.FC = () => {
           y los que hiciste antes, sin sesión, con ese mismo correo.
         </li>
       </ul>
+      <h3 className="h6 mt-3">Cuando te suscribes a un café</h3>
+      <p>
+        Además de tus datos de contacto, documento y entrega, que son los mismos
+        de un pedido, guardamos:
+      </p>
+      <ul>
+        <li>
+          El correo con que pagas en Mercado Pago, que puede ser distinto del de
+          tu cuenta.
+        </li>
+        <li>
+          Qué café recibes, su valor mensual, si la suscripción está activa, en
+          pausa o cancelada, y la fecha y el resultado de cada cobro. Los datos
+          de tu tarjeta los guarda Mercado Pago: nosotros{" "}
+          <strong>no los vemos</strong>.
+        </li>
+        <li>
+          Qué cambios se le hicieron, cuándo y quién los hizo, para poder darte
+          constancia.
+        </li>
+      </ul>
       <h3 className="h6 mt-3">Cuando nos escribes</h3>
       <ul>
         <li>
@@ -159,7 +185,14 @@ export const Privacy: React.FC = () => {
           Recibir, preparar, cobrar y entregar tu pedido, y devolverte el dinero
           cuando corresponda.
         </li>
-        <li>Darte acceso a tu cuenta y mostrarte en ella tus pedidos.</li>
+        <li>
+          Darte acceso a tu cuenta y mostrarte en ella tus pedidos y tus
+          suscripciones.
+        </li>
+        <li>
+          Si te suscribes, pedir el cobro de cada mes, preparar y entregar tu
+          café, y avisarte por correo de cada entrega y de cada cambio.
+        </li>
         <li>
           Enviarte la confirmación del pedido, mantenerte al tanto de su estado
           y recordarte por correo si le falta el pago.
@@ -245,7 +278,9 @@ export const Privacy: React.FC = () => {
             <td>
               Cobro con tarjeta, PSE o Transferencia con Bancolombia, solo si
               eliges esa opción. Le enviamos tu nombre, tu correo y el número y
-              el valor del pedido
+              el valor del pedido. Si te suscribes, hace el cobro de cada mes:
+              le enviamos el correo con que pagas y el número y el valor de la
+              suscripción
             </td>
           </tr>
           <tr>
@@ -288,6 +323,11 @@ export const Privacy: React.FC = () => {
           eliminemos, tus pedidos se conservan por la razón anterior.
         </li>
         <li>
+          <strong>Tus suscripciones:</strong> mientras tengas tu cuenta. Si no
+          autorizas el cobro en {SUBSCRIPTION_PENDING_HOURS} horas, la solicitud
+          se cierra y borramos los datos personales que escribiste en ella.
+        </li>
+        <li>
           <strong>Mensajes de contacto:</strong> hasta resolver lo que nos
           planteas y un tiempo prudencial después, por si vuelves sobre el mismo
           asunto.
@@ -325,12 +365,16 @@ export const Privacy: React.FC = () => {
       <p>
         Cuando pidas que <strong>suprimamos</strong> tus datos, borramos tu
         ficha de cliente —nombre, correo, documento y celular—, las cuentas con
-        que hiciste tus pedidos y los mensajes que nos hayas enviado por el
-        formulario. <strong>Tus pedidos se conservan</strong> tal como están:
-        son el soporte contable que las normas comerciales y tributarias nos
-        obligan a guardar, y la ley permite negar la supresión en ese caso.
-        Cuando venza ese plazo, también se van. Te lo decimos de frente para que
-        sepas exactamente qué queda.
+        que hiciste tus pedidos, tus datos en las suscripciones canceladas y los
+        mensajes que nos hayas enviado por el formulario. Si tienes una
+        suscripción activa, en pausa o sin autorizar, primero hay que
+        cancelarla: así Mercado Pago deja de cobrarte. La puedes cancelar tú
+        desde tu cuenta o pedírnoslo en el mismo mensaje.{" "}
+        <strong>Tus pedidos se conservan</strong> tal como están: son el soporte
+        contable que las normas comerciales y tributarias nos obligan a guardar,
+        y la ley permite negar la supresión en ese caso. Cuando venza ese plazo,
+        también se van. Te lo decimos de frente para que sepas exactamente qué
+        queda.
       </p>
 
       <h2 className="h5 mt-4">8. Cómo ejercerlos</h2>

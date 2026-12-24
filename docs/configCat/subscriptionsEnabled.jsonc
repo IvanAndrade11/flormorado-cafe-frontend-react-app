@@ -1,0 +1,35 @@
+// Estructura del flag `subscriptionsEnabled` de ConfigCat (FMC-0049).
+//
+// Booleano nativo, como `mercadoPagoEnabled`: llega ya como `true`/`false`, sin
+// JSON.parse.
+//
+// Es el interruptor de la suscripción mensual. Se lee en src/hooks/useFlags.ts,
+// useInit.ts lo guarda en Redux (`main.flags.subscriptionsEnabled`) y de ahí
+// salen la opción «Suscripción mensual» en la página del café, la insignia de la
+// tarjeta y la página `/cuenta/suscripcion/nueva`.
+//
+// Tipo correspondiente: `subscriptionsEnabled: boolean` dentro de
+// `IFeatureFlags` (src/types/configCat/index.ts)
+
+{
+  "subscriptionsEnabled": false // Apagado hasta tener el webhook de «Planes y suscripciones» en Mercado Pago
+}
+
+// Notas que no se ven en la estructura:
+//
+// 1. Todavía no existe en ConfigCat: hay que crearlo como booleano, apagado, en
+//    los dos ambientes (la clave de `.env.development` y la de
+//    `.env.production` son distintas). Mientras no exista, el SDK devuelve el
+//    default, `false`.
+//
+// 2. Es independiente de `mercadoPagoEnabled`: uno ofrece pagar compras sueltas
+//    y el otro suscribirse. Se pueden encender por separado.
+//
+// 3. Solo decide si se ofrecen suscripciones nuevas. Apagarlo no detiene ningún
+//    cobro ni le quita nada a quien ya está suscrito: «Mis suscripciones» sigue
+//    funcionando, y desde ahí se pausa y se cancela.
+//
+// 4. Además del flag, el café tiene que tener `suscripcion: true` en
+//    src/content/products.json.
+//
+// 5. Entra en el `loading` agregado de `useFlags`, como los demás.

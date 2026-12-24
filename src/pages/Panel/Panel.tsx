@@ -10,6 +10,7 @@ import { CustomersPanel } from "./CustomersPanel/CustomersPanel";
 import { OrdersPanel } from "./OrdersPanel/OrdersPanel";
 import { PanelBadge } from "./PanelBadge/PanelBadge";
 import { PanelLogin } from "./PanelLogin/PanelLogin";
+import { SubscriptionsPanel } from "./SubscriptionsPanel/SubscriptionsPanel";
 
 export const Panel: React.FC = () => {
   const [authed, setAuthed] = useState(hasStoredAdminKey());
@@ -49,8 +50,8 @@ export const Panel: React.FC = () => {
             </p>
             <p className="fmc-panel__dek">
               Aquí ves cómo va el negocio: qué pedidos hay que preparar, quién
-              autorizó recibir novedades y quién te ha escrito por el formulario
-              de contacto.
+              recibe su café cada mes, quién autorizó recibir novedades y quién
+              te ha escrito por el formulario de contacto.
             </p>
           </div>
         </div>
@@ -79,6 +80,9 @@ export const Panel: React.FC = () => {
               onOpenCount={setOpenAlerts}
               onUnauthorized={handleUnauthorized}
             />
+          </Tab>
+          <Tab eventKey="suscripciones" title="Suscripciones">
+            <SubscriptionsPanel onUnauthorized={handleUnauthorized} />
           </Tab>
           <Tab eventKey="clientes" title="Clientes">
             <CustomersPanel onUnauthorized={handleUnauthorized} />

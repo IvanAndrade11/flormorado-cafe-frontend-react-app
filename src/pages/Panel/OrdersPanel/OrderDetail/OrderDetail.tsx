@@ -13,6 +13,7 @@ import {
   ORDER_STATUS_LABELS,
   orderStatusVariant,
   PAYMENT_METHOD_LABELS,
+  SUBSCRIPTION_GIFT,
 } from "@/utils/constants";
 
 import { alertText } from "../../AlertsPanel/alertText";
@@ -160,6 +161,26 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
                   No se pudo consultar el catálogo cuando entró este pedido, así
                   que el total viene del navegador del cliente. Confirma los
                   precios antes de empacarlo.
+                </p>
+              </div>
+            )}
+
+            {detail.order.subscription_id && (
+              <div className="fmc-panel__callout">
+                <p className="fmc-panel__callout-label">
+                  Suscripción {detail.order.subscription_id}
+                </p>
+                <p className="fmc-panel__callout-body">
+                  {detail.order.subscription_delivery === 1 ? (
+                    <>
+                      Es su primera entrega:{" "}
+                      <strong>empaca {SUBSCRIPTION_GIFT}</strong>.
+                    </>
+                  ) : (
+                    `Es su entrega número ${detail.order.subscription_delivery ?? "—"}.`
+                  )}{" "}
+                  El pedido lo creó el cobro mensual. Cancelarlo no detiene los
+                  cobros siguientes: eso se hace en la pestaña Suscripciones.
                 </p>
               </div>
             )}

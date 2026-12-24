@@ -16,6 +16,8 @@ export const URLS = {
   panel: "/panel",
   accountAuth: "/cuenta/ingresar",
   accountOrders: "/cuenta/pedidos",
+  accountSubscriptions: "/cuenta/suscripciones",
+  accountNewSubscription: "/cuenta/suscripcion/nueva",
 };
 
 // El inicio abre con un video a todo el ancho: ahí el navbar se superpone y va

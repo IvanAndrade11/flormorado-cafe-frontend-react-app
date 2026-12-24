@@ -334,3 +334,40 @@ export const paymentFormFields = (
             : col,
         ),
       }));
+
+const [PERSON_ROW, REACH_ROW] = CONTACT_FORM_FIELDS;
+const [DOCUMENT_ROW] = PAYMENT_FORM_FIELDS;
+
+const PHONE_ROW: IFormFields = {
+  rowId: 1,
+  cols: REACH_ROW.cols
+    .filter((col) => col.name === "phone")
+    .map((col) => ({ ...col, label: "Celular", md: 12 })),
+};
+
+/** Quién recibe la suscripción (FMC-0049). El correo no se pide: es el de la cuenta. */
+export const SUBSCRIPTION_CONTACT_FIELDS: IFormFields[] = [
+  PERSON_ROW,
+  { ...PHONE_ROW, rowId: 2 },
+  { ...DOCUMENT_ROW, rowId: 3 },
+];
+
+export const SUBSCRIPTION_PAYER_FIELDS: IFormFields[] = [
+  {
+    rowId: 1,
+    cols: REACH_ROW.cols
+      .filter((col) => col.name === "email")
+      .map((col) => ({
+        ...col,
+        name: "payerEmail",
+        label: "Correo con que pagas en Mercado Pago",
+        md: 12,
+      })),
+  },
+];
+
+/** Lo que se puede cambiar de una suscripción para las próximas entregas. */
+export const SUBSCRIPTION_DELIVERY_FIELDS: IFormFields[] = [
+  PHONE_ROW,
+  ...DELIVERY_FORM_FIELDS.map((row) => ({ ...row, rowId: row.rowId + 1 })),
+];

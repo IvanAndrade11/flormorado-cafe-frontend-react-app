@@ -17,6 +17,7 @@ interface AlertDetailProps {
   onAcknowledge: () => void;
   onResolve: (note: string) => void;
   onOpenOrder: (orderId: string) => void;
+  onOpenSubscription: (subscriptionId: string) => void;
   onClose: () => void;
 }
 
@@ -27,11 +28,13 @@ export const AlertDetail: React.FC<AlertDetailProps> = ({
   onAcknowledge,
   onResolve,
   onOpenOrder,
+  onOpenSubscription,
   onClose,
 }) => {
   const [note, setNote] = useState("");
   const text = alertText(alert);
   const orderId = alert.order_id;
+  const subscriptionId = alert.detail.suscripcion;
   const open = !alert.resolved_at;
 
   return (
@@ -139,6 +142,16 @@ export const AlertDetail: React.FC<AlertDetailProps> = ({
               onClick={() => onOpenOrder(orderId)}
             >
               Abrir el pedido {orderId}
+            </Button>
+          )}
+          {subscriptionId && (
+            <Button
+              size="sm"
+              variant="outline-primary"
+              className="fmc-panel__status-button"
+              onClick={() => onOpenSubscription(subscriptionId)}
+            >
+              Abrir la suscripción {subscriptionId}
             </Button>
           )}
           {open && !alert.acknowledged_at && (

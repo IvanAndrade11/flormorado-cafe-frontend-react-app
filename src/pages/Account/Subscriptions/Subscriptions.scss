@@ -1,0 +1,120 @@
+@use "@/styles/globals.scss" as *;
+
+.fmc-subscription-new {
+  max-width: 1040px;
+
+  &__layout {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+
+    @media screen and (min-width: 992px) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+
+    // En el celular primero qué se compra y cuánto cuesta, después el formulario.
+    @media screen and (max-width: 991.98px) {
+      aside {
+        order: -1;
+      }
+    }
+  }
+
+  &__hint {
+    margin: -0.75rem 0 1.5rem;
+    color: $fm-text-muted;
+    font-size: 0.88rem;
+  }
+
+  &__terms {
+    margin: 1.25rem 0 0;
+    padding: 1rem 0 0 1.1rem;
+    border-top: 1px solid $fm-border-soft;
+    color: $fm-text-body;
+    font-size: 0.9rem;
+
+    li + li {
+      margin-top: 0.35rem;
+    }
+  }
+}
+
+.fmc-subscriptions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  // El enlace se estira sobre toda la fila, como en la tarjeta de la tienda.
+  &__item {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: $fm-surface-section;
+    border-radius: $fm-radius-md;
+
+    & + & {
+      margin-top: 1rem;
+    }
+
+    &:hover,
+    &:focus-within {
+      box-shadow: $fm-shadow-sm;
+    }
+  }
+
+  &__link {
+    color: $principal-purple;
+    font-weight: 600;
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  &__side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    color: $principal-cafe;
+
+    @media screen and (max-width: 575.98px) {
+      flex: 1 0 100%;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+}
+
+.fmc-subscription {
+  &__recheck.btn {
+    margin-top: 0.85rem;
+  }
+
+  &__charges {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 1rem;
+      padding: 0.6rem 0;
+      color: $principal-cafe;
+      font-variant-numeric: tabular-nums;
+
+      & + li {
+        border-top: 1px solid $fm-border-soft;
+      }
+    }
+  }
+}

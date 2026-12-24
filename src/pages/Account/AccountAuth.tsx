@@ -6,12 +6,12 @@ import { useNavigate } from "react-router-dom";
 import { Loader, Turnstile, type TurnstileHandle } from "@/components/common";
 import { useAppSelector } from "@/app/providers/redux";
 import { setAccountSession } from "@/utils/constants/redux/sets";
-import { URLS } from "@/utils/constants";
 import {
   AccountRequestError,
   loginAccount,
   verifyAccountCode,
 } from "@/services/account";
+import { isSubscribing, readNextUrl } from "./nextUrl";
 import { useCodeLimits } from "./useCodeLimits";
 
 const ERROR_MESSAGES: Record<string, string> = {
@@ -46,6 +46,7 @@ export const AccountAuth: React.FC = () => {
   const navigate = useNavigate();
   const session = useAppSelector((state) => state.main.session.account);
 
+  const [nextUrl] = useState(() => readNextUrl(window.location.search));
   const [step, setStep] = useState<Step>("identity");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
@@ -59,8 +60,8 @@ export const AccountAuth: React.FC = () => {
   // página (ver `StaticRouter`), así que entre el montaje y esa recarga no
   // se alcanza a pintar el formulario -- se ve el loader en su lugar.
   useEffect(() => {
-    if (session) navigate(URLS.accountOrders, { replace: true });
-  }, [session, navigate]);
+    if (session) navigate(nextUrl, { replace: true });
+  }, [session, navigate, nextUrl]);
 
   if (session) return <Loader show />;
 
@@ -110,7 +111,7 @@ export const AccountAuth: React.FC = () => {
     try {
       const accountSession = await verifyAccountCode(email.trim(), code.trim());
       setAccountSession(accountSession);
-      navigate(URLS.accountOrders);
+      navigate(nextUrl);
     } catch (requestError) {
       setError(limits.verifyFailed(requestError) ?? messageFor(requestError));
     } finally {
@@ -125,6 +126,8 @@ export const AccountAuth: React.FC = () => {
           <>
             <h1 className="fmc-account-auth__title">Mi cuenta</h1>
             <p className="fmc-account-auth__lead">
+              {isSubscribing(nextUrl) &&
+                "Para suscribirte necesitas una cuenta: desde ella pausas, cambias o cancelas tu suscripción. "}
               Escribe tu correo electrónico para ingresar. Te enviaremos un
               código de 6 dígitos; si es tu primera vez, con él se crea tu
               cuenta.

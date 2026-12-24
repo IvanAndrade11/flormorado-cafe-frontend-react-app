@@ -25,10 +25,40 @@ const ANOMALIES: Record<string, string> = {
 const CRON_NEXT =
   "No tienes que hacer nada con los pedidos: los pagos también se confirman con el aviso de Mercado Pago y cuando el cliente vuelve a la tienda. Si la alerta sigue abierta mañana, hay que revisar el servicio en Cloudflare.";
 
+/** Un cobro mensual que la tienda no puede resolver sola. */
+const subscriptionCharge = (
+  reason: string | undefined,
+  subscription: string,
+  order: string,
+  forAmount: string,
+): AlertText => {
+  switch (reason) {
+    case "suscripcion_cancelada":
+      return {
+        title: "Se cobró una suscripción ya cancelada",
+        what: `Mercado Pago hizo un cobro${forAmount} de la suscripción ${subscription} después de su cancelación. La tienda creó el pedido ${order}, porque el dinero entró.`,
+        next: "No lo despaches todavía. Habla con el cliente: si no lo quiere, cancela el pedido y devuélvele el pago en Mercado Pago. Después cierra esta alerta con una nota.",
+      };
+    case "suscripcion_suprimida":
+      return {
+        title: "Se cobró una suscripción sin datos del cliente",
+        what: `Mercado Pago hizo un cobro${forAmount} de la suscripción ${subscription}, pero los datos del cliente ya se suprimieron y no hay a quién entregarle.`,
+        next: "Devuelve el pago en Mercado Pago y cierra esta alerta con una nota.",
+      };
+    default:
+      return {
+        title: "Se cobró una suscripción por otro monto",
+        what: `Mercado Pago aprobó un cobro${forAmount} de la suscripción ${subscription}, y no es el valor que el cliente aceptó. La tienda no creó el pedido.`,
+        next: "Compara el cobro en Mercado Pago con la suscripción. Según el caso, despacha el café a mano o devuelve el pago, y cierra esta alerta con una nota.",
+      };
+  }
+};
+
 /** Los mismos hechos que el correo de alerta crítica (`criticalAlert.ts` del backend), más los avisos. */
 export const alertText = (alert: IAdminAlert): AlertText => {
   const { kind, ref, detail } = alert;
   const order = detail.pedido ?? alert.order_id ?? "sin identificar";
+  const subscription = detail.suscripcion ?? "sin identificar";
   const amount = typeof detail.monto === "number" ? cop(detail.monto) : null;
   const forAmount = amount ? ` por ${amount}` : "";
   const since = detail.desde ? formatDateTime(detail.desde) : null;
@@ -84,6 +114,20 @@ export const alertText = (alert: IAdminAlert): AlertText => {
         title: "Una devolución que Mercado Pago no confirma",
         what: `Hace más de un día se registraron como devueltos ${amount ?? "unos pesos"} del pago ${ref}, del pedido ${order}, y Mercado Pago todavía no los muestra.`,
         next: "Mira en Mercado Pago si la devolución sí se hizo. Si no, hazla o corrige el movimiento en el pedido.",
+      };
+    case "cobro_suscripcion":
+      return subscriptionCharge(detail.dato, subscription, order, forAmount);
+    case "cobro_sin_pedido":
+      return {
+        title: "Se cobró una suscripción y no se creó su pedido",
+        what: `Mercado Pago aprobó un cobro mensual${forAmount} de la suscripción ${subscription}, pero la tienda no ha podido crear el pedido.`,
+        next: "Se sigue intentando cada 15 minutos. Si la alerta sigue abierta en unas horas, hay que revisar el servicio en Cloudflare: el cliente ya pagó su café.",
+      };
+    case "suscripcion_sin_conciliar":
+      return {
+        title: "Una suscripción sin revisar hace días",
+        what: `No se ha podido consultar en Mercado Pago la suscripción ${subscription}${since ? ` desde el ${since}` : ""}.`,
+        next: "Mira en Mercado Pago si sigue activa y si tiene cobros que no estén en el panel. La alerta se cierra sola cuando la consulta vuelva a funcionar.",
       };
     case "cron_detenido":
       return {
