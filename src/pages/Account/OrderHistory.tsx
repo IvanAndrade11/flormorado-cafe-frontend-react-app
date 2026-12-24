@@ -144,35 +144,23 @@ export const OrderHistory: React.FC = () => {
       <div className="fmc-account-auth__surface">
         <AccountNav current="pedidos" />
 
-        <div className="d-flex justify-content-between align-items-start mb-3">
-          <div>
-            <h1 className="fmc-account-auth__title fmc-account-auth__title--inline">
-              Mis pedidos
-            </h1>
-            <p className="fmc-account-auth__meta">
-              Tu cuenta: {session.customer.correo} ·{" "}
-              <button
-                type="button"
-                className="fmc-account-auth__link-button"
-                onClick={() => {
-                  setEmailChanged(null);
-                  setChangingEmail(true);
-                }}
-              >
-                Cambiar correo
-              </button>
-            </p>
-          </div>
-          <Button
-            variant="outline-secondary"
-            size="sm"
-            onClick={() => {
-              setAccountSession(null);
-              navigate(URLS.home);
-            }}
-          >
-            Cerrar sesión
-          </Button>
+        <div className="mb-3">
+          <h1 className="fmc-account-auth__title fmc-account-auth__title--inline">
+            Mis pedidos
+          </h1>
+          <p className="fmc-account-auth__meta">
+            Tu cuenta: {session.customer.correo} ·{" "}
+            <button
+              type="button"
+              className="fmc-account-auth__link-button"
+              onClick={() => {
+                setEmailChanged(null);
+                setChangingEmail(true);
+              }}
+            >
+              Cambiar correo
+            </button>
+          </p>
         </div>
 
         {emailChanged && (

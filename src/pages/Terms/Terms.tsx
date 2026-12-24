@@ -156,7 +156,7 @@ export const Terms: React.FC = () => {
       <p>
         Es una compra que se repite: recibes el mismo café cada mes y Mercado
         Pago te lo cobra solo. Está disponible en los cafés donde veas la opción
-        «Suscripción mensual», y necesitas una cuenta en la tienda para poder
+        de suscribirte, y necesitas una cuenta en la tienda para poder
         manejarla.
       </p>
       <ul>
@@ -213,8 +213,10 @@ export const Terms: React.FC = () => {
         </li>
       </ul>
       <p>
-        De cada cambio te queda constancia en tu correo. Si prefieres,
-        escríbenos y lo hacemos por ti.
+        Si la pausas, la reanudas o la cancelas, la constancia te llega al
+        correo, y también si el cambio lo hacemos nosotros. Lo que cambies de
+        tus entregas lo ves en tu cuenta y en el correo de la siguiente entrega.
+        Si prefieres, escríbenos y lo hacemos por ti.
       </p>
       <p>
         Si tu café se agota o dejamos de venderlo, te avisamos y acordamos

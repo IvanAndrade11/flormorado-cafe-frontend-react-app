@@ -405,7 +405,10 @@ export const SubscriptionDetail: React.FC<SubscriptionDetailProps> = ({
                     </thead>
                     <tbody>
                       {detail.cobros.map((charge) => {
-                        const { label, variant } = chargeInfo(charge);
+                        const { label, variant } = chargeInfo(
+                          charge,
+                          subscription.status,
+                        );
                         return (
                           <tr key={charge.id}>
                             <td>

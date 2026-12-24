@@ -55,6 +55,15 @@ export interface ISubscriptionCharge {
   order_status: string | null;
 }
 
+/** Una vez que cambió de estado. Los cambios de la entrega no vienen aquí. */
+export interface ISubscriptionHistoryEntry {
+  id: string;
+  kind: "activada" | "pausada" | "reanudada" | "cancelada";
+  /** `cron` es la revisión automática de la tienda. */
+  actor: "cliente" | "negocio" | "pasarela" | "cron";
+  created_at: string;
+}
+
 export interface IDeliveryInput {
   city: string;
   neighborhood: string;

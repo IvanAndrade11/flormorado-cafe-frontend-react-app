@@ -11,6 +11,7 @@ import {
   URLS,
   bagsLabel,
   formatOrderDate,
+  neverStarted,
   subscriptionPageUrl,
 } from "@/utils/constants";
 
@@ -29,6 +30,10 @@ const nextStep = (subscription: ISubscription): string => {
     case "pausada":
       return "Sin cobros ni entregas hasta que la reanudes";
     case "cancelada":
+      // De las que nunca empezaron, el backend solo lista las de tarjeta rechazada.
+      if (neverStarted(subscription)) {
+        return "Tu tarjeta fue rechazada y no se te cobró nada";
+      }
       return subscription.cancelled_at
         ? `Cancelada el ${formatOrderDate(subscription.cancelled_at)}`
         : "No se cobra más";
@@ -74,7 +79,8 @@ export const SubscriptionList: React.FC<SubscriptionListProps> = ({ call }) => {
     return (
       <Alert variant="light" className="border">
         No tienes suscripciones. Para recibir tu café cada mes, elige uno en{" "}
-        <Link to={URLS.store}>la tienda</Link> y escoge «Suscripción mensual».
+        <Link to={URLS.store}>la tienda</Link> y activa la opción de
+        suscribirte.
       </Alert>
     );
   }

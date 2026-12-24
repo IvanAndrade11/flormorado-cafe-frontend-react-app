@@ -43,6 +43,7 @@ import {
 } from "@/utils/constants/common/forms";
 
 import { useAccountCall } from "../useAccountCall";
+import { ExistingSubscription } from "./ExistingSubscription";
 import { errorCode } from "./subscriptionErrors";
 import { SubscriptionTotals } from "./SubscriptionTotals";
 
@@ -198,7 +199,10 @@ export const NewSubscription: React.FC = () => {
 
   const coffee = products.find(({ id }) => id === choice.coffee);
   const size = coffee?.sizes.find((option) => option.size === choice.size);
-  const grinding = GRINDING_OPTIONS.find(({ id }) => id === choice.grinding);
+  // «Suscribirme de nuevo», aquí y en el correo, trae el nombre: es lo que guarda la suscripción.
+  const grinding = GRINDING_OPTIONS.find(
+    ({ id, value }) => id === choice.grinding || value === choice.grinding,
+  );
 
   if (
     !coffee?.suscripcion ||
@@ -209,8 +213,9 @@ export const NewSubscription: React.FC = () => {
     return (
       <Notice title="Elige tu café">
         <p className="fmc-account-auth__lead">
-          Entra a la página del café que quieres recibir, escoge «Suscripción
-          mensual» y vuelve a intentarlo desde allí.
+          Entra a la página del café que quieres recibir, activa «Suscríbete y
+          paga {SUBSCRIPTION_DISCOUNT_PERCENT} % menos» y vuelve a intentarlo
+          desde allí.
         </p>
         <Link className="btn btn-primary fmc-button" to={URLS.store}>
           Ver los cafés
@@ -309,20 +314,13 @@ export const NewSubscription: React.FC = () => {
 
   return (
     <div className="container fmc-account-auth fmc-subscription-new">
-      <h1 className="fmc-account-auth__title">Suscríbete a tu café</h1>
+      <h1 className="fmc-account-auth__title">Suscríbete al Club Flormorado</h1>
       <p className="fmc-account-auth__lead">
         Déjanos los datos de quien lo recibe. La tarjeta la escribes después, en
         la página de Mercado Pago.
       </p>
 
-      {repeated && (
-        <Alert variant="warning">
-          {repeated.status === "pendiente"
-            ? "Ya empezaste una suscripción a este café y solo falta autorizar el cobro. Continúa con ella en vez de crear otra: si autorizas las dos, te cobran las dos. "
-            : "Ya tienes una suscripción a este café. Si sigues, vas a tener dos y te cobran las dos. "}
-          <Link to={subscriptionPageUrl(repeated.id)}>Verla</Link>
-        </Alert>
-      )}
+      {repeated && <ExistingSubscription subscription={repeated} />}
 
       <div className="fmc-subscription-new__layout">
         <Form
@@ -351,16 +349,18 @@ export const NewSubscription: React.FC = () => {
             />
 
             <h2 className="fmc-account-auth__detail-label">Cómo lo pagas</h2>
+            {/* Antes del campo: llega con el correo de la cuenta, y lo que va debajo de algo ya lleno no se lee. */}
+            <p className="fmc-subscription-new__note">
+              <strong>Escribe el correo de tu cuenta de Mercado Pago</strong> o,
+              si no tienes, el que vas a poner allá. Si no es el mismo, Mercado
+              Pago rechaza el pago. Solo recibe{" "}
+              <strong>tarjeta de crédito</strong>.
+            </p>
             <FormFields
               fields={SUBSCRIPTION_PAYER_FIELDS}
               values={values}
               onChange={setValue}
             />
-            <p className="fmc-subscription-new__hint">
-              Escribe el correo de tu cuenta de Mercado Pago o, si no tienes, el
-              que vas a poner allá. Si no es el mismo, Mercado Pago rechaza el
-              pago. Solo recibe <strong>tarjeta de crédito</strong>.
-            </p>
 
             <Form.Check
               required

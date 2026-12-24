@@ -24,8 +24,9 @@ import {
   formatDateTime,
   notificationInfo,
 } from "../../panelFormat";
-import { ACTOR_LABELS, allRefunded } from "../../paymentFormat";
+import { ACTOR_LABELS } from "../../paymentFormat";
 import { OrderPayments } from "../OrderPayments/OrderPayments";
+import { CancelOrderModal } from "./CancelOrderModal";
 
 const paymentProgress = (order: IAdminOrder): string => {
   if (order.paid_at) return `Pagado: ${formatDateTime(order.paid_at)}`;
@@ -56,6 +57,7 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
   const [loadError, setLoadError] = useState(false);
   const [changingTo, setChangingTo] = useState<string | null>(null);
   const [changeError, setChangeError] = useState<string | null>(null);
+  const [confirmingCancel, setConfirmingCancel] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -98,6 +100,7 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
       );
     } finally {
       setChangingTo(null);
+      setConfirmingCancel(false);
     }
   };
 
@@ -301,16 +304,6 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
                 </div>
               )}
 
-              {viaMercadoPago &&
-                detail.order.paid_at &&
-                detail.order.status !== "cancelado" && (
-                  <p className="fmc-panel__muted">
-                    {allRefunded(detail.payments ?? [])
-                      ? "Su pago ya se devolvió completo en Mercado Pago: si lo cancelas, no queda nada por devolver."
-                      : "Si lo cancelas, su pago queda por devolver y la devolución se hace a mano en Mercado Pago."}
-                  </p>
-                )}
-
               {changeError && (
                 <div className="fmc-panel__error" role="alert">
                   {changeError}
@@ -330,7 +323,14 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
                           : "outline-primary"
                       }
                       disabled={changingTo !== null}
-                      onClick={() => handleStatusChange(next)}
+                      onClick={() => {
+                        if (next === "cancelado") {
+                          setChangeError(null);
+                          setConfirmingCancel(true);
+                          return;
+                        }
+                        void handleStatusChange(next);
+                      }}
                     >
                       {changingTo === next ? (
                         <Spinner
@@ -373,6 +373,15 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
               </div>
             )}
           </>
+        )}
+
+        {detail && confirmingCancel && allowedNext.includes("cancelado") && (
+          <CancelOrderModal
+            detail={detail}
+            saving={changingTo !== null}
+            onConfirm={() => void handleStatusChange("cancelado")}
+            onClose={() => setConfirmingCancel(false)}
+          />
         )}
       </Modal.Body>
     </Modal>

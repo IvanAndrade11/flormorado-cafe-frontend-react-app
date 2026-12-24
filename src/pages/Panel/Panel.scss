@@ -533,3 +533,24 @@ $panel-block-wash: #f6ded3;
     }
   }
 }
+
+// Se abre encima del detalle: el fondo de Bootstrap queda por debajo de los modales
+// y no taparía el que ya está abierto (1055).
+.fmc-panel-confirm-backdrop.modal-backdrop {
+  z-index: 1056;
+}
+
+.fmc-panel-confirm {
+  &.modal {
+    z-index: 1057;
+  }
+
+  &__list {
+    margin: 0 0 1.5rem;
+    padding-left: 1.1rem;
+
+    li + li {
+      margin-top: 0.5rem;
+    }
+  }
+}

@@ -7,6 +7,7 @@ import {
 import {
   SUBSCRIPTION_MAX_PAUSE_DAYS,
   SUBSCRIPTION_PENDING_HOURS,
+  neverStarted,
 } from "@/utils/constants";
 
 import { cop, formatDate } from "../panelFormat";
@@ -16,7 +17,7 @@ const CANCELLED_BY: Record<SubscriptionCanceller, string> = {
   negocio: "La canceló el negocio.",
   pasarela:
     "La canceló Mercado Pago, casi siempre porque el cobro falló varias veces o porque pasó mucho tiempo en pausa.",
-  sin_completar: `El cliente no autorizó el cobro en ${SUBSCRIPTION_PENDING_HOURS} horas.`,
+  sin_completar: `No llegó a empezar: su tarjeta fue rechazada en el primer cobro o no lo autorizó en ${SUBSCRIPTION_PENDING_HOURS} horas.`,
 };
 
 /** El «Qué sigue» de una suscripción, para quien atiende la tienda. */
@@ -29,7 +30,7 @@ export const subscriptionHint = (subscription: IAdminSubscription): string => {
     case "pausada":
       return `No hay cobros ni pedidos hasta que se reanude. A los ${SUBSCRIPTION_MAX_PAUSE_DAYS} días en pausa se cancela sola.`;
     case "cancelada":
-      return `${subscription.cancelled_by ? `${CANCELLED_BY[subscription.cancelled_by]} ` : ""}No se cobra más. Los pedidos que ya se pagaron hay que entregarlos.`;
+      return `${subscription.cancelled_by ? `${CANCELLED_BY[subscription.cancelled_by]} ` : ""}${neverStarted(subscription) ? "No se cobró nada y no hay nada que entregar." : "No se cobra más. Los pedidos que ya se pagaron hay que entregarlos."}`;
   }
 };
 

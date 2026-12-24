@@ -2,6 +2,7 @@ import React from "react";
 import { Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
 
+import { cop } from "@/pages/Checkout/checkoutFormat";
 import {
   ISubscriptionCharge,
   ISubscriptionDetail,
@@ -13,6 +14,8 @@ import {
   SUBSCRIPTION_PENDING_HOURS,
   URLS,
   formatOrderDate,
+  neverStarted,
+  resubscribeUrl,
 } from "@/utils/constants";
 
 interface SubscriptionCalloutProps {
@@ -40,7 +43,10 @@ const Body: React.FC<SubscriptionCalloutProps> = ({
       ) : (
         <>
           Mercado Pago no nos dio el enlace para autorizar el cobro. Vuelve a
-          consultar en un momento; si sigue igual,{" "}
+          consultar en un momento. Si sigue igual, revisa que{" "}
+          <strong>{subscription.payer_email}</strong> sea el correo con que
+          pagas en Mercado Pago: si no lo es, descarta esta suscripción y hazla
+          de nuevo con el correcto. Si lo es,{" "}
           <Link className="fmc-account-auth__link-button" to={URLS.contact}>
             escríbenos
           </Link>
@@ -55,13 +61,6 @@ const Body: React.FC<SubscriptionCalloutProps> = ({
         </>
       ) : (
         <>
-          {subscription.next_payment_date && (
-            <>
-              Tu próximo cobro es el{" "}
-              <strong>{formatOrderDate(subscription.next_payment_date)}</strong>
-              .{" "}
-            </>
-          )}
           Con cada pago aprobado preparamos tu café y te lo entregamos en{" "}
           {DELIVERY_WINDOW}.
         </>
@@ -74,6 +73,28 @@ const Body: React.FC<SubscriptionCalloutProps> = ({
         </>
       );
     case "cancelada":
+      if (
+        charges.some(({ payment_status: payment }) => payment === "rejected") &&
+        neverStarted(subscription)
+      ) {
+        return (
+          <>
+            Tu tarjeta fue rechazada en el primer cobro y Mercado Pago cerró
+            esta suscripción. No se te cobró nada. Si todavía quieres tu café
+            cada mes, suscríbete de nuevo con otra tarjeta de crédito.
+          </>
+        );
+      }
+      if (neverStarted(subscription)) {
+        return (
+          <>
+            {subscription.cancelled_by &&
+              `${CANCELLED_BY_LABELS[subscription.cancelled_by]} `}
+            No se te cobró nada. Si todavía quieres tu café cada mes, suscríbete
+            de nuevo.
+          </>
+        );
+      }
       return (
         <>
           {subscription.cancelled_by &&
@@ -100,8 +121,12 @@ const MODIFIERS: Partial<Record<ISubscriptionDetail["status"], string>> = {
 export const SubscriptionCallout: React.FC<SubscriptionCalloutProps> = (
   props,
 ) => {
-  const { subscription, authorizeUrl, recheck } = props;
+  const { subscription, charges, authorizeUrl, recheck } = props;
   const pending = subscription.status === "pendiente";
+  const nextCharge =
+    subscription.status === "activa" && charges.length > 0
+      ? subscription.next_payment_date
+      : null;
 
   return (
     <div
@@ -111,9 +136,26 @@ export const SubscriptionCallout: React.FC<SubscriptionCalloutProps> = (
       <p className="fmc-account-auth__callout-label">
         {LABELS[subscription.status]}
       </p>
-      <p className="fmc-account-auth__callout-body">
-        <Body {...props} />
-      </p>
+      {nextCharge ? (
+        <dl className="fmc-subscription__facts">
+          <div>
+            <dt>Próximo cobro</dt>
+            <dd>{formatOrderDate(nextCharge)}</dd>
+          </div>
+          <div>
+            <dt>Vas a pagar</dt>
+            <dd>{cop(subscription.amount)}</dd>
+          </div>
+          <div>
+            <dt>Te llega</dt>
+            <dd>{DELIVERY_WINDOW} después</dd>
+          </div>
+        </dl>
+      ) : (
+        <p className="fmc-account-auth__callout-body">
+          <Body {...props} />
+        </p>
+      )}
       {pending && (
         <div className="d-flex flex-wrap gap-2">
           {authorizeUrl && (
@@ -126,6 +168,14 @@ export const SubscriptionCallout: React.FC<SubscriptionCalloutProps> = (
           )}
           {recheck}
         </div>
+      )}
+      {neverStarted(subscription) && (
+        <Link
+          className="btn btn-primary fmc-button mt-3"
+          to={resubscribeUrl(subscription)}
+        >
+          Suscribirme de nuevo
+        </Link>
       )}
     </div>
   );

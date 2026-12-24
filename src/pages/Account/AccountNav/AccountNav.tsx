@@ -5,9 +5,10 @@ import { useAppSelector } from "@/app/providers/redux";
 import { fetchSubscriptions } from "@/services/account";
 import { URLS } from "@/utils/constants";
 
+import { LogoutButton } from "../LogoutButton/LogoutButton";
 import { useAccountCall } from "../useAccountCall";
 
-/** Entre «Mis pedidos» y «Mis suscripciones». */
+/** La barra de la cuenta: «Mis pedidos», «Mis suscripciones» y «Cerrar sesión». */
 export const AccountNav: React.FC<{
   current: "pedidos" | "suscripciones";
 }> = ({ current }) => {
@@ -26,28 +27,30 @@ export const AccountNav: React.FC<{
       .catch(() => undefined);
   }, [ask, call]);
 
-  if (!enabled && !subscribed && current === "pedidos") return null;
-
-  const items = [
-    { id: "pedidos", label: "Mis pedidos", url: URLS.accountOrders },
-    {
+  const items = [{ id: "pedidos", url: URLS.accountOrders }];
+  if (enabled || subscribed || current === "suscripciones") {
+    items.push({
       id: "suscripciones",
-      label: "Mis suscripciones",
       url: URLS.accountSubscriptions,
-    },
-  ];
+    });
+  }
 
   return (
-    <nav className="fmc-account-auth__nav" aria-label="Mi cuenta">
-      {items.map((item) => (
-        <Link
-          key={item.id}
-          to={item.url}
-          aria-current={item.id === current ? "page" : undefined}
-        >
-          {item.label}
-        </Link>
-      ))}
-    </nav>
+    <div className="fmc-account-auth__bar">
+      <nav className="fmc-account-auth__nav" aria-label="Mi cuenta">
+        {items.map((item) => (
+          <Link
+            key={item.id}
+            to={item.url}
+            aria-current={item.id === current ? "page" : undefined}
+          >
+            {/* En el celular «Mis» no cabe al lado de «Cerrar sesión». */}
+            <span className="d-none d-sm-inline">Mis </span>
+            <span className="fmc-account-auth__nav-name">{item.id}</span>
+          </Link>
+        ))}
+      </nav>
+      <LogoutButton />
+    </div>
   );
 };

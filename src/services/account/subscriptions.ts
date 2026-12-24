@@ -3,6 +3,7 @@ import {
   ISubscription,
   ISubscriptionCharge,
   ISubscriptionDetail,
+  ISubscriptionHistoryEntry,
   SubscriptionChange,
   SubscriptionStatus,
 } from "@/types/subscriptions";
@@ -12,6 +13,8 @@ export interface SubscriptionView {
   token: string;
   suscripcion: ISubscriptionDetail;
   cobros: ISubscriptionCharge[];
+  /** Opcional: el backend publicado puede ser anterior a este campo. */
+  historial?: ISubscriptionHistoryEntry[];
 }
 
 const path = (id: string) => `/account/subscriptions/${encodeURIComponent(id)}`;
