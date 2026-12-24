@@ -1,3 +1,9 @@
+export interface IGrowerPhoto {
+  url: string;
+  // Qué se ve en la foto, para quien usa lector de pantalla.
+  alt?: string;
+}
+
 // Solo el nombre y el lugar son obligatorios: los datos de una finca llegan por
 // partes, y lo que falta no se pinta.
 export interface ICoffeeGrower {
@@ -8,6 +14,8 @@ export interface ICoffeeGrower {
   department: string;
   // Sin foto se pintan sus iniciales.
   img?: string;
+  // Las del carrusel de su ficha; `img` no se repite aquí.
+  photos?: IGrowerPhoto[];
   farm?: string;
   // En m s. n. m.
   altitude?: number;

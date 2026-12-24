@@ -1,6 +1,11 @@
-import { ICoffeeProduct, IStoreProduct } from "@/types/configCat";
+import {
+  ICoffeeGrower,
+  ICoffeeProduct,
+  IStoreProduct,
+} from "@/types/configCat";
 import { IOrigin } from "@/types/components";
 import { ORIGINS } from "../common/origins";
+import { COFFEE_GROWERS } from "../content";
 import { parseCopPrice, FREE_SHIPPING_FROM } from "./cart";
 
 /**
@@ -76,6 +81,12 @@ export const pricePerGram = (
 export const getProductOrigin = (
   product: Pick<IStoreProduct, "origin">,
 ): IOrigin | undefined => findOriginByTown(product.origin);
+
+/** Quien cultiva este café, si ya está enlazado con su `productId`. */
+export const getProductGrower = (
+  product: Pick<IStoreProduct, "id">,
+): ICoffeeGrower | undefined =>
+  COFFEE_GROWERS.find(({ productId }) => productId === product.id);
 
 /** El envío que anuncia la tarjeta, con las mismas reglas que el carrito. */
 export const getShippingLabel = (

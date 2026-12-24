@@ -4,10 +4,12 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 import { IStoreProduct } from "@/types/configCat";
+import { GrowerPortrait } from "@/components/ui/GrowerPortrait/GrowerPortrait";
 import {
   URLS,
   getCheapestSize,
   getFilterLabel,
+  getProductGrower,
   getProductOrigin,
   isInStock,
   pricePerGram,
@@ -19,6 +21,7 @@ export const StoreCard: React.FC<IStoreProduct> = (props) => {
   const { id, name, imageUrl, roastOptions, variety, sizes } = props;
 
   const origin = getProductOrigin(props);
+  const grower = getProductGrower(props);
   const cheapest = getCheapestSize(props);
   const hasManySizes = sizes.length > 1;
   // Con varios tamaños el precio por gramo del más pequeño es el más alto de
@@ -83,16 +86,26 @@ export const StoreCard: React.FC<IStoreProduct> = (props) => {
         </dl>
 
         <div className="fmc-product-card__footer">
-          <p className="fmc-product-card__price">
-            {hasManySizes && (
-              <span className="fmc-product-card__from">Desde </span>
-            )}
-            ${cheapest.price} <span>COP</span>
-          </p>
-          {perGram !== undefined && (
-            <p className="fmc-product-card__per-gram">
-              ${perGram.toLocaleString("es-CO")} por gramo
+          <div>
+            <p className="fmc-product-card__price">
+              {hasManySizes && (
+                <span className="fmc-product-card__from">Desde </span>
+              )}
+              ${cheapest.price} <span>COP</span>
             </p>
+            {perGram !== undefined && (
+              <p className="fmc-product-card__per-gram">
+                ${perGram.toLocaleString("es-CO")} por gramo
+              </p>
+            )}
+          </div>
+
+          {/* Solo con foto: unas iniciales sueltas aquí no dirían nada. */}
+          {grower?.img && (
+            <GrowerPortrait
+              grower={grower}
+              alt={`${grower.name} cultiva este café`}
+            />
           )}
         </div>
       </div>

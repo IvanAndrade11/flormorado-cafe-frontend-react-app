@@ -152,9 +152,12 @@
   // Al fondo de la tarjeta, para que el precio quede a la misma altura en toda
   // la fila aunque los nombres ocupen distinto.
   &__footer {
+    --grower-portrait: 4rem;
+
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     margin-top: auto;
     padding-top: 0.9rem;
     border-top: 1px solid $fm-border-soft;
@@ -186,7 +189,7 @@
   }
 
   &__per-gram {
-    margin: 0;
+    margin: 0.25rem 0 0;
     color: $fm-text-muted;
     font-size: 0.8rem;
   }

@@ -11,12 +11,16 @@ const getInitials = (name: string): string =>
     .map(([initial]) => initial)
     .join("");
 
-/** Decorativo en los dos casos: el nombre va siempre escrito al lado. */
-export const GrowerPortrait: React.FC<{ grower: ICoffeeGrower }> = ({
-  grower: { name, img },
-}) =>
+/**
+ * Decorativo mientras el nombre esté escrito al lado. Donde el retrato va solo,
+ * `alt` dice quién es.
+ */
+export const GrowerPortrait: React.FC<{
+  grower: ICoffeeGrower;
+  alt?: string;
+}> = ({ grower: { name, img }, alt = "" }) =>
   img ? (
-    <img src={img} alt="" loading="lazy" className="fmc-grower-portrait" />
+    <img src={img} alt={alt} loading="lazy" className="fmc-grower-portrait" />
   ) : (
     <span className="fmc-grower-portrait" aria-hidden="true">
       {getInitials(name)}

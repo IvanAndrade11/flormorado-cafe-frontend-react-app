@@ -4,6 +4,8 @@ import { GrowerPortrait } from "@/components/ui";
 import { ICoffeeGrower } from "@/types/configCat";
 import { icons, URLS } from "@/utils/constants";
 
+import { GrowerPhotos } from "./GrowerPhotos";
+
 interface IGrowerFact {
   label: string;
   value?: string | number;
@@ -88,6 +90,8 @@ export const GrowerProfile: React.FC<{ grower: ICoffeeGrower }> = ({
             <p>Muy pronto te contaremos su historia.</p>
           )}
         </div>
+
+        <GrowerPhotos grower={grower} />
 
         {steps.length > 0 && (
           <>
