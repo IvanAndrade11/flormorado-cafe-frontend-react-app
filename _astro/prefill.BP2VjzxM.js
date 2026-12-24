@@ -1,0 +1,1 @@
+import{n as e}from"./store.BZfAbRWA.js";var t=()=>{try{let t=localStorage.getItem(e);return t?JSON.parse(t):{}}catch{return{}}},n=e=>{if(!e)return{};let{customer:t}=e,n={email:t.correo};return t.celular&&(n.phone=t.celular),t.nombre&&(n.name=t.nombre),t.apellido&&(n.surname=t.apellido),t.ciudad&&(n.city=t.ciudad),n};export{t as n,n as t};

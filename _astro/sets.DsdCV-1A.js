@@ -1,0 +1,1 @@
+import{i as e,t}from"./store.BZfAbRWA.js";var n=e=>n=>t.dispatch(e(n)),r=n(e.actions.setFlags),i=n(e.actions.setLoader),a=n(e.actions.setCategoryTitle),o=n(e.actions.setShowCart),s=n(e.actions.setShowToast),c=n(e.actions.setToast),l=n(e.actions.setCart),u=n(e.actions.setAccountSession);export{i as a,c,r as i,l as n,o,a as r,s,u as t};
