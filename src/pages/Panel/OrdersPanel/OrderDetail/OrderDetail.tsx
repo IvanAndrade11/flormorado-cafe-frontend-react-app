@@ -23,7 +23,7 @@ import {
   formatDateTime,
   notificationInfo,
 } from "../../panelFormat";
-import { ACTOR_LABELS } from "../../paymentFormat";
+import { ACTOR_LABELS, allRefunded } from "../../paymentFormat";
 import { OrderPayments } from "../OrderPayments/OrderPayments";
 
 const paymentProgress = (order: IAdminOrder): string => {
@@ -284,8 +284,9 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
                 detail.order.paid_at &&
                 detail.order.status !== "cancelado" && (
                   <p className="fmc-panel__muted">
-                    Si lo cancelas, su pago queda por devolver y la devolución
-                    se hace a mano en Mercado Pago.
+                    {allRefunded(detail.payments ?? [])
+                      ? "Su pago ya se devolvió completo en Mercado Pago: si lo cancelas, no queda nada por devolver."
+                      : "Si lo cancelas, su pago queda por devolver y la devolución se hace a mano en Mercado Pago."}
                   </p>
                 )}
 
