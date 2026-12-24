@@ -3,9 +3,8 @@
 .configurator-controls {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-  padding: 1.5rem;
+  gap: 1.15rem;
+  padding: 1.35rem 1.5rem;
   background: $fm-surface-card;
   border: 1px solid $fm-border-soft;
   border-radius: $fm-radius-lg;
@@ -16,11 +15,27 @@
   // chunk.
   .form-label,
   legend {
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.45rem;
     color: $principal-cafe;
     font-family: $font-economica;
-    font-size: 1.35rem;
+    font-size: 1.25rem;
     font-weight: 700;
+  }
+
+  // La cantidad en una sola fila, con el nombre al lado.
+  .fmc-quantity {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .form-label {
+      margin: 0;
+    }
+
+    .qty-btn {
+      width: 44px;
+      height: 44px;
+    }
   }
 }
 
@@ -70,7 +85,8 @@
   font-weight: 600;
 }
 
-.fmc-grinding {
+// Los grupos de botones de la compra: tamaño y molienda.
+.fmc-options {
   border: none;
   padding: 0;
 
@@ -79,11 +95,11 @@
     width: auto;
   }
 
-  &__options {
+  &__list {
     display: grid;
     gap: 0.5rem;
     // Cuatro en fila donde caben, y de dos en dos cuando no.
-    grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(4.2rem, 1fr));
   }
 
   &__option {
@@ -91,8 +107,10 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.7rem 0.4rem 0.6rem;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 44px;
+    padding: 0.55rem 0.25rem;
     background: $fm-surface-page;
     border: 1px solid $fm-border-soft;
     border-radius: $fm-radius-md;
@@ -129,11 +147,18 @@
       outline: 2px solid $principal-purple;
       outline-offset: 2px;
     }
+
+    &.is-sold {
+      border-style: dashed;
+      border-color: $fm-border-soft;
+      color: $fm-text-muted;
+      cursor: not-allowed;
+    }
   }
 
   &__icon {
-    width: 1.9rem;
-    height: 1.9rem;
+    width: 1.7rem;
+    height: 1.7rem;
   }
 
   &__name {
@@ -143,10 +168,20 @@
     line-height: 1.1;
   }
 
-  &__for {
-    margin: 0.6rem 0 0;
+  &__detail {
+    font-size: 0.8rem;
+    line-height: 1.1;
+  }
+
+  &__hint {
+    margin: 0.45rem 0 0;
     color: $fm-text-muted;
     font-size: 0.85rem;
+
+    strong {
+      color: $principal-verde;
+      font-weight: 600;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -156,45 +191,44 @@
   }
 }
 
-.add-to-cart-wrapper {
-  margin-top: 0.25rem;
-}
+.fmc-subscribe {
+  padding-top: 1rem;
+  border-top: 1px solid $fm-border-soft;
 
-.add-to-cart-btn {
-  width: 100%;
-  padding: 16px;
-  border-radius: 12px;
-  font-size: 1.3rem;
-  font-weight: 700;
-  font-family: $font-economica;
-  letter-spacing: 1px;
-  background-color: $principal-purple;
-  border: none;
-  color: $principal-beige;
-  transition: all 0.3s ease;
-
-  &:hover {
-    background-color: #551d38;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba($principal-purple, 0.3);
+  .form-check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
   }
 
-  &:active {
-    transform: scale(0.98);
-  }
+  .form-check-input {
+    flex: none;
+    width: 2.6em;
+    height: 1.4em;
+    margin: 0;
+    cursor: pointer;
 
-  &:disabled {
-    background-color: #ccc;
-    cursor: not-allowed;
-    box-shadow: none;
-    transform: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-
-    &:hover {
-      transform: none;
+    &:checked {
+      background-color: $principal-purple;
+      border-color: $principal-purple;
     }
+
+    &:focus {
+      border-color: $principal-purple;
+      box-shadow: 0 0 0 0.2rem rgba($principal-purple, 0.2);
+    }
+  }
+
+  .form-check-label {
+    color: $principal-verde;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .fmc-options {
+    margin-top: 0.75rem;
   }
 }

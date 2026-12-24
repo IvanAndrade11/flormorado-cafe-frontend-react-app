@@ -2,7 +2,7 @@ import "./ProductSpecs.scss";
 
 import React from "react";
 
-import { ICoffeeProduct } from "@/types/configCat";
+import { IStoreProduct } from "@/types/configCat";
 import { getProductJourney } from "@/utils/constants";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 
@@ -15,7 +15,7 @@ import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
  * comprar. Cada paso lleva ahora qué significa (`getProductJourney`), y van
  * numerados porque son un recorrido y no seis datos sueltos.
  */
-export const ProductSpecs: React.FC<{ product: ICoffeeProduct }> = ({
+export const ProductSpecs: React.FC<{ product: IStoreProduct }> = ({
   product,
 }) => {
   const { ref, revealClassName, suppressHydrationWarning } =

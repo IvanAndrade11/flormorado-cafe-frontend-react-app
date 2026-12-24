@@ -35,8 +35,7 @@ $account-block-wash: #f6ded3;
     @include section-title;
     margin-bottom: 0.5rem;
 
-    // El título de OrderHistory va junto al botón de cerrar sesión, no solo
-    // sobre un formulario: ahí no cabe centrado.
+    // Sobre una lista o un detalle, no sobre un formulario: ahí centrado queda suelto.
     &--inline {
       text-align: left;
       margin-bottom: 0.25rem;
@@ -68,6 +67,58 @@ $account-block-wash: #f6ded3;
     &:focus {
       border-color: $principal-purple;
       box-shadow: 0 0 0 0.2rem rgba(109, 38, 73, 0.15);
+    }
+  }
+
+  // Al revés, para que «Cerrar sesión» quede encima de las pestañas si no cabe al lado.
+  &__bar {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: flex-start;
+    column-gap: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid $fm-border-soft;
+
+    .btn {
+      margin: 0 0 0.6rem auto;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: 1.5rem;
+
+    @media screen and (max-width: 575.98px) {
+      gap: 1rem;
+    }
+
+    // Sin el «Mis» de adelante, la mayúscula le toca a esta palabra.
+    &-name {
+      display: inline-block;
+
+      @media screen and (max-width: 575.98px) {
+        &::first-letter {
+          text-transform: uppercase;
+        }
+      }
+    }
+
+    a {
+      padding-bottom: 0.6rem;
+      border-bottom: 3px solid transparent;
+      color: $fm-text-muted;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        color: $principal-purple;
+      }
+
+      &[aria-current="page"] {
+        border-bottom-color: $principal-purple;
+        color: $principal-purple;
+      }
     }
   }
 
@@ -188,6 +239,20 @@ $account-block-wash: #f6ded3;
 
     &-body {
       margin: 0;
+      overflow-wrap: anywhere;
+
+      // El morado y el café del enlace se pierden sobre el fondo del aviso.
+      .fmc-account-auth__link-button {
+        &,
+        &:hover,
+        &:focus-visible {
+          color: inherit;
+        }
+
+        &:hover {
+          text-decoration-thickness: 2px;
+        }
+      }
     }
 
     // Invertido, como en `Story.scss`: sobre el morado, un botón morado se pierde.
@@ -204,6 +269,11 @@ $account-block-wash: #f6ded3;
         border-color: #ffffff;
         color: $principal-purple !important;
       }
+    }
+
+    &--wait {
+      background: $account-wait-wash;
+      color: $principal-cafe;
     }
 
     &--done {

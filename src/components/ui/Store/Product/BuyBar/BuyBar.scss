@@ -1,0 +1,131 @@
+@use "@/styles/globals.scss" as *;
+
+.fmc-buy-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  // Por debajo de la cabecera (1030) y del panel del carrito.
+  z-index: 1020;
+  min-height: var(--fm-buy-bar-h);
+  // La franja del gesto de inicio en los celulares sin botón.
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  background: $fm-surface-card;
+  border-top: 1px solid $fm-border-soft;
+  box-shadow: 0 -6px 20px rgba(81, 42, 24, 0.1);
+
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.6rem 1rem;
+    align-items: center;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0.7rem 1rem;
+
+    @media screen and (min-width: 768px) {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      column-gap: 1.75rem;
+    }
+  }
+
+  &__choice,
+  &__detail {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__choice {
+    color: $principal-purple;
+    font-family: $font-economica;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  &__detail {
+    color: $fm-text-muted;
+    font-size: 0.84rem;
+  }
+
+  &__price {
+    margin: 0;
+    color: $principal-purple;
+    font-family: $font-economica;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: right;
+    white-space: nowrap;
+
+    small {
+      display: block;
+      margin-top: 0.15rem;
+      color: $principal-verde;
+      font-family: $font-flormorado;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+  }
+
+  // En el celular los botones van en su propia fila, a todo el ancho.
+  &__actions {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: 0.6rem;
+
+    @media screen and (min-width: 768px) {
+      grid-column: auto;
+    }
+  }
+
+  &__button {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: none;
+    border-radius: $fm-radius-md;
+    background-color: $principal-purple;
+    color: $principal-beige;
+    font-family: $font-economica;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    transition: background-color 0.25s ease;
+
+    @media screen and (min-width: 768px) {
+      min-width: 11rem;
+    }
+
+    &:hover,
+    &:active {
+      background-color: #551d38 !important;
+      color: $principal-beige !important;
+    }
+
+    &:disabled {
+      background-color: #ccc !important;
+      color: $fm-text-body !important;
+      opacity: 1;
+    }
+
+    // El contorno se dibuja por dentro, así que mide lo mismo que el lleno.
+    &--secondary {
+      background-color: transparent;
+      box-shadow: inset 0 0 0 1.5px $principal-purple;
+      color: $principal-purple;
+
+      &:hover,
+      &:active {
+        background-color: rgba($principal-purple, 0.08) !important;
+        color: $principal-purple !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+}

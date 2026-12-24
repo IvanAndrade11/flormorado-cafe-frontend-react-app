@@ -1,44 +1,52 @@
 // src/content/products.json — catálogo completo de la tienda (no hay backend de
-// productos). Tipo: ICoffeeProduct, en src/types/configCat/index.ts.
+// productos). Tipo: IStoreProduct, en src/types/configCat/index.ts.
 //
+// - sizes son los tamaños en que se vende el café, cada uno con su precio y su
+//   existencia. La tarjeta anuncia «Desde» con el más barato que haya.
 // - price es string en formato colombiano ("45.000"); shippingPrice es number.
 // - category debe coincidir exacto con un `name` de categories.json.
-// - brand/size/origin/variety alimentan los filtros (buildFilterGroups): una
+// - brand/sizes/origin/variety alimentan los filtros (buildFilterGroups): una
 //   opción nueva aparece sola con que algún producto la tenga.
 // - grinding es solo el valor inicial; el configurador lo reemplaza al elegir.
 // - images y createdAt son opcionales; hoy ningún producto los trae.
+// - suscripcion: true deja pedir el café con suscripción mensual, en todos sus
+//   tamaños (FMC-0049). Sin el campo, solo se vende en compra única. Quitarlo no
+//   toca a quien ya está suscrito.
 // - El departamento del filtro se deriva de origin contra ORIGINS, no es un
 //   campo del catálogo.
 // - El envío del carrito sale del primer producto del carrito, no de la suma.
 // - El backend verifica cada pedido contra este archivo, publicado en
-//   /catalogo.json (FMC-0054): id, stock, name, brand, grinding, size, price y
-//   shippingPrice tienen que conservar su forma, o los pedidos entran sin
+//   /catalogo.json (FMC-0054) con una entrada por café y tamaño (expandCatalog):
+//   id, name, brand, grinding, shippingPrice y los campos de sizes tienen que conservar su forma, o los pedidos entran sin
 //   precio verificado.
 
 {
   "products": [
     {
-      "id": "FLORMORADO500", // URL de detalle y base del id del carrito
-      "stock": true, // false = "AGOTADO"
+      "id": "la-somondocana-san-isidro", // URL de detalle y base del id del carrito
       "brand": "flormorado",
-      "name": "FLORMORADO CAFÉ 500 G",
+      "name": "LA SOMONDOCANA - SAN ISIDRO", // sin el tamaño: se agrega solo
       "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773372874/FMC-item-1_jb6cu4.png",
-      "shortDescription": "Café de origen 100% Colombiano\nRegión Boyacá\nPresentación 500 g",
+      "shortDescription": "Café de origen 100% Colombiano",
       "grinding": "Gruesa",
       "roastOptions": "Media",
       "variety": "Blend",
-      "size": "500", // gramos, sin unidad
-      "price": "45.000",
+      "sizes": [
+        // size en gramos, sin unidad; stock false = "Agotado"
+        { "size": "340", "price": "35.000", "stock": true },
+        { "size": "500", "price": "45.000", "stock": true }
+      ],
       "shippingPrice": 7000,
       "process": {
         "benefit": "Lavado",
         "drying": "Marquesina - Sol",
-        "controlledFermentation": "14 horas"
+        "controlledFermentation": "24 horas"
       },
-      "productDescription": "xxxxx",
+      "productDescription": "", // vacía no se muestra
       "tags": ["Café de origen", "Caficultor", "Flormorado Café", "Boyacá"],
       "category": "CAFÉ",
-      "origin": "somondoco"
+      "origin": "somondoco",
+      "suscripcion": true
     },
     {
       "...": "los demás productos tienen los mismos campos"

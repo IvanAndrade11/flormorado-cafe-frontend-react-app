@@ -9,7 +9,7 @@ import { LAST_ORDER_STORAGE_KEY } from "@/utils/constants/storage/data";
 import { Checkout } from "./Checkout";
 
 const catalogProduct: ICoffeeProduct = {
-  id: "FLORMORADO500",
+  id: "FLORMORADO-500",
   stock: true,
   brand: "flormorado",
   name: "FLORMORADO CAFÉ 500 G",
@@ -31,7 +31,7 @@ const catalogProduct: ICoffeeProduct = {
 // Como la guarda el configurador: id compuesto con la molienda.
 const cartLine = (price = "45.000"): ICoffeeProduct => ({
   ...catalogProduct,
-  id: "FLORMORADO500-gruesa",
+  id: "FLORMORADO-500-gruesa",
   grinding: "gruesa",
   quantity: 2,
   price,
@@ -109,7 +109,7 @@ describe("Checkout", () => {
     const sent = JSON.parse(fetchMock.mock.calls[0][1].body);
     expect(sent.items).toEqual([
       {
-        productId: "FLORMORADO500",
+        productId: "FLORMORADO-500",
         quantity: 2,
         grinding: "Gruesa",
         unitPrice: 45000,
@@ -162,14 +162,24 @@ describe("Checkout", () => {
 
   it("actualiza un carrito con precios viejos y pide confirmar de nuevo", async () => {
     setCart([cartLine("40.000")]);
-    setFlags({ storeProducts: JSON.stringify({ products: [catalogProduct] }) });
+    setFlags({
+      storeProducts: JSON.stringify({
+        products: [
+          {
+            ...catalogProduct,
+            id: "FLORMORADO",
+            sizes: [{ size: "500", price: "45.000", stock: true }],
+          },
+        ],
+      }),
+    });
     fetchMock.mockResolvedValue(
       response(409, {
         error: "carrito_desactualizado",
         fallas: [
           {
             code: "precio_desactualizado",
-            productId: "FLORMORADO500",
+            productId: "FLORMORADO-500",
             actual: 45000,
           },
         ],

@@ -1,26 +1,141 @@
 @use "@/styles/globals.scss" as *;
 
-.fmc-navbar-accordion-mobile {
-  margin: 0 0.5rem;
+@mixin mask-icon($url) {
+  mask: url($url) no-repeat center / contain;
+  -webkit-mask: url($url) no-repeat center / contain;
+}
 
-  button {
-    color: $principal-verde !important;
-    background-color: transparent !important;
-    height: 65px;
-    padding: 20px 0px !important;
-    border: none;
-    border-radius: 0 !important;
-    border-bottom: 1px solid $principal-purple !important;
-    box-shadow: none !important;
+.fmc-mobile-menu {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
 
-    &:hover,
-    &:focus,
-    &:not(.collapsed) {
-      border: none;
-      color: $principal-verde !important;
-      background-color: transparent !important;
-      border-bottom: 2px solid $principal-verde !important;
-      box-shadow: none !important;
+  &__links,
+  &__foot {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__shop,
+  &__link,
+  &__foot-link {
+    text-decoration: none;
+  }
+
+  &__link:focus-visible,
+  &__foot-link:focus-visible {
+    outline: 2px solid $principal-purple;
+    outline-offset: -4px;
+  }
+
+  &__shop {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.25rem 1rem 1rem;
+    padding: 0.9rem 1.15rem;
+    border-radius: $fm-radius-md;
+    background-color: $principal-purple;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+
+    // Con `:hover` porque el de Bootstrap pinta el enlace de azul al tocarlo.
+    &,
+    &:hover {
+      color: $principal-beige;
+    }
+
+    &:active {
+      background-color: #4c1e35;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $principal-beige;
+      outline-offset: -4px;
+    }
+  }
+
+  &__shop-arrow {
+    flex: none;
+    margin-left: auto;
+    width: 0.75rem;
+    aspect-ratio: 7 / 10;
+    background-color: currentColor;
+    @include mask-icon("@/assets/icons/common/arrow-right.svg");
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    min-height: 3.25rem;
+    padding: 0.5rem 1.25rem;
+    // El borde existe siempre para que el texto no se corra al marcarse.
+    border-left: 4px solid transparent;
+    font-size: 1.2rem;
+
+    &,
+    &:hover {
+      color: $fm-text-strong;
+    }
+
+    &:active {
+      background-color: $fm-surface-page;
+    }
+
+    &[aria-current] {
+      border-left-color: $principal-purple;
+      background-color: $fm-surface-sunken;
+      color: $principal-purple;
+      font-weight: 600;
+    }
+  }
+
+  &__foot {
+    margin-top: auto;
+    border-top: 1px solid $fm-border-soft;
+    background-color: $fm-surface-card;
+    padding: 0.5rem 0 calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  &__foot-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.5rem 1.5rem;
+
+    &,
+    &:hover {
+      color: $fm-text-body;
+    }
+
+    &[aria-current] {
+      color: $principal-purple;
+      font-weight: 600;
+    }
+  }
+
+  &__icon {
+    flex: none;
+    width: 1.35rem;
+    aspect-ratio: 1;
+    background-color: $principal-purple;
+
+    &--store {
+      width: 1.75rem;
+      background-color: currentColor;
+      @include mask-icon("@/assets/icons/common/store-mono.svg");
+    }
+
+    &--account {
+      @include mask-icon("@/assets/icons/common/account-mono.svg");
+    }
+
+    &--whatsapp {
+      background-color: $principal-verde;
+      @include mask-icon("@/assets/icons/network/whatsapp-mono.svg");
     }
   }
 }

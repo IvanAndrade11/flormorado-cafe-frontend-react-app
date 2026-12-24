@@ -50,6 +50,25 @@
     }
   }
 
+  // 44px de lado: el mínimo cómodo para el pulgar (WCAG 2.5.5). El margen
+  // alinea el trazo del icono, y no su área táctil, con el borde del contenido.
+  .navbar-toggler {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -7px;
+    padding: 0;
+    border: 0;
+
+    --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%236d2649' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+
+    @media screen and (min-width: 992px) {
+      display: none;
+    }
+  }
+
   // Al pasar el cursor la barra se invierte entera. Solo en escritorio: en
   // móvil no hay cursor y el menú vive en el offcanvas.
   @media screen and (min-width: 991px) {
@@ -167,8 +186,6 @@
   // Bootstrap dibuja la hamburguesa con un SVG negro embebido en una variable.
   // Sobre el video no se ve, así que se reemplaza por el mismo trazo en beige.
   .navbar-toggler {
-    border-color: rgba(255, 246, 230, 0.45);
-
     --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23fff6e6' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 
     &:focus {
@@ -182,11 +199,6 @@
   transition: color 0.15s ease-in-out;
   color: $principal-purple;
   padding: 20px 0px;
-
-  @media screen and (max-width: 990px) {
-    color: $principal-verde;
-    border-bottom: 1px solid $principal-purple;
-  }
 
   a {
     color: $principal-purple !important;
@@ -205,15 +217,65 @@
 
 .fmc-offcanvas {
   background-color: $fm-surface-section;
+
+  // Cerrado no ocupa ancho. Bootstrap lo deja aparcado a la derecha de la
+  // pantalla, y como vive dentro del navbar, el `transform` con que este se
+  // esconde al bajar lo convierte en contenido que desborda: en el celular la
+  // página pasaba a medir el doble de ancho. La apertura sigue animándose
+  // porque el desplazamiento de Bootstrap va en porcentaje.
+  //
+  // Solo por debajo de `lg`: desde ahí es el menú en línea, y recortarlo le
+  // cortaría los desplegables.
+  @media screen and (max-width: 991.98px) {
+    &:not(.show, .showing, .hiding) {
+      width: 0;
+      border: 0;
+      overflow: hidden;
+    }
+
+    // Deja asomar la página detrás: se entiende que el menú va encima y se
+    // cierra tocando afuera.
+    &.offcanvas {
+      --bs-offcanvas-width: min(88vw, 22.5rem);
+
+      border: 0;
+    }
+
+    .offcanvas-header {
+      padding: 1rem 0.5rem 0.75rem 1.5rem;
+
+      .btn-close {
+        box-sizing: border-box;
+        width: 44px;
+        height: 44px;
+        margin: 0 0 0 auto;
+        padding: 0;
+        background-size: 1.1rem;
+        opacity: 0.75;
+      }
+    }
+
+    .offcanvas-body {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+    }
+  }
+}
+
+.fmc-offcanvas__brand {
+  text-decoration: none;
+
+  // El color va en el enlace: `Wordmark` lo hereda, y sin esto le llegaba el
+  // azul de Bootstrap según el orden en que cargaran las hojas de estilo.
+  &,
+  &:hover {
+    color: $principal-purple;
+  }
 }
 
 .fmc-offcanvas-title {
   color: $principal-purple;
-}
-
-.fmc-offcanvas .accordion-item {
-  border: none;
-  background-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

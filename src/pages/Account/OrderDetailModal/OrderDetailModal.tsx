@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Alert, Button, Modal, Spinner } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { useAppSelector } from "@/app/providers/redux";
@@ -12,11 +12,8 @@ import {
   customerStatusVariant,
   formatOrderDate,
   formatPrice,
-  getProductImages,
-  icons,
   pendingPaymentHint,
 } from "@/utils/constants";
-import { ICoffeeProduct } from "@/types/configCat";
 import { IAccountOrderDetail } from "@/types/account";
 import {
   AccountUnauthorizedError,
@@ -25,32 +22,13 @@ import {
 import { cityLabel, paymentPageUrl } from "@/services/orders";
 import { formatDeadline } from "../../Checkout/checkoutFormat";
 import { AccountBadge } from "../AccountBadge/AccountBadge";
+import { useCatalogImage } from "../useCatalogImage";
 
 interface OrderDetailModalProps {
   orderId: string;
   onClose: () => void;
   onUnauthorized: () => void;
 }
-
-/** Imagen del producto, igual que en la tienda: resuelta desde el mismo catálogo de ConfigCat, por `product_id`. */
-const useCatalogImage = () => {
-  const { storeProducts } = useAppSelector((state) => state.main.flags);
-
-  const catalog = useMemo<ICoffeeProduct[]>(() => {
-    if (!storeProducts) return [];
-    const { products } = JSON.parse(storeProducts) as {
-      products: ICoffeeProduct[];
-    };
-    return products;
-  }, [storeProducts]);
-
-  return (productId: string): string => {
-    const product = catalog.find((p) => p.id === productId);
-    // El catálogo cambia con el tiempo: un producto descontinuado ya no está,
-    // y la bolsa genérica evita dejar el hueco de una imagen rota.
-    return product ? getProductImages(product)[0] : icons.CoffeeBag;
-  };
-};
 
 const statusHint = (detail: IAccountOrderDetail): string => {
   const { payment_state: state, payment_key: key } = detail;

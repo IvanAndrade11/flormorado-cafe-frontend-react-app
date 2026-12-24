@@ -8,10 +8,10 @@ export const scrollToSection = (id: string) => {
   if (e) e.scrollIntoView({ behavior: "smooth" });
 };
 
-export const productsByCategory = (
-  products: ICoffeeProduct[],
+export const productsByCategory = <T extends Pick<ICoffeeProduct, "category">>(
+  products: T[],
   title: CategoryTitle,
-) => {
+): T[] => {
   return title !== "NUESTROS PRODUCTOS"
     ? products.filter((item) => item.category === title)
     : products;

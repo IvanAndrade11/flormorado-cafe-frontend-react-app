@@ -134,6 +134,13 @@ export const customerStatusHint = (
 // `toLocaleDateString` con `month: "short"` en es-CO da "11 de nov de 2026":
 // tres palabras sueltas que en una columna angosta de celular se parten en
 // cuatro líneas. Sin los "de" queda "11 nov 2026", compacto en una sola.
+export const formatOrderDateTime = (iso: string): string =>
+  `${formatOrderDate(iso)}, ${new Date(iso).toLocaleTimeString("es-CO", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  })}`;
+
 export const formatOrderDate = (iso: string): string =>
   new Date(iso)
     .toLocaleDateString("es-CO", {

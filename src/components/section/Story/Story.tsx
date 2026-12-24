@@ -3,11 +3,7 @@ import "./Story.scss";
 import React from "react";
 import { Container, Row, Col, Card } from "react-bootstrap";
 
-import {
-  IStoryHighlight,
-  IStoryImage,
-  IStorySection,
-} from "@/types/components";
+import { IStoryHighlight, IStorySection } from "@/types/components";
 import { icons } from "@/utils/constants";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 
@@ -22,35 +18,23 @@ const CoffeeBean: React.FC<{ size: number }> = ({ size }) => (
   />
 );
 
-export const StoryPage: React.FC<{ children: React.ReactNode }> = ({
-  children,
-}) => (
-  <div className="fmc-story">
+/** Con `flush` el contenido arranca pegado a la cabecera, sin aire encima. */
+export const StoryPage: React.FC<{
+  children: React.ReactNode;
+  flush?: boolean;
+}> = ({ children, flush }) => (
+  <div className={`fmc-story${flush ? " fmc-story--flush" : ""}`}>
     <Container>{children}</Container>
   </div>
 );
 
-export const StoryLead: React.FC<{ text: string; image?: IStoryImage }> = ({
-  text,
-  image,
-}) => (
+export const StoryLead: React.FC<{ text: string }> = ({ text }) => (
   <section className="fmc-story-lead">
-    {image ? (
-      <Row className="align-items-center g-4">
-        <Col xs={12} lg={7}>
-          <p className="fmc-story-lead__text">{text}</p>
-        </Col>
-        <Col xs={12} lg={5} className="fmc-story-lead__media">
-          <img src={image.src} alt={image.alt} />
-        </Col>
-      </Row>
-    ) : (
-      <p className="fmc-story-lead__text fmc-story-lead__text--solo">{text}</p>
-    )}
+    <p className="fmc-story-lead__text">{text}</p>
   </section>
 );
 
-const StorySectionBody: React.FC<{ section: IStorySection }> = ({
+export const StorySectionBody: React.FC<{ section: IStorySection }> = ({
   section,
 }) => (
   <>
@@ -81,6 +65,28 @@ const StorySectionBody: React.FC<{ section: IStorySection }> = ({
       </ul>
     )}
   </>
+);
+
+export const StoryCards: React.FC<{ highlights: IStoryHighlight[] }> = ({
+  highlights,
+}) => (
+  <Row className="g-4 fmc-story-cards">
+    {highlights.map((highlight, index) => (
+      <Col key={highlight.id} xs={12} md={4} data-fm-delay={index + 1}>
+        <Card className="h-100 shadow-sm fmc-story-card">
+          <Card.Body>
+            <CoffeeBean size={26} />
+            <Card.Title className="fmc-story-card__title">
+              {highlight.title}
+            </Card.Title>
+            <Card.Text className="fmc-story-card__text">
+              {highlight.description}
+            </Card.Text>
+          </Card.Body>
+        </Card>
+      </Col>
+    ))}
+  </Row>
 );
 
 const StorySection: React.FC<{
@@ -130,25 +136,7 @@ const StorySection: React.FC<{
       )}
 
       {section.highlightsLayout === "cards" && section.highlights && (
-        <Row className="g-4 fmc-story-cards">
-          {section.highlights.map(
-            (highlight: IStoryHighlight, index: number) => (
-              <Col key={highlight.id} xs={12} md={4} data-fm-delay={index + 1}>
-                <Card className="h-100 shadow-sm fmc-story-card">
-                  <Card.Body>
-                    <CoffeeBean size={26} />
-                    <Card.Title className="fmc-story-card__title">
-                      {highlight.title}
-                    </Card.Title>
-                    <Card.Text className="fmc-story-card__text">
-                      {highlight.description}
-                    </Card.Text>
-                  </Card.Body>
-                </Card>
-              </Col>
-            ),
-          )}
-        </Row>
+        <StoryCards highlights={section.highlights} />
       )}
     </section>
   );

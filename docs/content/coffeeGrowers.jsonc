@@ -1,22 +1,48 @@
-// src/content/coffeeGrowers.json — caficultores del carrusel infinito del
-// landing. Tipo: ICoffeeGrower, en src/types/configCat/index.ts.
+// src/content/coffeeGrowers.json — caficultores aliados. Los pintan la portada
+// (nombre y lugar, con enlace) y `/origenes` (la ficha completa). Tipo:
+// ICoffeeGrower, en src/types/configCat/index.ts.
 //
-// - Sin id: el carrusel usa el índice del array como key de React, porque
-//   duplica la lista para el efecto de scroll infinito ([...growers, ...growers]).
-// - El campo de imagen se llama `img`, no `imageUrl` como en los otros archivos.
+// - `id`: en minúscula y con guiones. Es el ancla de su ficha
+//   (`/origenes#marcos-perilla`), así que cambiarlo rompe enlaces compartidos.
+// - Obligatorios: id, name, town y department. Lo demás es opcional y lo que
+//   falte no se pinta. Sin `story`, la ficha dice que su historia llega pronto.
+// - `img`: opcional y cuadrada. Sin foto se pintan sus iniciales.
+// - `photos`: opcional, las del carrusel de su ficha, en el orden en que se ven.
+//   Sin ellas no hay carrusel. `alt` dice qué se ve en la foto.
+// - Las URL de Cloudinary llevan sus transformaciones después de `/upload/`; sin
+//   ellas se descarga el original, que pesa varios MB:
+//     img:    f_auto,q_auto,w_400,h_400,c_thumb,g_face,z_0.45
+//             (`z` es qué tan cerca queda la cara: más alto, más cerca. Si la
+//             persona está contra un borde, `c_crop` con medidas, como Ovidio)
+//     photos: f_auto,q_auto,w_900,ar_4:3,c_fill,g_auto
 
 {
   "growers": [
     {
-      "name": "Carlos Andrade",
-      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773696873/carlos-andrade_frbxrx.jpg"
+      "id": "marcos-perilla",
+      "name": "Marcos Perilla",
+      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_400,h_400,c_thumb,g_face,z_0.45/…",
+      "photos": [
+        {
+          "url": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_900,ar_4:3,c_fill,g_auto/…",
+          "alt": "Marcos revisa el café en la marquesina",
+        },
+      ],
+      "farm": "El Plano", // sin la palabra «Finca», que la pone la página
+      "town": "Somondoco",
+      "department": "Boyacá",
+      "altitude": 1567, // en m s. n. m., solo el número
+      "headline": "Una frase corta que resume su historia",
+      "story": ["Primer párrafo.", "Segundo párrafo."],
+      "plants": "Unas 1.500", // texto: suele ser aproximado. Economica no tiene «≈»
+      "harvests": 4,
+      "pickers": 5, // cuántas personas recolectan
+      "varieties": ["Arábigo (tradicional)", "Castillo"],
+      "process": "Lavado",
+      "fermentationHours": 24, // solo el número
+      "drying": "Marquesina",
+      "cupProfile": "Texto corto",
+      "productId": "el-somondocano-el-plano", // el `id` de su café en products.json,
     },
-    {
-      "name": "Irma Ortiz",
-      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773696868/irma-ortiz_hwea8b.jpg"
-    },
-    {
-      "...": "los demás caficultores tienen los mismos dos campos"
-    }
-  ]
+  ],
 }

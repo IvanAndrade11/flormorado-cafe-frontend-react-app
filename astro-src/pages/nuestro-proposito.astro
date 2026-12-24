@@ -11,5 +11,5 @@ const pathname = Astro.url.pathname;
   description={PURPOSE_LEAD}
   ogImage={PURPOSE_LEAD_IMAGE.src}
 >
-  <PurposeIsland pathname={pathname} />
+  <PurposeIsland client:load pathname={pathname} />
 </BaseLayout>

@@ -4,8 +4,7 @@ import React from "react";
  * El cacharro con el que se prepara cada molienda, dibujado a trazo.
  *
  * Va en SVG dentro del componente y no como archivo en `assets`: son cuatro
- * trazos de pocos bytes, y así heredan el color con `currentColor` —en el botón
- * elegido, que es morado, se vuelven beige sin una segunda versión del icono—.
+ * trazos de pocos bytes, y así heredan el color del texto con `currentColor`.
  */
 const SHAPES: Record<string, React.ReactNode> = {
   // Máquina de espresso: grupo arriba, dos chorros y la taza.
@@ -56,7 +55,7 @@ export const GrindingIcon: React.FC<{ id: string }> = ({ id }) => {
 
   return (
     <svg
-      className="fmc-grinding__icon"
+      className="fmc-options__icon"
       viewBox="0 0 24 24"
       aria-hidden="true"
       focusable="false"

@@ -8,7 +8,7 @@
   overflow: hidden;
   background: $fm-surface-card;
   border: 1px solid $fm-border-soft;
-  border-radius: $fm-radius-md;
+  border-radius: $fm-radius-lg;
   box-shadow: $fm-shadow-sm;
   transition:
     transform var(--fm-duration) var(--fm-easing),
@@ -16,15 +16,15 @@
 
   &:hover,
   &:focus-within {
-    transform: translateY(-6px);
+    transform: translateY(-4px);
     box-shadow: $fm-shadow-md;
   }
 
   &__media {
     position: relative;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1;
 
-    // En una columna, el retrato dejaba la tarjeta más alta que la pantalla y
+    // En una columna, el cuadrado dejaba la tarjeta más alta que la pantalla y
     // no se veía ni el precio sin bajar.
     @media screen and (max-width: 575px) {
       aspect-ratio: 4 / 3;
@@ -38,27 +38,16 @@
       // `contain` y no `cover`: las fotos son la bolsa recortada sobre fondo
       // claro, y recortarlas le corta la etiqueta.
       object-fit: contain;
-      padding: 1rem;
+      padding: 0.75rem;
+      // Las fotos traen fondo blanco: multiplicado se funde con el beige y no
+      // se ve el recuadro.
+      mix-blend-mode: multiply;
       transition: transform var(--fm-duration) var(--fm-easing);
     }
   }
 
   &:hover &__media img {
     transform: scale(1.04);
-  }
-
-  &__tag {
-    position: absolute;
-    top: 0.75rem;
-    left: 0.75rem;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    background: rgba($principal-purple, 0.92);
-    color: $principal-beige;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   // Cruza la foto en vez de ir en una esquina: agotado es lo primero que hay
@@ -80,24 +69,24 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding: 1rem 1.1rem 1.15rem;
-  }
-
-  &__origin {
-    margin: 0 0 0.3rem;
-    color: $principal-verde;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    padding: 1.25rem 1.25rem 1.2rem;
   }
 
   &__title {
-    margin: 0 0 0.45rem;
+    margin: 0 0 0.65rem;
     font-family: $font-economica;
     font-weight: 700;
-    font-size: 1.45rem;
-    line-height: 1.15;
+    font-size: 1.6rem;
+    line-height: 1.1;
+  }
+
+  &__lot {
+    display: block;
+    margin-top: 0.15rem;
+    color: $principal-cafe;
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
   }
 
   &__link {
@@ -119,9 +108,9 @@
   }
 
   &__profile {
-    margin: 0 0 0.75rem;
-    color: $fm-text-body;
-    font-size: 0.87rem;
+    margin: 0 0 1rem;
+    color: $fm-text-muted;
+    font-size: 0.88rem;
     line-height: 1.45;
     // Dos líneas: lo justo para dar el carácter del café sin que una ficha
     // larga descuadre la fila.
@@ -131,27 +120,47 @@
     overflow: hidden;
   }
 
-  &__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0 0 1rem;
-    padding: 0;
-    list-style: none;
+  // Dato y valor, siempre en el mismo sitio: se comparan de una tarjeta a otra
+  // sin leerlas enteras.
+  &__specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem 1rem;
+    margin: 0 0 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid $fm-border-soft;
 
-    li {
-      padding: 0.18rem 0.6rem;
-      border: 1px solid rgba($principal-verde, 0.35);
-      border-radius: 999px;
-      color: $principal-verde;
+    dt {
+      color: $fm-text-muted;
       font-size: 0.74rem;
+      font-weight: 400;
     }
+
+    dd {
+      margin: 0;
+      color: $principal-cafe;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+  }
+
+  // La fila entera: «Somondoco, Boyacá» no cabe en media columna.
+  &__origin {
+    grid-column: 1 / -1;
   }
 
   // Al fondo de la tarjeta, para que el precio quede a la misma altura en toda
   // la fila aunque los nombres ocupen distinto.
   &__footer {
+    --grower-portrait: 4rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     margin-top: auto;
+    padding-top: 0.9rem;
+    border-top: 1px solid $fm-border-soft;
   }
 
   &__price {
@@ -169,20 +178,20 @@
       letter-spacing: 0.06em;
       color: $fm-text-muted;
     }
+
+    .fmc-product-card__from {
+      display: block;
+      margin-bottom: 0.15rem;
+      font-size: 0.74rem;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
   }
 
-  &__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.15rem 0.5rem;
-    margin: 0.15rem 0 0;
+  &__per-gram {
+    margin: 0.25rem 0 0;
     color: $fm-text-muted;
-    font-size: 0.78rem;
-  }
-
-  &__shipping {
-    color: $principal-verde;
-    font-weight: 600;
+    font-size: 0.8rem;
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -10,6 +10,7 @@ export const useInit = () => {
     loading,
     testFlag,
     mercadoPagoEnabled,
+    subscriptionsEnabled,
     storeProducts,
     storeCategories,
     coffeeGrowers,
@@ -21,6 +22,7 @@ export const useInit = () => {
       setFlags({
         testFlag,
         mercadoPagoEnabled,
+        subscriptionsEnabled,
         storeProducts,
         storeCategories,
         coffeeGrowers,
@@ -32,6 +34,7 @@ export const useInit = () => {
     loading,
     testFlag,
     mercadoPagoEnabled,
+    subscriptionsEnabled,
     storeProducts,
     storeCategories,
     coffeeGrowers,

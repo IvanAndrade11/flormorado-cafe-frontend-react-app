@@ -1,0 +1,227 @@
+@use "@/styles/globals.scss" as *;
+
+.fmc-scenes {
+  // Lo que queda visible debajo de la cabecera. `svh` y no `vh`: en el celular
+  // la barra del navegador no puede tapar el final de una sección.
+  --scene-size: calc(100svh - var(--fm-header-h));
+}
+
+// Base: una sección debajo de otra. Es lo que ve quien pidió menos movimiento,
+// quien no tiene JavaScript y una pantalla demasiado baja para esto.
+.fmc-scene {
+  padding: 2rem 0;
+
+  &__stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+
+    @media screen and (min-width: 992px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4rem;
+    }
+  }
+
+  &--solo &__stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  &--solo &__text {
+    max-width: 48rem;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  &__media {
+    margin: 0;
+
+    img {
+      display: block;
+      width: 100%;
+      // Alto fijo y no proporción: así la imagen nunca saca al texto de la
+      // pantalla, y la ilustración se ajusta dentro sin recortarse.
+      height: clamp(11rem, 32svh, 20rem);
+      object-fit: contain;
+
+      @media screen and (min-width: 992px) {
+        height: clamp(18rem, calc(var(--scene-size) - 5rem), 36rem);
+      }
+    }
+  }
+
+  &__lead {
+    margin: 0;
+    font-family: $font-economica;
+    font-size: clamp(1.6rem, 1.05rem + 1.7vw, 2.7rem);
+    line-height: 1.2;
+    color: $principal-purple;
+  }
+
+  &--lead &__media img {
+    height: clamp(12rem, 38svh, 24rem);
+
+    @media screen and (min-width: 992px) {
+      height: clamp(18rem, calc(var(--scene-size) - 9rem), 36rem);
+    }
+  }
+
+  &__hint {
+    display: none;
+  }
+
+  // Con el peso de `.fmc-story` delante, que es quien pone estos márgenes.
+  .fmc-story & .fmc-story-cards {
+    margin-top: 0.5rem;
+  }
+
+  .fmc-story & .fmc-story-paragraph {
+    line-height: 1.7;
+  }
+}
+
+// Cada sección mide lo suyo más un tramo de recorrido en el que su escenario se
+// queda fijo. La siguiente se monta sobre el final de la anterior (el margen
+// negativo), sube sin verse y aparece cuando ya está en su sitio: por eso el
+// relevo ocurre en el mismo lugar y no como un desplazamiento.
+//
+// Todo cuelga de `data-state`, que solo existe cuando el componente ya corre: si
+// su JavaScript no carga, las secciones quedan una debajo de otra y se leen, en
+// vez de quedarse invisibles esperando a que alguien las muestre.
+@media screen and (min-height: 480px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .fmc-scenes {
+    // Lo que dura fija cada sección. Solo se nota con el dedo o la barra: la
+    // rueda y el teclado pasan de una en una (ver `useSceneSteps`).
+    --scene-hold: calc(var(--scene-size) * 0.5);
+    // Lo que siguen fijas las dos durante el relevo.
+    --scene-swap: calc(var(--scene-size) * 0.25);
+
+    // Al arrancar se ocultan de golpe: desvaneciéndose se verían encima de la
+    // entrada recién cargada la página.
+    &[data-settled="false"] .fmc-scene[data-state] .fmc-scene__stage {
+      transition: none;
+    }
+  }
+
+  .fmc-scene {
+    // La entrada mide lo mismo antes y después de que el componente arranque:
+    // así el cambio ocurre fuera de la pantalla.
+    &--lead,
+    &[data-state] {
+      padding: 0;
+    }
+
+    &--lead &__stage,
+    &[data-state] &__stage {
+      min-height: var(--scene-size);
+      padding: 1.5rem 0;
+      align-content: center;
+    }
+
+    &--lead &__stage,
+    &--lead[data-state] &__stage {
+      padding-bottom: 4.5rem;
+    }
+
+    // Descuenta el aire del `scroll-padding-top` global: aquí la ancla tiene
+    // que caer justo donde el escenario se fija.
+    &[data-state] {
+      scroll-margin-top: -1rem;
+    }
+
+    &[data-state] + .fmc-scene {
+      margin-top: calc(-1 * (var(--scene-size) + var(--scene-swap)));
+    }
+
+    // El tramo va en un `::after` y no en `padding`: un `sticky` no se desplaza
+    // por el relleno de su contenedor.
+    &[data-state]:not(:last-child)::after {
+      content: "";
+      display: block;
+      height: calc(var(--scene-hold) + var(--scene-swap));
+    }
+
+    &[data-state="active"] &__stage {
+      transition:
+        opacity 0.7s var(--fm-easing) 0.2s,
+        transform 0.7s var(--fm-easing) 0.2s;
+    }
+
+    // Si el contenido es más alto que la pantalla, el tope es negativo: se
+    // recorre hasta el final y ahí se fija.
+    &[data-state]:not(:last-child) &__stage {
+      --scene-top: min(var(--fm-header-h), 100svh - var(--scene-h, 0px));
+
+      position: sticky;
+      top: var(--scene-top);
+    }
+
+    // Solo `opacity`, no `visibility`: el texto sigue ahí para un lector de
+    // pantalla y para buscar en la página.
+    &[data-state="next"] &__stage,
+    &[data-state="past"] &__stage {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &[data-state="next"] &__stage {
+      transform: translateY(2.5rem);
+    }
+
+    // La cabecera se esconde al bajar y deja su hueco arriba: el contenido sube
+    // la mitad para quedar centrado en lo que de verdad se ve.
+    .fm-container:has(.flormorado-navbar[data-hidden="true"])
+      &[data-state="active"]:not(:last-child)
+      &__stage {
+      transform: translateY(calc(max(0px, var(--scene-top)) / -2));
+    }
+
+    // Se va más rápido de lo que entra la otra, para que no se lean encima.
+    &[data-state="past"] &__stage {
+      transform: translateY(-2.5rem);
+      transition:
+        opacity 0.3s ease-in,
+        transform 0.3s ease-in;
+    }
+
+    &[data-state="next"] &__stage {
+      transition:
+        opacity 0.3s ease-in,
+        transform 0.3s ease-in;
+    }
+
+    &__hint {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 50%;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      animation: fmc-scene-hint 2s ease-in-out infinite;
+
+      // Una punta de flecha hacia abajo.
+      &::before {
+        content: "";
+        width: 0.8rem;
+        height: 0.8rem;
+        border: solid $principal-purple;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+    }
+
+    &[data-state="past"] &__hint {
+      visibility: hidden;
+    }
+  }
+}
+
+@keyframes fmc-scene-hint {
+  50% {
+    transform: translateY(6px);
+  }
+}

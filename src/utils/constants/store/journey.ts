@@ -1,4 +1,4 @@
-import { ICoffeeProduct } from "@/types/configCat";
+import { IStoreProduct } from "@/types/configCat";
 import { formatSize } from "./product";
 
 export interface IProductStep {
@@ -69,11 +69,25 @@ const FERMENTATION_HINT =
 // Diez gramos por taza es la medida de referencia de la SCA (55 g por litro).
 const GRAMS_PER_CUP = 10;
 
-const getSizeHint = (size: string): string | undefined => {
+/** "340" -> 34, para poder decir cuánto rinde cada tamaño. */
+export const getCups = (size: string): number | undefined => {
   const grams = Number(size);
   if (!Number.isFinite(grams) || grams <= 0) return undefined;
 
-  return `Alcanza para unas ${Math.round(grams / GRAMS_PER_CUP)} tazas, calculando ${GRAMS_PER_CUP} g por taza.`;
+  return Math.round(grams / GRAMS_PER_CUP);
+};
+
+const getSizesHint = (product: IStoreProduct): string | undefined => {
+  const cups = product.sizes
+    .map((option) => getCups(option.size))
+    .filter((value) => value !== undefined);
+  if (cups.length === 0) return undefined;
+
+  const min = Math.min(...cups);
+  const max = Math.max(...cups);
+  const range = min === max ? `unas ${min}` : `entre ${min} y ${max}`;
+
+  return `Alcanza para ${range} tazas, calculando ${GRAMS_PER_CUP} g por taza.`;
 };
 
 /**
@@ -83,7 +97,7 @@ const getSizeHint = (size: string): string | undefined => {
  * - Sol» o «14 horas» no le dicen nada a quien va a comprar café, y era la
  * mitad de la ficha técnica.
  */
-export const getProductJourney = (product: ICoffeeProduct): IProductStep[] =>
+export const getProductJourney = (product: IStoreProduct): IProductStep[] =>
   [
     {
       id: "variedad",
@@ -118,7 +132,7 @@ export const getProductJourney = (product: ICoffeeProduct): IProductStep[] =>
     {
       id: "presentacion",
       term: "Presentación",
-      value: formatSize(product.size),
-      hint: getSizeHint(product.size),
+      value: product.sizes.map(({ size }) => formatSize(size)).join(" · "),
+      hint: getSizesHint(product),
     },
   ].filter((step) => step.value?.trim());

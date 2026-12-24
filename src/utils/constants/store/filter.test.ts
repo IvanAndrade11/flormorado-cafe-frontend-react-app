@@ -1,12 +1,11 @@
 import { createEmptyFilters, filterProducts, parseFilterId } from "./filter";
-import { ICoffeeProduct } from "@/types/configCat";
+import { IStoreProduct } from "@/types/configCat";
 import { SelectedFilters } from "@/types/store";
 
 const buildProduct = (
-  overrides: Partial<ICoffeeProduct> = {},
-): ICoffeeProduct => ({
+  overrides: Partial<IStoreProduct> = {},
+): IStoreProduct => ({
   id: "1",
-  stock: true,
   brand: "flormorado",
   name: "Producto",
   imageUrl: "",
@@ -14,8 +13,7 @@ const buildProduct = (
   grinding: "Gruesa",
   roastOptions: "Media",
   variety: "Blend",
-  size: "500",
-  price: "45.000",
+  sizes: [{ size: "500", price: "45.000", stock: true }],
   shippingPrice: 7000,
   process: { benefit: "", drying: "", controlledFermentation: "" },
   productDescription: "",
@@ -68,12 +66,12 @@ describe("filterProducts", () => {
     const somondoco500 = buildProduct({
       id: "somondoco-500",
       origin: "somondoco",
-      size: "500",
+      sizes: [{ size: "500", price: "45.000", stock: true }],
     });
     const somondoco250 = buildProduct({
       id: "somondoco-250",
       origin: "somondoco",
-      size: "250",
+      sizes: [{ size: "250", price: "45.000", stock: true }],
     });
 
     const selected: SelectedFilters = createEmptyFilters();

@@ -15,6 +15,7 @@ import { PanelBadge } from "../PanelBadge/PanelBadge";
 import { countLabel, formatDateTime } from "../panelFormat";
 import { PanelLoadMore } from "../PanelLoadMore/PanelLoadMore";
 import { appendById, PAGE_SIZE, refreshLimit } from "../panelPaging";
+import { SubscriptionDetail } from "../SubscriptionsPanel/SubscriptionDetail/SubscriptionDetail";
 import { AlertDetail } from "./AlertDetail/AlertDetail";
 import { alertText } from "./alertText";
 
@@ -45,6 +46,7 @@ export const AlertsPanel: React.FC<AlertsPanelProps> = ({
   const [actionError, setActionError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [orderId, setOrderId] = useState<string | null>(null);
+  const [subscriptionId, setSubscriptionId] = useState<string | null>(null);
 
   const load = useCallback(
     async (nextState = "abiertas", limit = PAGE_SIZE) => {
@@ -187,7 +189,7 @@ export const AlertsPanel: React.FC<AlertsPanelProps> = ({
                 <tr>
                   <th>Desde</th>
                   <th>Qué pasó</th>
-                  <th>Pedido</th>
+                  <th>Pedido o suscripción</th>
                   <th>Estado</th>
                 </tr>
               </thead>
@@ -200,7 +202,7 @@ export const AlertsPanel: React.FC<AlertsPanelProps> = ({
                   >
                     <td>{formatDateTime(alert.first_detected_at)}</td>
                     <td>{alertText(alert).title}</td>
-                    <td>{alert.order_id ?? "—"}</td>
+                    <td>{alert.order_id ?? alert.detail.suscripcion ?? "—"}</td>
                     <td>
                       {alert.resolved_at ? (
                         <PanelBadge variant="done">Cerrada</PanelBadge>
@@ -249,6 +251,10 @@ export const AlertsPanel: React.FC<AlertsPanelProps> = ({
             select(null);
             setOrderId(id);
           }}
+          onOpenSubscription={(id) => {
+            select(null);
+            setSubscriptionId(id);
+          }}
           onClose={() => select(null)}
         />
       )}
@@ -258,6 +264,15 @@ export const AlertsPanel: React.FC<AlertsPanelProps> = ({
           orderId={orderId}
           onClose={() => setOrderId(null)}
           onStatusChanged={() => void reload()}
+          onUnauthorized={onUnauthorized}
+        />
+      )}
+
+      {subscriptionId && (
+        <SubscriptionDetail
+          subscriptionId={subscriptionId}
+          onClose={() => setSubscriptionId(null)}
+          onChanged={() => void reload()}
           onUnauthorized={onUnauthorized}
         />
       )}

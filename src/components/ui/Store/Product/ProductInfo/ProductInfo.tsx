@@ -2,7 +2,7 @@ import "./ProductInfo.scss";
 
 import React from "react";
 
-import { ICoffeeProduct } from "@/types/configCat";
+import { IStoreProduct } from "@/types/configCat";
 import { getFilterLabel, getProductOrigin } from "@/utils/constants";
 
 /**
@@ -15,7 +15,7 @@ import { getFilterLabel, getProductOrigin } from "@/utils/constants";
  * descripciones del catálogo tampoco: bajan con la ficha técnica, porque vienen
  * de ConfigCat y una larga empujaba toda la compra fuera de pantalla.
  */
-export const ProductInfo: React.FC<{ product: ICoffeeProduct }> = ({
+export const ProductInfo: React.FC<{ product: IStoreProduct }> = ({
   product,
 }) => {
   const origin = getProductOrigin(product);

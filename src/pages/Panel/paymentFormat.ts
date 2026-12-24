@@ -64,6 +64,15 @@ export const wasCharged = (payment: IAdminPayment) =>
   payment.refunded_amount > 0 ||
   payment.refund_case !== null;
 
+/** Con todo ya devuelto, cancelar el pedido no deja nada pendiente. */
+export const allRefunded = (payments: IAdminPayment[]) => {
+  const charged = payments.filter(wasCharged);
+  return (
+    charged.length > 0 &&
+    charged.every(({ status }) => REFUNDED.includes(status))
+  );
+};
+
 export const paymentMethodName = ({
   method_type: type,
   method_id: id,

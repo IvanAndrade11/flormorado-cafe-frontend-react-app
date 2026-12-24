@@ -4,6 +4,10 @@ import {
   DATA_CONTROLLER,
   DELIVERY_WINDOW,
   FREE_SHIPPING_FROM,
+  SUBSCRIPTION_DISCOUNT_PERCENT,
+  SUBSCRIPTION_GIFT,
+  SUBSCRIPTION_MAX_PAUSE_DAYS,
+  SUBSCRIPTION_PENDING_HOURS,
   TERMS,
   URLS,
 } from "@/utils/constants";
@@ -148,7 +152,85 @@ export const Terms: React.FC = () => {
         pedido ya se había cancelado, te devolvemos el valor completo.
       </p>
 
-      <h2 className="h5 mt-4">6. Entrega</h2>
+      <h2 className="h5 mt-4">6. Suscripción mensual</h2>
+      <p>
+        Es una compra que se repite: recibes el mismo café cada mes y Mercado
+        Pago te lo cobra solo. Está disponible en los cafés donde veas la opción
+        de suscribirte, y necesitas una cuenta en la tienda para poder
+        manejarla.
+      </p>
+      <ul>
+        <li>
+          <strong>Qué recibes:</strong> una o dos bolsas al mes del café, el
+          tamaño y la molienda que elijas, con un{" "}
+          {SUBSCRIPTION_DISCOUNT_PERCENT} % de descuento sobre el precio de la
+          tienda. La primera entrega lleva {SUBSCRIPTION_GIFT}.
+        </li>
+        <li>
+          <strong>Cuánto pagas:</strong> el valor mensual que aceptas al
+          suscribirte, con el envío incluido según la sección 3. Ese valor{" "}
+          <strong>no cambia mientras sigas suscrito</strong>, aunque el precio
+          de la tienda suba o baje.
+        </li>
+        <li>
+          <strong>Cómo se cobra:</strong> autorizas el cobro en la página de
+          Mercado Pago con una <strong>tarjeta de crédito</strong>, y desde ahí
+          se repite automáticamente cada mes hasta que canceles. Tienes{" "}
+          {SUBSCRIPTION_PENDING_HOURS} horas para autorizarlo; si no lo haces,
+          la solicitud se cierra sola y no te cobramos nada.
+        </li>
+        <li>
+          <strong>Cuándo te llega:</strong> cada cobro aprobado crea un pedido,
+          te avisamos por correo con su número y corre el plazo de entrega de la
+          sección 7.
+        </li>
+        <li>
+          <strong>Si un cobro no se aprueba:</strong> ese mes no preparamos tu
+          café hasta que el pago entre. Mercado Pago lo intenta otra vez por su
+          cuenta y, si no lo logra después de varios intentos, puede cancelar la
+          suscripción. No te cobramos intereses ni recargos.
+        </li>
+      </ul>
+      <p>
+        <strong>No hay tiempo mínimo ni multa por salirte.</strong> Desde «Mis
+        suscripciones», en tu cuenta, que es por donde te suscribiste, puedes:
+      </p>
+      <ul>
+        <li>
+          <strong>Cancelarla</strong> cuando quieras. Los cobros se detienen
+          desde ese momento, y lo que ya pagaste te llega igual.
+        </li>
+        <li>
+          <strong>Pausarla</strong> y reanudarla después. Mientras está en pausa
+          no te cobramos ni te enviamos café. Si pasa{" "}
+          {SUBSCRIPTION_MAX_PAUSE_DAYS} días en pausa, Mercado Pago la cancela.
+        </li>
+        <li>
+          <strong>Cambiar</strong> la molienda, la dirección y el celular. El
+          café solo se puede cambiar por otro que tenga el mismo valor mensual;
+          si no lo hay, cancelas y te suscribes al que quieras. El cambio aplica
+          desde la siguiente entrega.
+        </li>
+      </ul>
+      <p>
+        Si la pausas, la reanudas o la cancelas, la constancia te llega al
+        correo, y también si el cambio lo hacemos nosotros. Lo que cambies de
+        tus entregas lo ves en tu cuenta y en el correo de la siguiente entrega.
+        Si prefieres, escríbenos y lo hacemos por ti.
+      </p>
+      <p>
+        Si tu café se agota o dejamos de venderlo, te avisamos y acordamos
+        contigo si la pausas, la cancelas o te suscribes a otro café. Si ya te
+        habíamos cobrado ese mes y no podemos entregártelo, te devolvemos todo
+        lo que pagaste. Si tenemos que terminar la suscripción, también te
+        avisamos por correo y no te cobramos más.
+      </p>
+      <p>
+        El retracto, la garantía y la reversión del pago (secciones 8, 9 y 10)
+        aplican a <strong>cada entrega</strong>, igual que en una compra suelta.
+      </p>
+
+      <h2 className="h5 mt-4">7. Entrega</h2>
       <p>
         Entregamos en <strong>{DELIVERY_WINDOW}</strong> contados desde el día
         siguiente a tu pedido. Si pagas por transferencia o con Mercado Pago, el
@@ -162,7 +244,7 @@ export const Terms: React.FC = () => {
         máximo de <strong>quince días calendario</strong>.
       </p>
 
-      <h2 className="h5 mt-4">7. Derecho de retracto</h2>
+      <h2 className="h5 mt-4">8. Derecho de retracto</h2>
       <p>
         Como compras a distancia, tienes <strong>cinco días hábiles</strong>{" "}
         desde que recibes el pedido para arrepentirte sin dar explicaciones.
@@ -194,7 +276,7 @@ export const Terms: React.FC = () => {
         escribirnos.
       </p>
 
-      <h2 className="h5 mt-4">8. Si algo llega mal</h2>
+      <h2 className="h5 mt-4">9. Si algo llega mal</h2>
       <p>
         Esto no es el retracto: es la <strong>garantía legal</strong>, y existe
         aunque no la mencionáramos. Si el café llega en mal estado, abierto,
@@ -208,7 +290,7 @@ export const Terms: React.FC = () => {
         podemos responder.
       </p>
 
-      <h2 className="h5 mt-4">9. Reversión del pago</h2>
+      <h2 className="h5 mt-4">10. Reversión del pago</h2>
       <p>
         Si fuiste víctima de un fraude, si la compra no la hiciste tú, si el
         producto no te llegó o llegó defectuoso, la ley te permite pedir la{" "}
@@ -217,7 +299,7 @@ export const Terms: React.FC = () => {
         artículo 51 de la Ley 1480 y no tienes que pedirnos permiso para usarlo.
       </p>
 
-      <h2 className="h5 mt-4">10. Preguntas, quejas y reclamos</h2>
+      <h2 className="h5 mt-4">11. Preguntas, quejas y reclamos</h2>
       <p>
         Usa el <Link to={URLS.contact}>formulario de contacto</Link>: al
         enviarlo te damos un número de radicado con su fecha y hora, para que
@@ -245,7 +327,7 @@ export const Terms: React.FC = () => {
         , que es la autoridad de protección al consumidor en Colombia.
       </p>
 
-      <h2 className="h5 mt-4">11. Tus datos personales</h2>
+      <h2 className="h5 mt-4">12. Tus datos personales</h2>
       <p>
         Qué datos recogemos, para qué y cómo los controlas está en la{" "}
         <Link to={URLS.privacy}>
@@ -254,12 +336,13 @@ export const Terms: React.FC = () => {
         , que es parte de estas condiciones.
       </p>
 
-      <h2 className="h5 mt-4">12. Cambios y vigencia</h2>
+      <h2 className="h5 mt-4">13. Cambios y vigencia</h2>
       <p>
         Versión {TERMS.version}, vigente desde el {TERMS.effectiveDate}. Si
         cambiamos estas condiciones, publicamos la versión nueva en esta misma
         página con su fecha. A tu pedido se le aplican las condiciones que
-        estaban publicadas cuando lo hiciste, no las que vengan después.
+        estaban publicadas cuando lo hiciste, y a tu suscripción, las del día en
+        que la creaste, no las que vengan después.
       </p>
     </div>
   );

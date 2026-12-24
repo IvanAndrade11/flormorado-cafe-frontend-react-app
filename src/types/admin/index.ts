@@ -1,3 +1,9 @@
+import {
+  ISubscription,
+  ISubscriptionCharge,
+  ISubscriptionDetail,
+} from "@/types/subscriptions";
+
 // Contrato de /admin/* del backend de pedidos (flormorado-cafe-backend-orders,
 // src/routes/admin*.ts). Cada llamada necesita `Authorization: Bearer <clave>`.
 
@@ -19,6 +25,8 @@ export interface IAdminOrderListItem {
   // Lo mismo con estos dos, de FMC-0049: reembolsos sin cerrar y alertas abiertas.
   refunds_pending?: number;
   alerts_open?: number;
+  /** La suscripción cuyo cobro mensual creó el pedido. */
+  subscription_id?: string | null;
 }
 
 export interface IAdminOrderItem {
@@ -69,6 +77,9 @@ export interface IAdminOrder {
   mp_in_progress_since?: string | null;
   /** Versión del dinero del pedido: se devuelve al registrar un movimiento. */
   mp_state_stamp?: string | null;
+  /** La suscripción cuyo cobro mensual creó el pedido, y qué entrega es: 1 es la primera. */
+  subscription_id?: string | null;
+  subscription_delivery?: number | null;
 }
 
 export type RefundCase = "abierto" | "por_verificar" | "resuelto" | "excedido";
@@ -147,7 +158,8 @@ export interface IAdminAlert {
   /** Las de condición las cierra el sistema; las de evento, una persona con una nota. */
   class: "condicion" | "evento";
   detail: {
-    pedido?: string;
+    pedido?: string | null;
+    suscripcion?: string;
     desde?: string | null;
     monto?: number | null;
     dato?: string;
@@ -172,6 +184,62 @@ export interface IAdminOrderDetail {
   refundMovements?: IAdminRefundMovement[];
   refundHistory?: IAdminRefundHistoryEntry[];
   alerts?: IAdminAlert[];
+}
+
+export interface IAdminSubscriptionItem extends ISubscription {
+  customer_name: string;
+  customer_surname: string;
+  email: string;
+  phone: string;
+  city: string;
+  /** Pedidos que ha creado, sin los cancelados. */
+  deliveries: number;
+  /** null si el backend no pudo leer el catálogo. */
+  agotado: boolean | null;
+}
+
+export interface IAdminSubscription extends ISubscriptionDetail {
+  customer_name: string;
+  customer_surname: string;
+  email: string;
+  document_type: string;
+  document_number: string;
+  terms_version: string;
+  privacy_policy_version: string;
+  mp_preapproval_id: string | null;
+  last_successful_check_at: string | null;
+  suppressed_at: string | null;
+  agotado: boolean | null;
+}
+
+export interface IAdminSubscriptionCharge extends ISubscriptionCharge {
+  retry_attempt: number;
+  payment_id: string | null;
+  payment_status_detail: string | null;
+  /** Por qué un cobro necesita a una persona. */
+  issue: string | null;
+}
+
+export type SubscriptionEventKind =
+  "activada" | "pausada" | "reanudada" | "cancelada" | "actualizada";
+
+export interface IAdminSubscriptionEvent {
+  id: string;
+  kind: SubscriptionEventKind;
+  actor: AdminActor;
+  detail: {
+    cafe?: { de: string; a: string };
+    molienda?: { de: string; a: string };
+    celular?: boolean;
+    direccion?: boolean;
+  } | null;
+  created_at: string;
+}
+
+export interface IAdminSubscriptionDetail {
+  suscripcion: IAdminSubscription;
+  cobros: IAdminSubscriptionCharge[];
+  eventos: IAdminSubscriptionEvent[];
 }
 
 export interface IAdminCustomer {

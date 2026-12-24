@@ -27,14 +27,15 @@
 
 - **Landing page** con carruseles de productos y categorías.
 - **Tienda** con catálogo de productos, filtros avanzados (tipo, marca, tamaño, origen, variedad) y ordenamiento.
-- **Detalle de producto** con configurador de molienda, cantidad y carrito de compras.
+- **Detalle de producto** con configurador de tamaño (cada uno con su precio), molienda, cantidad, carrito de compras y compra directa, con una barra fija que mantiene los botones a la vista.
 - **Blog** con artículos dinámicos y contenido HTML sanitizado (DOMPurify).
 - **Páginas institucionales**: Nuestro propósito, Orígenes, Términos y condiciones y Política de tratamiento de datos personales.
 - **Carrito de compras** con agrupación inteligente de productos por tipo de molienda y persistencia en `localStorage`.
 - **Checkout** en 3 pasos (contacto, entrega y pago) con guardado opcional de datos para compras futuras. Al confirmar, envía el pedido al backend de pedidos y muestra una pantalla de confirmación con el número de pedido.
 - **Contacto** con formulario de un solo paso (nombre, teléfono opcional, correo, asunto y mensaje) que envía el mensaje al backend, el cual lo guarda y lo reenvía por correo al negocio.
 - **Cuenta de cliente** (`/cuenta`, `FMC-0048` y `FMC-0053`): se entra con el correo y un código de 6 dígitos, sin contraseña ni registro aparte. Muestra los pedidos de la cuenta, deja retomar el pago de uno de Mercado Pago que quedó sin pagar y permite cambiar el correo. Con la sesión iniciada, el checkout precarga los datos y el pedido queda en la cuenta.
-- **Panel de control** (`/panel`, `FMC-0020`) protegido por clave: pedidos con búsqueda (número, documento, celular, correo o nombre) y cambio de estado, clientes con búsqueda, filtro por novedades, historial, baja de novedades por WhatsApp, supresión de datos, los celulares, correos y cuentas de cada ficha con «Cerrar sesiones», y mensajes de contacto con seguimiento. Cada fila abre su detalle en un modal. Consume la API del backend de pedidos.
+- **Suscripción mensual** (`FMC-0049`, con el flag `subscriptionsEnabled`): una o dos bolsas del mismo café cada mes con 10 % menos y cobro automático en Mercado Pago. Se elige en la página del café, y desde «Mis suscripciones» el cliente la pausa, la cancela o cambia la molienda o la dirección.
+- **Panel de control** (`/panel`, `FMC-0020`) protegido por clave: suscripciones con sus cobros y acciones, pedidos con búsqueda (número, documento, celular, correo o nombre) y cambio de estado, clientes con búsqueda, filtro por novedades, historial, baja de novedades por WhatsApp, supresión de datos, los celulares, correos y cuentas de cada ficha con «Cerrar sesiones», y mensajes de contacto con seguimiento. Cada fila abre su detalle en un modal. Consume la API del backend de pedidos.
 - **Feature flags** con ConfigCat para habilitar o deshabilitar funcionalidades de forma remota.
 - **Diseño responsive** optimizado para desktop y dispositivos móviles.
 
@@ -42,23 +43,23 @@
 
 ## 🛠️ Tecnologías principales
 
-| Categoría            | Tecnología                                                     |
-| -------------------- | -------------------------------------------------------------- |
-| **Framework UI**     | React 19                                                       |
-| **Lenguaje**         | TypeScript 5                                                   |
-| **Estado global**    | Redux Toolkit + React Redux                                    |
-| **Enrutamiento**     | React Router DOM v7 (HashRouter)                               |
-| **Estilos**          | Bootstrap 5, React Bootstrap, Sass/SCSS                        |
-| **Tipografía**       | Source Sans 3 (`@fontsource`), Economica (local)               |
-| **Bundler**          | Webpack 5 (con ts-loader, sass-loader, dotenv-webpack)         |
-| **Feature Flags**    | ConfigCat (auto-polling)                                       |
-| **Device Detection** | react-device-detect                                            |
-| **Sanitización HTML**| DOMPurify (contenido del blog)                                 |
-| **Formateo**         | Prettier                                                       |
-| **Linter**           | ESLint 9 (flat config) + typescript-eslint + eslint-plugin-react/react-hooks |
-| **Testing**          | Jest + Testing Library (`@testing-library/react`)               |
-| **CI**               | GitHub Actions (type-check, lint, formato, tests y build en cada PR a `main`) |
-| **Deploy**           | GitHub Pages (`gh-pages`) con dominio personalizado             |
+| Categoría             | Tecnología                                                                    |
+| --------------------- | ----------------------------------------------------------------------------- |
+| **Framework UI**      | React 19                                                                      |
+| **Lenguaje**          | TypeScript 5                                                                  |
+| **Estado global**     | Redux Toolkit + React Redux                                                   |
+| **Enrutamiento**      | React Router DOM v7 (HashRouter)                                              |
+| **Estilos**           | Bootstrap 5, React Bootstrap, Sass/SCSS                                       |
+| **Tipografía**        | Source Sans 3 (`@fontsource`), Economica (local)                              |
+| **Bundler**           | Webpack 5 (con ts-loader, sass-loader, dotenv-webpack)                        |
+| **Feature Flags**     | ConfigCat (auto-polling)                                                      |
+| **Device Detection**  | react-device-detect                                                           |
+| **Sanitización HTML** | DOMPurify (contenido del blog)                                                |
+| **Formateo**          | Prettier                                                                      |
+| **Linter**            | ESLint 9 (flat config) + typescript-eslint + eslint-plugin-react/react-hooks  |
+| **Testing**           | Jest + Testing Library (`@testing-library/react`)                             |
+| **CI**                | GitHub Actions (type-check, lint, formato, tests y build en cada PR a `main`) |
+| **Deploy**            | GitHub Pages (`gh-pages`) con dominio personalizado                           |
 
 ---
 
@@ -142,12 +143,12 @@ La aplicación estará disponible en **http://localhost:3000** con recarga en ca
 
 Las variables de entorno se gestionan a través de [`dotenv-webpack`](https://www.npmjs.com/package/dotenv-webpack). Webpack selecciona automáticamente el archivo según el modo de compilación.
 
-| Variable         | Descripción                                            | Archivo   |
-| ---------------- | ------------------------------------------------------ | --------- |
-| `NODE_ENV`       | Entorno de ejecución                                   | `.env.*`  |
-| `SDK_CNFCT`      | SDK Key de ConfigCat (feature flags)                   | `.env.*`  |
-| `ORDERS_API_URL` | URL del [backend de pedidos](https://github.com/IvanAndrade11/flormorado-cafe-backend-orders), usado tanto por el checkout como por el formulario de contacto | `.env.*`  |
-| `TURNSTILE_SITE_KEY` | Clave **pública** del widget de [Turnstile](https://developers.cloudflare.com/turnstile/) (captcha de Cloudflare) del checkout y el formulario de contacto | `.env.*`  |
+| Variable             | Descripción                                                                                                                                                   | Archivo  |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `NODE_ENV`           | Entorno de ejecución                                                                                                                                          | `.env.*` |
+| `SDK_CNFCT`          | SDK Key de ConfigCat (feature flags)                                                                                                                          | `.env.*` |
+| `ORDERS_API_URL`     | URL del [backend de pedidos](https://github.com/IvanAndrade11/flormorado-cafe-backend-orders), usado tanto por el checkout como por el formulario de contacto | `.env.*` |
+| `TURNSTILE_SITE_KEY` | Clave **pública** del widget de [Turnstile](https://developers.cloudflare.com/turnstile/) (captcha de Cloudflare) del checkout y el formulario de contacto    | `.env.*` |
 
 `ORDERS_API_URL` es opcional: si falta, el checkout y el formulario de contacto usan la URL de producción. En `.env.development` conviene apuntarla a `http://localhost:8787` para probar contra el backend corriendo en local con `wrangler dev`.
 
@@ -164,19 +165,19 @@ Las variables de entorno se gestionan a través de [`dotenv-webpack`](https://ww
 
 ## 📜 Scripts disponibles
 
-| Script               | Comando                | Descripción                                                                                                 |
-| -------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------- |
-| **`start`**          | `npm start`            | Inicia el servidor de desarrollo en `localhost:3000` con HMR.                                               |
-| **`build`**          | `npm run build`        | Genera el bundle optimizado para producción en la carpeta `dist/`.                                          |
-| **`preview`**        | `npm run preview`      | Sirve la carpeta `dist/` localmente para previsualizar el build de producción.                              |
-| **`deploy`**         | `npm run deploy`       | Despliega la carpeta `dist/` a GitHub Pages (ejecuta `predeploy` automáticamente).                          |
-| **`predeploy`**      | *(automático)*         | Comprueba que estés en `main` al día con `origin/main`, ejecuta `build` y crea `dist/CNAME` con el dominio `flormoradocafe.com`. |
-| **`prettier`**       | `npm run prettier`     | Formatea todo el código fuente con Prettier.                                                                |
-| **`prettier:check`** | `npm run prettier:check` | Verifica que el código cumpla con las reglas de formato de Prettier (sin modificar archivos).              |
-| **`lint`**           | `npm run lint`         | Corre ESLint sobre `src/**/*.{ts,tsx}`.                                                                      |
-| **`lint:fix`**       | `npm run lint:fix`     | Corre ESLint con `--fix` para corregir automáticamente lo que se pueda.                                     |
-| **`test`**           | `npm test`             | Corre la suite de pruebas con Jest una sola vez.                                                             |
-| **`test:watch`**     | `npm run test:watch`   | Corre Jest en modo watch, re-ejecutando las pruebas al guardar cambios.                                     |
+| Script               | Comando                  | Descripción                                                                                                                      |
+| -------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| **`start`**          | `npm start`              | Inicia el servidor de desarrollo en `localhost:3000` con HMR.                                                                    |
+| **`build`**          | `npm run build`          | Genera el bundle optimizado para producción en la carpeta `dist/`.                                                               |
+| **`preview`**        | `npm run preview`        | Sirve la carpeta `dist/` localmente para previsualizar el build de producción.                                                   |
+| **`deploy`**         | `npm run deploy`         | Despliega la carpeta `dist/` a GitHub Pages (ejecuta `predeploy` automáticamente).                                               |
+| **`predeploy`**      | _(automático)_           | Comprueba que estés en `main` al día con `origin/main`, ejecuta `build` y crea `dist/CNAME` con el dominio `flormoradocafe.com`. |
+| **`prettier`**       | `npm run prettier`       | Formatea todo el código fuente con Prettier.                                                                                     |
+| **`prettier:check`** | `npm run prettier:check` | Verifica que el código cumpla con las reglas de formato de Prettier (sin modificar archivos).                                    |
+| **`lint`**           | `npm run lint`           | Corre ESLint sobre `src/**/*.{ts,tsx}`.                                                                                          |
+| **`lint:fix`**       | `npm run lint:fix`       | Corre ESLint con `--fix` para corregir automáticamente lo que se pueda.                                                          |
+| **`test`**           | `npm test`               | Corre la suite de pruebas con Jest una sola vez.                                                                                 |
+| **`test:watch`**     | `npm run test:watch`     | Corre Jest en modo watch, re-ejecutando las pruebas al guardar cambios.                                                          |
 
 ---
 
@@ -202,15 +203,17 @@ Este comando ejecuta automáticamente:
 > **`FMC-0054` va al revés:** primero se despliega esta tienda, que publica `/catalogo.json`, y después se mezcla el backend que lo lee.
 
 > **`FMC-0049` (Mercado Pago):** primero el backend, con sus secretos, y después esta tienda. Antes de desplegar, revisa que `effectiveDate` de la política y de los términos (`src/utils/constants/common/legal.ts`) sea el día del despliegue. El pago aparece en el checkout solo cuando se enciende el flag `mercadoPagoEnabled` en ConfigCat (`docs/configCat/mercadoPagoEnabled.jsonc`).
+>
+> **La suscripción mensual (`FMC-0049`, segunda entrega) también va después de su backend.** Antes de desplegar, crea el flag `subscriptionsEnabled` apagado en los dos ambientes de ConfigCat (`docs/configCat/subscriptionsEnabled.jsonc`) y pon en `effectiveDate` el día del despliegue: los términos y la política pasan a la versión 1.2.
 
 ### Dominio personalizado
 
 La aplicación utiliza **HashRouter** (`/#/ruta`) para garantizar compatibilidad con GitHub Pages, que no soporta enrutamiento del lado del servidor.
 
-| Entorno     | URL                                                                                     |
-| ----------- | --------------------------------------------------------------------------------------- |
-| Producción  | [https://flormoradocafe.com](https://flormoradocafe.com)                                |
-| GitHub Pages| [https://ivanandrade11.github.io/flormorado-cafe-frontend-react-app](https://ivanandrade11.github.io/flormorado-cafe-frontend-react-app) |
+| Entorno      | URL                                                                                                                                      |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Producción   | [https://flormoradocafe.com](https://flormoradocafe.com)                                                                                 |
+| GitHub Pages | [https://ivanandrade11.github.io/flormorado-cafe-frontend-react-app](https://ivanandrade11.github.io/flormorado-cafe-frontend-react-app) |
 
 ---
 
@@ -240,7 +243,7 @@ flormorado-cafe-frontend-react-app/
 │   ├── components/
 │   │   ├── common/             # Loader, Toast, Turnstile
 │   │   ├── layout/             # Navbar, NavbarStore, Footer
-│   │   ├── section/            # Banner, CategoryCarousel, InfiniteCarousel, ProductCarousel
+│   │   ├── section/            # Banner, CategoryCarousel, CoffeeGrowers, ProductCarousel
 │   │   └── ui/                 # CarouselMessage, CategoryCard, Product, ShoppingCart,
 │   │                           #   StoreCard, Title, WhatsAppButton, PopDropdown, ListItemWithIcon
 │   │
@@ -307,25 +310,27 @@ flormorado-cafe-frontend-react-app/
 
 ## 🗺️ Rutas de la aplicación
 
-| Ruta                    | Página            | Descripción                                 |
-| ----------------------- | ----------------- | ------------------------------------------- |
-| `/`                     | Landing           | Página principal con carruseles y hero       |
-| `/tienda`               | Store             | Catálogo de productos con filtros            |
-| `/tienda/:productId`    | ProductDetail     | Detalle y configurador de un producto        |
-| `/tienda/categorias`    | Categories        | Vista por categorías                         |
-| `/nuestro-proposito`    | Purpose           | Qué hacemos, nuestra historia, impacto y propósito |
-| `/origenes`             | Origins           | Cafés de origen y el mapa de los tres orígenes |
-| `/contacto`             | Contact           | Formulario de contacto (envía el mensaje al backend, que lo reenvía por correo) |
-| `/blog`                 | Blog              | Lista de artículos del blog                  |
-| `/blog/:slug`           | BlogPost          | Artículo individual del blog                 |
-| `/checkout`             | Checkout          | Flujo de compra: contacto, entrega y pago    |
-| `/checkout/pago`        | PaymentResult     | Estado del pago con Mercado Pago; a esta página vuelve el comprador (`FMC-0049`) |
-| `/terminos-y-condiciones` | Terms           | Términos y condiciones de venta (Ley 1480 de 2011) |
-| `/politica-de-datos` | Privacy         | Política de tratamiento de datos personales (Ley 1581 de 2012) |
-| `/panel`                | Panel             | Panel de control (pedidos, pagos y devoluciones, alertas, clientes, mensajes de contacto), protegido por clave |
-| `/cuenta/ingresar`      | AccountAuth       | Ingreso con código de 6 dígitos al correo; la primera vez crea la cuenta |
-| `/catalogo.json`        | —                 | Catálogo de productos en JSON; el backend verifica cada pedido contra él (`FMC-0054`) |
-| `/cuenta/pedidos`       | OrderHistory      | Historial de pedidos de la cuenta, cambio de correo y cierre de sesión |
+| Ruta                        | Página          | Descripción                                                                                                                   |
+| --------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `/`                         | Landing         | Página principal con carruseles y hero                                                                                        |
+| `/tienda`                   | Store           | Catálogo de productos con filtros                                                                                             |
+| `/tienda/:productId`        | ProductDetail   | Detalle y configurador de un producto                                                                                         |
+| `/tienda/categorias`        | Categories      | Vista por categorías                                                                                                          |
+| `/nuestro-proposito`        | Purpose         | Qué hacemos, nuestra historia, impacto y propósito                                                                            |
+| `/origenes`                 | Origins         | Cafés de origen, mapa y caficultores aliados                                                                                  |
+| `/contacto`                 | Contact         | Formulario de contacto (envía el mensaje al backend, que lo reenvía por correo)                                               |
+| `/blog`                     | Blog            | Lista de artículos del blog                                                                                                   |
+| `/blog/:slug`               | BlogPost        | Artículo individual del blog                                                                                                  |
+| `/checkout`                 | Checkout        | Flujo de compra: contacto, entrega y pago                                                                                     |
+| `/checkout/pago`            | PaymentResult   | Estado del pago con Mercado Pago; a esta página vuelve el comprador (`FMC-0049`)                                              |
+| `/terminos-y-condiciones`   | Terms           | Términos y condiciones de venta (Ley 1480 de 2011)                                                                            |
+| `/politica-de-datos`        | Privacy         | Política de tratamiento de datos personales (Ley 1581 de 2012)                                                                |
+| `/panel`                    | Panel           | Panel de control (pedidos, pagos y devoluciones, alertas, suscripciones, clientes, mensajes de contacto), protegido por clave |
+| `/cuenta/ingresar`          | AccountAuth     | Ingreso con código de 6 dígitos al correo; la primera vez crea la cuenta                                                      |
+| `/catalogo.json`            | —               | Catálogo de productos en JSON, una entrada por café y tamaño; el backend verifica cada pedido contra él (`FMC-0054`)          |
+| `/cuenta/pedidos`           | OrderHistory    | Historial de pedidos de la cuenta, cambio de correo y cierre de sesión                                                        |
+| `/cuenta/suscripcion/nueva` | NewSubscription | Alta de una suscripción mensual; de aquí se va a Mercado Pago a autorizar el cobro (`FMC-0049`)                               |
+| `/cuenta/suscripciones`     | Subscriptions   | Suscripciones de la cuenta; con `?suscripcion=ID`, el detalle de una, que es a donde vuelve Mercado Pago (`FMC-0049`)         |
 
 > **Nota:** Al usar HashRouter, las rutas en producción se acceden como `https://flormoradocafe.com/#/tienda`. Cada página se carga de forma diferida (`React.lazy`), en su propio chunk de JavaScript.
 

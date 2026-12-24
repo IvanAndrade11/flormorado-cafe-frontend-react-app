@@ -61,6 +61,14 @@ export default defineConfig({
   // viven aparte; los componentes React se siguen importando desde src/ con
   // los mismos alias de siempre (hallazgo del spike, FMC-0046).
   srcDir: "./astro-src",
+  // Las fichas del catálogo anterior a los tamaños (FMC-0049): siguen en Google y en
+  // enlaces compartidos, y ninguna equivale a un café de ahora.
+  redirects: {
+    "/tienda/FLORMORADO340": "/tienda/",
+    "/tienda/FLORMORADO500": "/tienda/",
+    "/tienda/FLORMORADO2500": "/tienda/",
+    "/tienda/FLORMORADO3000": "/tienda/",
+  },
   integrations: [
     react(),
     // FMC-0046 (Fase 8): sitemap.xml real a partir de las rutas que de verdad

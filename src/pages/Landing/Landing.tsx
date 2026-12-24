@@ -2,7 +2,7 @@ import React from "react";
 
 import {
   Hero,
-  InfiniteCarousel,
+  CoffeeGrowers,
   CategoryCarousel,
   ProductCarousel,
 } from "@/components/section";
@@ -14,7 +14,7 @@ export const Landing: React.FC = () => {
 
       <ProductCarousel />
 
-      <InfiniteCarousel />
+      <CoffeeGrowers />
 
       <CategoryCarousel />
     </>

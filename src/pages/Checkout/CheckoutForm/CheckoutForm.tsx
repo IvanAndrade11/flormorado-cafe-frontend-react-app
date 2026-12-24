@@ -1,17 +1,9 @@
 import React, { useState } from "react";
-import {
-  Accordion,
-  Alert,
-  Button,
-  Card,
-  Col,
-  FloatingLabel,
-  Form,
-  Row,
-  Spinner,
-} from "react-bootstrap";
-import { ICheckoutForm, IFieldCondition, IFormCols } from "@/types/components";
+import { Accordion, Alert, Button, Card, Form, Spinner } from "react-bootstrap";
+import { ICheckoutForm } from "@/types/components";
 import { CheckoutHeader } from "../CheckoutHeader/CheckoutHeader";
+import { FormFields } from "../FormFields/FormFields";
+import { FormValues, visibleValues } from "../FormFields/formValues";
 
 export const CheckoutForm: React.FC<ICheckoutForm> = ({
   title,
@@ -26,26 +18,12 @@ export const CheckoutForm: React.FC<ICheckoutForm> = ({
   submitError,
 }) => {
   const [validated, setValidated] = useState(false);
-  const [values, setValues] = useState<Record<string, string | boolean>>(
-    () => ({ ...defaultValues }),
-  );
+  const [values, setValues] = useState<FormValues>(() => ({
+    ...defaultValues,
+  }));
 
   const setFieldValue = (name: string, value: string | boolean) =>
     setValues((prev) => ({ ...prev, [name]: value }));
-
-  const matches = ({ field, equals }: IFieldCondition) => {
-    const value = values[field];
-    return typeof value === "string" && [equals].flat().includes(value);
-  };
-
-  const isVisible = (col: IFormCols) =>
-    (!col.showWhen || matches(col.showWhen)) &&
-    (!col.hideWhen || !matches(col.hideWhen));
-
-  // Un flag que se apaga con la página abierta quita la opción elegida: hay que volver a elegir.
-  const selectedOption = (col: IFormCols) =>
-    col.options?.find((option) => option.value === values[col.name])?.value ??
-    "";
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -56,19 +34,7 @@ export const CheckoutForm: React.FC<ICheckoutForm> = ({
       return;
     }
 
-    const formValues = formFields.reduce(
-      (acc, row) => {
-        row.cols.forEach((col) => {
-          if (col.type === "note" || !isVisible(col)) return;
-          acc[col.name] =
-            values[col.name] ?? (col.type === "checkbox" ? false : "");
-        });
-        return acc;
-      },
-      {} as Record<string, string | boolean>,
-    );
-
-    setForm(formValues);
+    setForm(visibleValues(formFields, values));
     setValidated(true);
     if (nextActiveKey) setActiveKey(nextActiveKey);
   };
@@ -92,88 +58,11 @@ export const CheckoutForm: React.FC<ICheckoutForm> = ({
             {/* Bloqueado mientras se envía: cambiar un dato a mitad del envío
                 haría que la confirmación no coincida con lo que se guardó. */}
             <fieldset disabled={submitting}>
-              {formFields.map((row) => (
-                <Row key={row.rowId}>
-                  {row.cols.map((col) => {
-                    if (!isVisible(col)) return null;
-
-                    if (col.type === "note") {
-                      return (
-                        <Col key={col.colId} md={col.md} className="mb-4">
-                          <Alert variant="info" className="mb-0">
-                            {col.label}
-                          </Alert>
-                        </Col>
-                      );
-                    }
-
-                    if (col.type === "checkbox") {
-                      return (
-                        <Col key={col.colId} md={col.md} className="mb-4">
-                          <Form.Check
-                            type="checkbox"
-                            id={col.name}
-                            label={col.label}
-                            checked={!!values[col.name]}
-                            onChange={(e) =>
-                              setFieldValue(col.name, e.target.checked)
-                            }
-                          />
-                        </Col>
-                      );
-                    }
-
-                    return (
-                      <Form.Group
-                        key={col.colId}
-                        as={Col}
-                        md={col.md}
-                        controlId={col.name}
-                        className="mb-4"
-                      >
-                        <FloatingLabel controlId={col.name} label={col.label}>
-                          {col.type === "select" ? (
-                            <Form.Select
-                              required={col.required}
-                              name={col.name}
-                              value={selectedOption(col)}
-                              onChange={(e) =>
-                                setFieldValue(col.name, e.target.value)
-                              }
-                            >
-                              <option value="" disabled>
-                                Selecciona una opción
-                              </option>
-                              {col.options?.map((option) => (
-                                <option key={option.value} value={option.value}>
-                                  {option.label}
-                                </option>
-                              ))}
-                            </Form.Select>
-                          ) : (
-                            <Form.Control
-                              required={col.required}
-                              type={col.type}
-                              name={col.name}
-                              placeholder={col.label}
-                              pattern={col.pattern}
-                              minLength={col.minLength}
-                              maxLength={col.maxLength}
-                              value={(values[col.name] as string) ?? ""}
-                              onChange={(e) =>
-                                setFieldValue(col.name, e.target.value)
-                              }
-                            />
-                          )}
-                          <Form.Control.Feedback type="invalid">
-                            {col.feedback}
-                          </Form.Control.Feedback>
-                        </FloatingLabel>
-                      </Form.Group>
-                    );
-                  })}
-                </Row>
-              ))}
+              <FormFields
+                fields={formFields}
+                values={values}
+                onChange={setFieldValue}
+              />
             </fieldset>
             <hr className="mt-1 mb-4" />
             {submitError && (

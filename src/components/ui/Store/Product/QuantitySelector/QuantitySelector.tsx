@@ -58,7 +58,7 @@ export const QuantitySelector = ({
   }
 
   return (
-    <Form.Group>
+    <Form.Group className="fmc-quantity">
       <Form.Label>Cantidad</Form.Label>
       {content}
     </Form.Group>

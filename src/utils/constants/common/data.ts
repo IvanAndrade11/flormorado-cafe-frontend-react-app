@@ -16,6 +16,8 @@ export const URLS = {
   panel: "/panel",
   accountAuth: "/cuenta/ingresar",
   accountOrders: "/cuenta/pedidos",
+  accountSubscriptions: "/cuenta/suscripciones",
+  accountNewSubscription: "/cuenta/suscripcion/nueva",
 };
 
 // El inicio abre con un video a todo el ancho: ahí el navbar se superpone y va
@@ -69,8 +71,11 @@ export const NAVBAR_MENU_ITEMS: NavbarMenuItem[] = [
         title: "Cafés de origen",
         url: `${URLS.origins}#cafes-de-origen`,
       },
-      { id: "sagu", title: "Harina de sagú", url: URLS.origins },
-      { id: "methods", title: "Métodos de preparación", url: URLS.origins },
+      {
+        id: "growers",
+        title: "Caficultores aliados",
+        url: `${URLS.origins}#caficultores`,
+      },
     ],
   },
   {
@@ -98,4 +103,19 @@ export const NAVBAR_MENU_ITEMS: NavbarMenuItem[] = [
     title: "Mi cuenta",
     url: URLS.accountAuth,
   },
+];
+
+// El menú de celular va aparte del de escritorio: sin subniveles, que casi todos
+// son secciones de una misma página. La tienda, la cuenta y WhatsApp los pinta
+// `MenuMobile` por fuera de la lista.
+export const MOBILE_MENU_LINKS: NavbarMenuItem[] = [
+  { id: "origins", title: "Orígenes", url: URLS.origins },
+  { id: "purpose", title: "Nuestro propósito", url: URLS.purpose },
+  { id: "blog", title: "Blog", url: URLS.blog },
+  {
+    id: "faq",
+    title: "Preguntas frecuentes",
+    url: `${URLS.contact}#preguntas-frecuentes`,
+  },
+  { id: "contact", title: "Contáctanos", url: URLS.contact },
 ];

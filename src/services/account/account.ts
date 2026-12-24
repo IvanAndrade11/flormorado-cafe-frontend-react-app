@@ -15,6 +15,8 @@ export interface AccountErrorDetails {
   intentosRestantes?: number;
   alcance?: CodeLimitScope;
   disponibleDesde?: string;
+  /** El cobro mensual de hoy, con un `monto_no_coincide` (FMC-0049). */
+  actual?: number;
 }
 
 /** `code` es el `error` que manda el backend (`correo_en_uso`, `codigo_vencido`…). */
@@ -29,14 +31,14 @@ export class AccountRequestError extends Error {
 }
 
 interface RequestOptions {
-  method?: "GET" | "POST";
+  method?: "GET" | "POST" | "PATCH";
   body?: unknown;
   token?: string;
   turnstileToken?: string;
   timeoutMs?: number;
 }
 
-const request = async <T>(
+export const request = async <T>(
   path: string,
   {
     method = "GET",
@@ -77,6 +79,7 @@ const request = async <T>(
         intentosRestantes: payload.intentosRestantes,
         alcance: payload.alcance,
         disponibleDesde: payload.disponibleDesde,
+        actual: payload.actual,
       });
     }
 

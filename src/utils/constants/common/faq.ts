@@ -4,6 +4,10 @@ import { formatPrice } from "./actions";
 import { URLS } from "./data";
 import { DATA_CONTROLLER, DELIVERY_WINDOW } from "./legal";
 import { FREE_SHIPPING_FROM } from "../store/cart";
+import {
+  SUBSCRIPTION_DISCOUNT_PERCENT,
+  SUBSCRIPTION_GIFT,
+} from "../store/subscriptions";
 
 const WHATSAPP = {
   text: DATA_CONTROLLER.phoneLabel,
@@ -66,6 +70,20 @@ export const FAQ_GROUPS: IFaqGroup[] = [
             description:
               "Cuando la opción aparezca en el checkout, te llevamos a la página de Mercado Pago para que pagues allí. Tienes 24 horas para hacerlo, y empezamos a preparar el pedido apenas se apruebe el pago. Si cerraste la página, retómalo desde «Mis pedidos»: entra a tu cuenta con el correo de la compra.",
           },
+        ],
+      },
+      {
+        id: "suscripcion-mensual",
+        question: "¿Cómo funciona la suscripción mensual?",
+        paragraphs: [
+          [
+            `Cuando veas la opción «Suscríbete y paga ${SUBSCRIPTION_DISCOUNT_PERCENT} % menos» en la página de un café, puedes recibir una o dos bolsas cada mes con ese descuento y ${SUBSCRIPTION_GIFT} en la primera entrega. El cobro lo hace Mercado Pago cada mes a tu tarjeta de crédito, por el mismo valor mientras sigas suscrito.`,
+          ],
+          [
+            "No hay tiempo mínimo: desde «Mis suscripciones», en tu cuenta, la pausas, la cancelas o cambias la molienda y la dirección cuando quieras. Las condiciones completas están en ",
+            { text: "términos y condiciones", url: URLS.terms },
+            ".",
+          ],
         ],
       },
       {

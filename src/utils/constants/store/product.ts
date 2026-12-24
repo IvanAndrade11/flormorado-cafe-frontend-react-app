@@ -1,6 +1,11 @@
-import { ICoffeeProduct } from "@/types/configCat";
+import {
+  ICoffeeGrower,
+  ICoffeeProduct,
+  IStoreProduct,
+} from "@/types/configCat";
 import { IOrigin } from "@/types/components";
 import { ORIGINS } from "../common/origins";
+import { COFFEE_GROWERS } from "../content";
 import { parseCopPrice, FREE_SHIPPING_FROM } from "./cart";
 
 /**
@@ -57,7 +62,9 @@ export const getFilterLabel = (group: string, value: string): string => {
  * Lo que cuesta un gramo, para poder comparar presentaciones: sin esto, entre
  * una bolsa de 500 g y una de 2,5 kg no hay forma de saber cuál sale mejor.
  */
-export const pricePerGram = (product: ICoffeeProduct): number | undefined => {
+export const pricePerGram = (
+  product: Pick<ICoffeeProduct, "size" | "price">,
+): number | undefined => {
   const grams = Number(product.size);
   if (!Number.isFinite(grams) || grams <= 0) return undefined;
 
@@ -72,11 +79,19 @@ export const pricePerGram = (product: ICoffeeProduct): number | undefined => {
  * esté en esa lista devuelve `undefined` y la tarjeta no muestra esa línea.
  */
 export const getProductOrigin = (
-  product: ICoffeeProduct,
+  product: Pick<IStoreProduct, "origin">,
 ): IOrigin | undefined => findOriginByTown(product.origin);
 
+/** Quien cultiva este café, si ya está enlazado con su `productId`. */
+export const getProductGrower = (
+  product: Pick<IStoreProduct, "id">,
+): ICoffeeGrower | undefined =>
+  COFFEE_GROWERS.find(({ productId }) => productId === product.id);
+
 /** El envío que anuncia la tarjeta, con las mismas reglas que el carrito. */
-export const getShippingLabel = (product: ICoffeeProduct): string =>
+export const getShippingLabel = (
+  product: Pick<ICoffeeProduct, "price" | "shippingPrice">,
+): string =>
   parseCopPrice(product.price) >= FREE_SHIPPING_FROM
     ? "Envío gratis"
     : `Envío $${(product.shippingPrice || 0).toLocaleString("es-CO")}`;
@@ -86,8 +101,9 @@ export const getShippingLabel = (product: ICoffeeProduct): string =>
  * `images` es opcional y esto cae a esa única foto: la galería pinta una lista
  * sin saber si el flag ya se actualizó.
  */
-export const getProductImages = (product: ICoffeeProduct): string[] =>
-  product.images?.length ? product.images : [product.imageUrl];
+export const getProductImages = (
+  product: Pick<IStoreProduct, "images" | "imageUrl">,
+): string[] => (product.images?.length ? product.images : [product.imageUrl]);
 
 /**
  * El departamento del producto, con el id que usa el filtro.
@@ -97,5 +113,5 @@ export const getProductImages = (product: ICoffeeProduct): string[] =>
  * cosas distintas, y no hay que tocar el flag para que el filtro funcione.
  */
 export const getProductDepartment = (
-  product: ICoffeeProduct,
+  product: Pick<IStoreProduct, "origin">,
 ): string | undefined => getProductOrigin(product)?.id;

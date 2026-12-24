@@ -6,44 +6,31 @@
   font-family: $font-flormorado;
   width: 100%;
   background-color: $fm-surface-section;
-  padding: 3rem 0 4rem;
+  padding: 2rem 0 4rem;
+
+  &--flush {
+    padding-top: 0;
+  }
 
   .fmc-story-lead {
     color: $principal-purple;
-    padding: 1rem 0 2.5rem;
 
-    &__text {
-      font-family: "Economica", sans-serif;
-      font-size: 2.1rem;
-      line-height: 1.25;
-      margin-bottom: 0;
-
-      @media screen and (max-width: 768px) {
-        font-size: 1.7rem;
-      }
-
-      // Sola, la frase abre la página, así que se centra y crece.
-      &--solo {
-        max-width: 38rem;
-        margin: 0 auto;
-        text-align: center;
-        font-size: 2.6rem;
-
-        @media screen and (max-width: 768px) {
-          font-size: 2rem;
-        }
-      }
+    // Presenta la primera sección: va pegada a ella, no a una pantalla de aire.
+    + .fmc-story-section {
+      margin-top: 1.5rem;
     }
 
-    &__media {
-      display: flex;
-      justify-content: center;
+    // Sola, la frase abre la página, así que va centrada y grande.
+    &__text {
+      font-family: "Economica", sans-serif;
+      font-size: 2.6rem;
+      line-height: 1.25;
+      max-width: 38rem;
+      margin: 0 auto;
+      text-align: center;
 
-      img {
-        width: 100%;
-        max-width: 350px;
-        aspect-ratio: 1;
-        object-fit: contain;
+      @media screen and (max-width: 768px) {
+        font-size: 2rem;
       }
     }
   }
@@ -73,6 +60,12 @@
       // entra con cualquier proporción y sin recortarse.
       aspect-ratio: 1;
       object-fit: contain;
+
+      // A todo el ancho de la columna era más alta que la pantalla y, como el
+      // texto se centra contra ella, lo empujaba hacia abajo.
+      @media screen and (min-width: 992px) {
+        max-height: 32rem;
+      }
     }
 
     &--secondary {

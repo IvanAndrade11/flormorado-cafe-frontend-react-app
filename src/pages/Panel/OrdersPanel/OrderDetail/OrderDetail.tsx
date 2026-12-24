@@ -13,6 +13,7 @@ import {
   ORDER_STATUS_LABELS,
   orderStatusVariant,
   PAYMENT_METHOD_LABELS,
+  SUBSCRIPTION_GIFT,
 } from "@/utils/constants";
 
 import { alertText } from "../../AlertsPanel/alertText";
@@ -25,6 +26,7 @@ import {
 } from "../../panelFormat";
 import { ACTOR_LABELS } from "../../paymentFormat";
 import { OrderPayments } from "../OrderPayments/OrderPayments";
+import { CancelOrderModal } from "./CancelOrderModal";
 
 const paymentProgress = (order: IAdminOrder): string => {
   if (order.paid_at) return `Pagado: ${formatDateTime(order.paid_at)}`;
@@ -55,6 +57,7 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
   const [loadError, setLoadError] = useState(false);
   const [changingTo, setChangingTo] = useState<string | null>(null);
   const [changeError, setChangeError] = useState<string | null>(null);
+  const [confirmingCancel, setConfirmingCancel] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -97,6 +100,7 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
       );
     } finally {
       setChangingTo(null);
+      setConfirmingCancel(false);
     }
   };
 
@@ -160,6 +164,26 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
                   No se pudo consultar el catálogo cuando entró este pedido, así
                   que el total viene del navegador del cliente. Confirma los
                   precios antes de empacarlo.
+                </p>
+              </div>
+            )}
+
+            {detail.order.subscription_id && (
+              <div className="fmc-panel__callout">
+                <p className="fmc-panel__callout-label">
+                  Suscripción {detail.order.subscription_id}
+                </p>
+                <p className="fmc-panel__callout-body">
+                  {detail.order.subscription_delivery === 1 ? (
+                    <>
+                      Es su primera entrega:{" "}
+                      <strong>empaca {SUBSCRIPTION_GIFT}</strong>.
+                    </>
+                  ) : (
+                    `Es su entrega número ${detail.order.subscription_delivery ?? "—"}.`
+                  )}{" "}
+                  El pedido lo creó el cobro mensual. Cancelarlo no detiene los
+                  cobros siguientes: eso se hace en la pestaña Suscripciones.
                 </p>
               </div>
             )}
@@ -280,15 +304,6 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
                 </div>
               )}
 
-              {viaMercadoPago &&
-                detail.order.paid_at &&
-                detail.order.status !== "cancelado" && (
-                  <p className="fmc-panel__muted">
-                    Si lo cancelas, su pago queda por devolver y la devolución
-                    se hace a mano en Mercado Pago.
-                  </p>
-                )}
-
               {changeError && (
                 <div className="fmc-panel__error" role="alert">
                   {changeError}
@@ -308,7 +323,14 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
                           : "outline-primary"
                       }
                       disabled={changingTo !== null}
-                      onClick={() => handleStatusChange(next)}
+                      onClick={() => {
+                        if (next === "cancelado") {
+                          setChangeError(null);
+                          setConfirmingCancel(true);
+                          return;
+                        }
+                        void handleStatusChange(next);
+                      }}
                     >
                       {changingTo === next ? (
                         <Spinner
@@ -351,6 +373,15 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({
               </div>
             )}
           </>
+        )}
+
+        {detail && confirmingCancel && allowedNext.includes("cancelado") && (
+          <CancelOrderModal
+            detail={detail}
+            saving={changingTo !== null}
+            onConfirm={() => void handleStatusChange("cancelado")}
+            onClose={() => setConfirmingCancel(false)}
+          />
         )}
       </Modal.Body>
     </Modal>

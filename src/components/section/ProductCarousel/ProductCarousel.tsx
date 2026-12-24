@@ -5,7 +5,7 @@ import { Container } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 
 import { URLS } from "@/utils/constants";
-import { ICoffeeProduct } from "@/types/configCat";
+import { IStoreProduct } from "@/types/configCat";
 import { Rail, StoreCard } from "@/components/ui";
 import { setCategoryTitle } from "@/utils/constants/redux/sets";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
@@ -19,10 +19,10 @@ export const ProductCarousel: React.FC = () => {
 
   const { storeProducts } = useAppSelector((state) => state.main.flags);
 
-  const productsList = useMemo<ICoffeeProduct[]>(() => {
+  const productsList = useMemo<IStoreProduct[]>(() => {
     if (!storeProducts) return [];
     const { products } = JSON.parse(storeProducts) as {
-      products: ICoffeeProduct[];
+      products: IStoreProduct[];
     };
     return products.filter((item) => item.category === "CAFÉ");
   }, [storeProducts]);

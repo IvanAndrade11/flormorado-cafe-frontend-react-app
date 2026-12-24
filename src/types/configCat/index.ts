@@ -1,13 +1,47 @@
-export interface ICoffeeGrower {
-  name: string;
-  img: string;
+export interface IGrowerPhoto {
+  url: string;
+  // Qué se ve en la foto, para quien usa lector de pantalla.
+  alt?: string;
 }
 
-export type ProductCategory = "CAFÉ" | "SAGÚ" | "OTROS PRODUCTOS";
+// Solo el nombre y el lugar son obligatorios: los datos de una finca llegan por
+// partes, y lo que falta no se pinta.
+export interface ICoffeeGrower {
+  // También es el ancla de su ficha: `/origenes#<id>`.
+  id: string;
+  name: string;
+  town: string;
+  department: string;
+  // Sin foto se pintan sus iniciales.
+  img?: string;
+  // Las del carrusel de su ficha; `img` no se repite aquí.
+  photos?: IGrowerPhoto[];
+  farm?: string;
+  // En m s. n. m.
+  altitude?: number;
+  // Una frase que resume su historia.
+  headline?: string;
+  story?: string[];
+  // Texto y no número: suele ser aproximado («+3.000»).
+  plants?: string;
+  harvests?: number;
+  // Cuántas personas recolectan.
+  pickers?: number;
+  varieties?: string[];
+  process?: string;
+  fermentationHours?: number;
+  drying?: string;
+  cupProfile?: string;
+  // El café de su finca en el catálogo.
+  productId?: string;
+}
+
+export type ProductCategory = "CAFÉ" | "SAGÚ"; // | ?"OTROS PRODUCTOS";
 
 export interface IFeatureFlags {
   testFlag: boolean;
   mercadoPagoEnabled: boolean;
+  subscriptionsEnabled: boolean;
   storeProducts: string;
   storeCategories: string;
   coffeeGrowers: string;
@@ -20,9 +54,8 @@ export interface ICategory {
   imageUrl: string;
 }
 
-export interface ICoffeeProduct {
+interface ICoffee {
   id: string;
-  stock: boolean;
   brand: string;
   name: string;
   imageUrl: string;
@@ -33,8 +66,6 @@ export interface ICoffeeProduct {
   grinding: string;
   roastOptions: string;
   variety: string;
-  size: string;
-  price: string;
   shippingPrice: number;
   process: {
     benefit: string;
@@ -45,9 +76,30 @@ export interface ICoffeeProduct {
   tags: string[];
   category: ProductCategory;
   origin: string;
-  quantity?: number;
+  // Se puede pedir con suscripción mensual (FMC-0049). El backend lo lee del catálogo publicado.
+  suscripcion?: boolean;
 
   createdAt?: string | number | Date;
+}
+
+// Lo que cambia entre una bolsa y otra del mismo café.
+export interface IProductSize {
+  size: string; // gramos, sin unidad
+  price: string;
+  stock: boolean;
+}
+
+/** Un café de la tienda, con todos los tamaños en que se vende (`products.json`). */
+export interface IStoreProduct extends ICoffee {
+  sizes: IProductSize[];
+}
+
+/**
+ * Un café en un tamaño concreto: lo que va al carrito, lo que se publica en
+ * `/catalogo.json` y lo que el backend cobra. Sale de `toCoffeeProduct`.
+ */
+export interface ICoffeeProduct extends ICoffee, IProductSize {
+  quantity?: number;
 }
 
 export interface IBlogFlormorado {

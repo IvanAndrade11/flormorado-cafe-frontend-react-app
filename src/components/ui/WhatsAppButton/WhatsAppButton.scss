@@ -14,7 +14,7 @@
     // (80vh en móvil) quedaba flotando en mitad de la pantalla y tapaba lo que
     // hubiera justo ahí: el "+" de cantidad en la página de producto y los
     // enlaces del pie.
-    bottom: var(--fab-offset);
+    bottom: calc(var(--fab-offset) + var(--fab-lift));
     right: var(--fab-offset);
     width: var(--fab-size);
     height: var(--fab-size);
@@ -22,7 +22,9 @@
     border-radius: 50%;
     z-index: 10000;
     opacity: 1;
-    transition: transform 0.25s ease;
+    transition:
+      transform 0.25s ease,
+      bottom 0.25s ease;
 
     // Crecer de alto movía el botón y descuadraba el par; escalar no.
     &:hover {

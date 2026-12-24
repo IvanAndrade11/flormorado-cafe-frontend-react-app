@@ -3,17 +3,17 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { ProductDetailIsland } from "../../components/ProductDetailIsland";
 import productsData from "@/content/products.json";
 import { getProductOrigin } from "@/utils/constants";
-import type { ICoffeeProduct } from "@/types/configCat";
+import type { IStoreProduct } from "@/types/configCat";
 
 export function getStaticPaths() {
-  const products = productsData.products as ICoffeeProduct[];
+  const products = productsData.products as IStoreProduct[];
   return products.map((product) => ({
     params: { productId: product.id },
     props: { product },
   }));
 }
 
-const { product } = Astro.props as { product: ICoffeeProduct };
+const { product } = Astro.props as { product: IStoreProduct };
 const pathname = Astro.url.pathname;
 const origin = getProductOrigin(product);
 

@@ -28,6 +28,8 @@
     font-weight: 700;
     font-size: 2.8rem;
     line-height: 1.05;
+    // Que no quede la última palabra sola en la segunda línea.
+    text-wrap: balance;
 
     @media screen and (max-width: 767px) {
       font-size: 2.2rem;
