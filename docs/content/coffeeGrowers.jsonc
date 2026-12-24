@@ -7,13 +7,27 @@
 // - Obligatorios: id, name, town y department. Lo demás es opcional y lo que
 //   falte no se pinta. Sin `story`, la ficha dice que su historia llega pronto.
 // - `img`: opcional y cuadrada. Sin foto se pintan sus iniciales.
+// - `photos`: opcional, las del carrusel de su ficha, en el orden en que se ven.
+//   Sin ellas no hay carrusel. `alt` dice qué se ve en la foto.
+// - Las URL de Cloudinary llevan sus transformaciones después de `/upload/`; sin
+//   ellas se descarga el original, que pesa varios MB:
+//     img:    f_auto,q_auto,w_400,h_400,c_thumb,g_face,z_0.45
+//             (`z` es qué tan cerca queda la cara: más alto, más cerca. Si la
+//             persona está contra un borde, `c_crop` con medidas, como Ovidio)
+//     photos: f_auto,q_auto,w_900,ar_4:3,c_fill,g_auto
 
 {
   "growers": [
     {
       "id": "marcos-perilla",
       "name": "Marcos Perilla",
-      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/…",
+      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_400,h_400,c_thumb,g_face,z_0.45/…",
+      "photos": [
+        {
+          "url": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_900,ar_4:3,c_fill,g_auto/…",
+          "alt": "Marcos revisa el café en la marquesina",
+        },
+      ],
       "farm": "El Plano", // sin la palabra «Finca», que la pone la página
       "town": "Somondoco",
       "department": "Boyacá",
