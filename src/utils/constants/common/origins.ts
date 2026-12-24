@@ -30,6 +30,9 @@ export const ORIGINS_SECTIONS: IStorySection[] = [
 export const ORIGINS_EXPLORER_INTRO =
   "Descubre nuestros tres orígenes únicos, fruto de microclimas privilegiados, del trabajo dedicado de nuestros campesinos y de un comercio justo que transforma vidas.";
 
+const ALTITUDE_HINT =
+  "Metros sobre el nivel del mar. A mayor altura el grano madura más despacio y desarrolla más dulzor y acidez.";
+
 // Los `id` son los del mapa: los mismos que `DEPARTMENT_PATHS` y `ORIGIN_MARKERS`.
 export const ORIGINS: IOrigin[] = [
   {
@@ -47,6 +50,44 @@ export const ORIGINS: IOrigin[] = [
       "Templado a frío (clima de montaña andina con marcada amplitud térmica entre el día y la noche, lo que permite una maduración lenta del grano).",
     cupProfile:
       "Fragancia y aroma floral con notas a panela y miel. En boca presenta una acidez media-brillante de tipo cítrico suave (mandarina o naranja dulce), cuerpo sedoso y un residual limpio y dulce con ligeros matices a frutos secos.",
+    traits: [
+      {
+        id: "aroma",
+        term: "Aroma",
+        value: "Floral, panela y miel",
+        hint: "Fragancia floral, con notas a panela y miel.",
+      },
+      {
+        id: "acidez",
+        term: "Acidez",
+        value: "Cítrica suave",
+        hint: "Media y brillante, como la de la mandarina o la naranja dulce.",
+      },
+      {
+        id: "cuerpo",
+        term: "Cuerpo",
+        value: "Sedoso",
+        hint: "Suave en boca: no abruma al paladar y es fácil de tomar.",
+      },
+      {
+        id: "posgusto",
+        term: "Posgusto",
+        value: "Limpio y dulce",
+        hint: "Lo que queda después del sorbo: dulce, con ligeros matices a frutos secos.",
+      },
+      {
+        id: "altura",
+        term: "Altura",
+        value: "1.600 a 1.900 m",
+        hint: ALTITUDE_HINT,
+      },
+      {
+        id: "clima",
+        term: "Clima",
+        value: "Templado a frío",
+        hint: "Montaña andina, con mucha diferencia de temperatura entre el día y la noche: el grano madura despacio.",
+      },
+    ],
     facts: [
       {
         id: "esmeraldas",
@@ -78,6 +119,44 @@ export const ORIGINS: IOrigin[] = [
       "Templado (clima cafetero clásico con lluvias bien distribuidas a lo largo del año y alta humedad relativa).",
     cupProfile:
       "Aroma dulce con notas marcadas a chocolate oscuro, caramelo y nuez tostada. Tiene una acidez media balanceada, un cuerpo cremoso y consistente, y un posgusto prolongado y achocolatado.",
+    traits: [
+      {
+        id: "aroma",
+        term: "Aroma",
+        value: "Chocolate, caramelo y nuez",
+        hint: "Aroma dulce, con notas marcadas a chocolate oscuro, caramelo y nuez tostada.",
+      },
+      {
+        id: "acidez",
+        term: "Acidez",
+        value: "Media y balanceada",
+        hint: "La más moderada de nuestros tres orígenes.",
+      },
+      {
+        id: "cuerpo",
+        term: "Cuerpo",
+        value: "Cremoso",
+        hint: "Cremoso y consistente: deja una sensación envolvente en boca.",
+      },
+      {
+        id: "posgusto",
+        term: "Posgusto",
+        value: "Prolongado",
+        hint: "Lo que queda después del sorbo: un sabor achocolatado que dura.",
+      },
+      {
+        id: "altura",
+        term: "Altura",
+        value: "1.500 a 1.850 m",
+        hint: ALTITUDE_HINT,
+      },
+      {
+        id: "clima",
+        term: "Clima",
+        value: "Templado",
+        hint: "Clima cafetero clásico: lluvias bien distribuidas a lo largo del año y alta humedad.",
+      },
+    ],
     facts: [
       {
         id: "mirador",
@@ -109,6 +188,44 @@ export const ORIGINS: IOrigin[] = [
       "Frío (zonas altas de la Cordillera Central, influenciadas por los vientos fríos del Nevado del Huila).",
     cupProfile:
       "Fragancia intensa y compleja con notas a frutos rojos (mora, cereza), caña de azúcar y flores blancas. Destaca por su acidez brillante y jugosa (málica y cítrica), cuerpo medio-alto aterciopelado y un retrogusto dulce y persistente.",
+    traits: [
+      {
+        id: "aroma",
+        term: "Aroma",
+        value: "Frutos rojos y flores",
+        hint: "Fragancia intensa y compleja: mora, cereza, caña de azúcar y flores blancas.",
+      },
+      {
+        id: "acidez",
+        term: "Acidez",
+        value: "Brillante y jugosa",
+        hint: "Málica y cítrica, como la de las frutas. Resalta por la altura a la que se cultiva.",
+      },
+      {
+        id: "cuerpo",
+        term: "Cuerpo",
+        value: "Aterciopelado",
+        hint: "De medio a alto, con textura aterciopelada.",
+      },
+      {
+        id: "posgusto",
+        term: "Posgusto",
+        value: "Dulce y persistente",
+        hint: "Lo que queda después del sorbo: un dulzor que dura.",
+      },
+      {
+        id: "altura",
+        term: "Altura",
+        value: "1.750 a 2.150 m",
+        hint: ALTITUDE_HINT,
+      },
+      {
+        id: "clima",
+        term: "Clima",
+        value: "Frío",
+        hint: "Zonas altas de la Cordillera Central, con los vientos fríos del Nevado del Huila.",
+      },
+    ],
     facts: [
       {
         id: "campeones",

@@ -3,12 +3,13 @@ import "./ProductOrigin.scss";
 import React from "react";
 import { Link } from "react-router-dom";
 
+import { DetailTiles } from "../DetailTiles/DetailTiles";
 import { IOrigin } from "@/types/components";
 import { URLS } from "@/utils/constants";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 
 /**
- * El perfil de taza del origen, con su altura y su piso térmico.
+ * El perfil de taza del origen, con su altura y su clima, en casillas cortas.
  *
  * Lo que describe es el **origen** y no el lote, igual que en la tarjeta de la
  * tienda, así que el texto lo dice: leído como nota de cata del producto
@@ -33,27 +34,18 @@ export const ProductOrigin: React.FC<{ origin: IOrigin }> = ({ origin }) => {
 
       <p className="fmc-product-origin__lead">{origin.headline}</p>
 
-      <p className="fmc-product-origin__profile">{origin.cupProfile}</p>
+      <DetailTiles items={origin.traits} />
 
-      <ul className="fmc-product-origin__facts">
-        <li>
-          <span>Altura</span>
-          {origin.altitude}
-        </li>
-        <li>
-          <span>Piso térmico</span>
-          {origin.thermalFloor}
-        </li>
-      </ul>
+      <div className="fmc-product-origin__footer">
+        <p className="fmc-product-origin__note">
+          Así se comporta en taza el café de {origin.town}; cada cosecha trae
+          sus matices.
+        </p>
 
-      <p className="fmc-product-origin__note">
-        Así se comporta en taza el café de {origin.town}; cada cosecha trae sus
-        matices.
-      </p>
-
-      <Link to={URLS.origins} className="fmc-product-origin__link">
-        Conoce nuestros tres orígenes
-      </Link>
+        <Link to={URLS.origins} className="fmc-product-origin__link">
+          Conoce nuestros tres orígenes
+        </Link>
+      </div>
     </section>
   );
 };
