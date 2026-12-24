@@ -1,0 +1,1 @@
+import{t as e}from"./react.BAhk1FSU.js";import{o as t}from"./ThemeProvider.cDdPkvze.js";e();var n=t(),r=e=>e.split(` `).slice(0,2).map(([e])=>e).join(``),i=({grower:{name:e,img:t},alt:i=``})=>t?(0,n.jsx)(`img`,{src:t,alt:i,loading:`lazy`,className:`fmc-grower-portrait`}):(0,n.jsx)(`span`,{className:`fmc-grower-portrait`,"aria-hidden":`true`,children:r(e)});export{i as t};

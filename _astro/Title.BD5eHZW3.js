@@ -1,1 +1,0 @@
-import"./rolldown-runtime.Dl_DZoUm.js";import{t as e}from"./react.BRuyTisD.js";import{t}from"./Card.DR-OvtJ3.js";import{o as n}from"./ThemeProvider.BhFP5l0r.js";e();var r=n(),i=({title:e,bold:n})=>(0,r.jsx)(t,{className:`title-component`,children:n?(0,r.jsx)(`h1`,{style:{fontWeight:`bold`},children:e}):(0,r.jsx)(`h1`,{children:e})});export{i as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./react.BAhk1FSU.js";import{o as t}from"./ThemeProvider.cDdPkvze.js";e();var n=t(),r=({className:e})=>(0,n.jsxs)(`span`,{className:`fmc-wordmark${e?` ${e}`:``}`,children:[(0,n.jsx)(`span`,{className:`fmc-wordmark__name`,children:`FLORMORADO`}),(0,n.jsx)(`span`,{className:`fmc-wordmark__kind`,children:`CAFÉ`})]});export{r as t};

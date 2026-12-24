@@ -1,0 +1,1 @@
+import{t as e}from"./actions.C9afq1GL.js";var t=t=>`$\u00a0${e(t)}`,n=e=>new Intl.DateTimeFormat(`es-CO`,{weekday:`long`,day:`numeric`,month:`long`,hour:`numeric`,minute:`2-digit`,timeZone:`America/Bogota`}).format(new Date(e));export{n,t};

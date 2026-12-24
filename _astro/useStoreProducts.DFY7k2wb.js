@@ -1,0 +1,1 @@
+import{r as e,t}from"./react.BAhk1FSU.js";import{t as n}from"./redux.CX4PkJsC.js";var r=e(t()),i=()=>{let e=n(e=>e.main.flags.storeProducts);return(0,r.useMemo)(()=>{if(!e)return[];let{products:t}=JSON.parse(e);return t},[e])};export{i as t};

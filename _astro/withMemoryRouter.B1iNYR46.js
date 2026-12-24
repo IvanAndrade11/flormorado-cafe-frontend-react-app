@@ -1,0 +1,1 @@
+import{t as e}from"./StaticRouter.HaPSiuge.js";import{o as t}from"./ThemeProvider.cDdPkvze.js";var n=t(),r=t=>({pathname:r,...i})=>(0,n.jsx)(e,{pathname:r,children:(0,n.jsx)(t,{...i})});export{r as t};
