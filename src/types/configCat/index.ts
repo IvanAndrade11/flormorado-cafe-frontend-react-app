@@ -1,6 +1,31 @@
+// Solo el nombre y el lugar son obligatorios: los datos de una finca llegan por
+// partes, y lo que falta no se pinta.
 export interface ICoffeeGrower {
+  // También es el ancla de su ficha: `/origenes#<id>`.
+  id: string;
   name: string;
-  img: string;
+  town: string;
+  department: string;
+  // Sin foto se pintan sus iniciales.
+  img?: string;
+  farm?: string;
+  // En m s. n. m.
+  altitude?: number;
+  // Una frase que resume su historia.
+  headline?: string;
+  story?: string[];
+  // Texto y no número: suele ser aproximado («+3.000»).
+  plants?: string;
+  harvests?: number;
+  // Cuántas personas recolectan.
+  pickers?: number;
+  varieties?: string[];
+  process?: string;
+  fermentationHours?: number;
+  drying?: string;
+  cupProfile?: string;
+  // El café de su finca en el catálogo.
+  productId?: string;
 }
 
 export type ProductCategory = "CAFÉ" | "SAGÚ" | "OTROS PRODUCTOS";

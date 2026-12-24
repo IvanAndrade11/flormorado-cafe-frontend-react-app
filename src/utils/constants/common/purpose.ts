@@ -1,7 +1,7 @@
 import { IStoryImage, IStorySection } from "@/types/components";
 
 // Fuera de `media/images.ts`: el pie usa ese objeto y las ataría al chunk inicial.
-import CoffeePlantFloweringBeeRight from "@/assets/images/illustrations/plants/coffee-plant-flowering-bee-right.svg?url";
+import CoffeeCup from "@/assets/images/illustrations/others/coffee-cup.svg?url";
 import OpenHandsRoastedBeans from "@/assets/images/illustrations/others/open-hands-roasted-beans.svg?url";
 import WomanCherryBasket from "@/assets/images/illustrations/peasants/woman-cherry-basket.svg?url";
 
@@ -11,8 +11,8 @@ const PARTNERS_PHOTO =
   "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_900,c_limit/v1796259369/partners_nxsitb.jpg";
 
 export const PURPOSE_LEAD_IMAGE: IStoryImage = {
-  src: CoffeePlantFloweringBeeRight,
-  alt: "Ilustración de una rama de café en flor con una abeja acercándose",
+  src: CoffeeCup,
+  alt: "Ilustración de una taza de café",
 };
 
 export const PURPOSE_LEAD =
@@ -36,7 +36,7 @@ export const PURPOSE_SECTIONS: IStorySection[] = [
     id: "nuestro-impacto",
     question: "¿Cómo buscamos impactar?",
     paragraphs: [
-      "Brindando dignidad, equidad y futuro para las familias agricultoras. Actuamos a través de tres pilares:",
+      "Brindando transparencia, equidad y futuro para las familias agricultoras. Actuamos a través de tres pilares:",
     ],
     highlightsLayout: "cards",
     highlights: [
@@ -44,19 +44,19 @@ export const PURPOSE_SECTIONS: IStorySection[] = [
         id: "retribucion-justa",
         title: "Retribución justa",
         description:
-          "Pagamos precios superiores por carga de café para que los caficultores comprueben que es posible vivir dignamente de su esfuerzo.",
+          "Garantizamos claridad en cada liquidación mediante precios base transparentes y una prima ligada a la calidad por carga, reconociendo la labor del caficultor. Construimos relaciones duraderas que respaldan al productor, entendiendo que la rentabilidad de la finca también depende de sus costos, volumen y manejo técnico.",
       },
       {
         id: "somondoco-origen",
-        title: "Resaltar a Somondoco como origen",
+        title: "Resaltar a Somondoco (Boyacá) como origen",
         description:
-          "Damos visibilidad a la riqueza agrícola del municipio, impulsando tanto el café como el sagú y promoviendo cultivos sanos y sostenibles que enamoren a quien los prueba. A este origen sumamos cafés de regiones con tradición como Caldas y Planadas, ampliando la riqueza sensorial sin perder el foco en quienes cultivan la tierra.",
+          "Nacemos con el foco en Somondoco como origen ancla, dando visibilidad a su historia agrícola —incluido el vínculo cultural con el sagú— y promoviendo prácticas de cultivo y poscosecha responsables. A este origen sumamos inicialmente cafés de regiones con tradición como san Jose de Caldas, ampliando la riqueza sensorial sin perder el foco en quienes cultivan la tierra.",
       },
       {
         id: "visibilidad-mujer-rural",
-        title: "Mujer rural",
+        title: "Mujer rural y liderazgo en finca",
         description:
-          "Reconocemos y respaldamos el papel fundamental de las mujeres en la caficultura, en especial en labores clave como la recolección y el secado del grano.",
+          "Respaldamos el aporte decisivo de las mujeres en la caficultura, tanto en la recolección, el secado y el cuidado del grano como en la administración, la toma de decisiones y la titularidad de los lotes haciendo visible su nombre cuando lideran el origen.",
       },
     ],
   },

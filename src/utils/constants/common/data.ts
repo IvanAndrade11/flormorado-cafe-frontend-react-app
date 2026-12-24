@@ -69,8 +69,11 @@ export const NAVBAR_MENU_ITEMS: NavbarMenuItem[] = [
         title: "Cafés de origen",
         url: `${URLS.origins}#cafes-de-origen`,
       },
-      { id: "sagu", title: "Harina de sagú", url: URLS.origins },
-      { id: "methods", title: "Métodos de preparación", url: URLS.origins },
+      {
+        id: "growers",
+        title: "Caficultores aliados",
+        url: `${URLS.origins}#caficultores`,
+      },
     ],
   },
   {

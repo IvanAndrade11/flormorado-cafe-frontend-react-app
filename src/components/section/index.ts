@@ -1,6 +1,6 @@
 export * from "./Hero/Hero";
 
-export * from "./InfiniteCarousel/InfiniteCarousel";
+export * from "./CoffeeGrowers/CoffeeGrowers";
 
 export * from "./CategoryCarousel/CategoryCarousel";
 

@@ -1,0 +1,18 @@
+@use "@/styles/globals.scss" as *;
+
+// El tamaño lo pone quien lo usa, con `--grower-portrait`.
+.fmc-grower-portrait {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: var(--grower-portrait, 5rem);
+  height: var(--grower-portrait, 5rem);
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: $fm-surface-sunken;
+  color: $principal-purple;
+  font-family: $font-economica;
+  font-weight: 700;
+  font-size: calc(var(--grower-portrait, 5rem) * 0.4);
+  line-height: 1;
+}

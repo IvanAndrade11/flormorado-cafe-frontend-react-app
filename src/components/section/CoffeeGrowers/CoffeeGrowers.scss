@@ -1,0 +1,88 @@
+@use "@/styles/globals.scss" as *;
+
+.fmc-growers {
+  background: $principal-purple-gradient;
+  padding: var(--fm-section-gap) 0;
+  color: $principal-beige;
+
+  &__title {
+    @include section-title;
+    color: $principal-beige;
+    margin: 0 0 2rem;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media screen and (min-width: 992px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &__link {
+    --grower-portrait: clamp(7rem, 30vw, 11rem);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+
+    .fmc-grower-portrait {
+      transition: transform 0.3s ease;
+    }
+
+    &:hover {
+      color: inherit;
+
+      .fmc-grower-portrait {
+        transform: scale(1.04);
+      }
+
+      .fmc-growers__more {
+        border-bottom-color: currentcolor;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $principal-beige;
+      outline-offset: 0.5rem;
+      border-radius: $fm-radius-sm;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fmc-grower-portrait {
+        transition: none;
+      }
+    }
+  }
+
+  &__name {
+    margin-top: 1rem;
+    font-family: $font-economica;
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1.15;
+  }
+
+  &__place {
+    margin-top: 0.15rem;
+    font-size: 0.95rem;
+    opacity: 0.85;
+  }
+
+  &__more {
+    margin-top: 0.6rem;
+    border-bottom: 1px solid rgba($principal-beige, 0.45);
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: border-color 0.3s ease;
+  }
+}

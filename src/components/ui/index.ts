@@ -33,3 +33,5 @@ export * from "./Store/ShoppingCart/ShoppingCart";
 export * from "./Store/NavbarStore/NavbarStore";
 
 export * from "./Store/ShoppingCart/ProductListGroup/ProductListGroup";
+
+export * from "./GrowerPortrait/GrowerPortrait";

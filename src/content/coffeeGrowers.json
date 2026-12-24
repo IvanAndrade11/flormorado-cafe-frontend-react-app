@@ -1,24 +1,72 @@
 {
   "growers": [
     {
-      "name": "Carlos Andrade",
-      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773696873/carlos-andrade_frbxrx.jpg"
+      "id": "rosalva-novoa",
+      "name": "Rosalva Novoa",
+      "farm": "San Isidro",
+      "town": "Somondoco",
+      "department": "Boyacá",
+      "altitude": 1580,
+      "headline": "Lidera una finca con plantas de más de 30 años",
+      "story": [
+        "Desde hace más de 4 años, Rosalva lidera la producción de café en la finca San Isidro junto a su esposo Carlos, su hijo Daniel y su hermano Rafael. Este predio es reconocido por su profunda tradición cafetera, al punto de conservar plantas productivas con más de 30 años de historia.",
+        "En su cultivo —ubicado en la vereda Richa—, que supera las 3.000 plantas, la familia Novoa trabaja bajo prácticas limpias: no utiliza fertilizantes en la tierra y realiza el deshierbe entre 2 y 3 veces al año con peinilla o guadaña. Su recolección es manual y cuenta con el apoyo de vecinos de la vereda, llegando a reunir hasta 8 recolectores por jornada. El resultado es un café cultivado con dedicación, cuidados especiales y el sello del liderazgo de una mujer caficultora."
+      ],
+      "plants": "+3.000",
+      "harvests": 4,
+      "pickers": 8,
+      "varieties": ["Caturra", "Castillo"],
+      "process": "Lavado",
+      "fermentationHours": 24,
+      "drying": "Piso",
+      "productId": "la-somondocana-san-isidro"
     },
     {
-      "name": "Irma Ortiz",
-      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773696868/irma-ortiz_hwea8b.jpg"
+      "id": "marcos-perilla",
+      "name": "Marcos Perilla",
+      "farm": "El Plano",
+      "town": "Somondoco",
+      "department": "Boyacá",
+      "altitude": 1567,
+      "headline": "Mantiene vivo el legado cafetero de su padre",
+      "story": [
+        "Marcos lleva el café en la sangre gracias a las enseñanzas y la tradición que heredó de su padre, don Samuel Antonio Perilla, recordado en el municipio por producir grano de gran calidad. Hoy, junto a su esposa María y su hijo Juan David, no solo mantiene vivo ese legado familiar, sino que también lidera el plan piloto de la planta de beneficio y producción municipal. Este proyecto, fruto de la alianza entre la asociación de cafeteros CAFESOM, SELVA y CORPOCHIVOR, impulsa a los caficultores de la región a perfeccionar sus procesos día a día.",
+        "En su finca —ubicada en la vereda Richa— de aproximadamente 1.500 plantas, la familia Perilla trabaja bajo prácticas limpias: no utiliza fertilizantes en la tierra y realiza el deshierbe a pala entre 2 y 3 veces al año. Su recolección es manual y cuenta con el apoyo de vecinos de la vereda, llegando a reunir hasta 5 recolectores por jornada. El resultado es un café cultivado con dedicación y cuidados especiales, listo para que lo disfrutes en cada taza."
+      ],
+      "plants": "Unas 1.500",
+      "harvests": 4,
+      "pickers": 5,
+      "varieties": ["Arábigo (tradicional)", "Castillo"],
+      "process": "Lavado",
+      "fermentationHours": 24,
+      "drying": "Marquesina",
+      "productId": "el-somondocano-el-plano"
     },
     {
-      "name": "Denys Andrade",
-      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773696865/denys-andrade_nveokm.jpg"
+      "id": "nubia-sanchez",
+      "name": "Nubia Sánchez",
+      "farm": "Los Volcanes",
+      "town": "Somondoco",
+      "department": "Boyacá",
+      "altitude": 1570,
+      "headline": "Continúa un oficio que su padre trajo hace cincuenta años",
+      "story": [
+        "Nubia lidera hoy la producción de la finca familiar, ubicada en la vereda Zarzal. Cincuenta años atrás, su padre, don Eliodoro Sánchez, trajo este oficio a la familia tras vivir desde su niñez en el Eje Cafetero; ahora ese legado toma fuerza en las manos de Nubia. Con el apoyo de su familia en la recolección, el despulpado y el lavado, ella apuesta por prácticas limpias —libres de agroquímicos— para lograr un café que respeta el origen del grano y entrega una taza natural de sabor auténtico."
+      ],
+      "harvests": 10,
+      "pickers": 5,
+      "varieties": ["Arábigo"],
+      "process": "Lavado",
+      "fermentationHours": 24,
+      "drying": "Piso",
+      "productId": "la-somondocana-los-volcanes"
     },
     {
-      "name": "Doña Señora",
-      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773696866/donia-seniora_pnbqi2.jpg"
-    },
-    {
-      "name": "Vicente Andrade",
-      "img": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773696865/ivan-andrade_kjonz2.jpg"
+      "id": "ovidio-andrade",
+      "name": "Ovidio Andrade",
+      "town": "San José",
+      "department": "Caldas",
+      "drying": "Elba"
     }
   ]
 }

@@ -1,12 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-import {
-  StoryCta,
-  StoryLead,
-  StoryPage,
-  StorySections,
-} from "@/components/section";
+import { StoryCta, StoryPage } from "@/components/section";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import {
   PURPOSE_LEAD,
@@ -14,6 +9,7 @@ import {
   PURPOSE_SECTIONS,
   URLS,
 } from "@/utils/constants";
+import { PurposeScenes } from "./PurposeScenes";
 
 export const Purpose: React.FC = () => {
   useDocumentMeta({
@@ -23,10 +19,12 @@ export const Purpose: React.FC = () => {
   });
 
   return (
-    <StoryPage>
-      <StoryLead text={PURPOSE_LEAD} image={PURPOSE_LEAD_IMAGE} />
-
-      <StorySections sections={PURPOSE_SECTIONS} />
+    <StoryPage flush>
+      <PurposeScenes
+        lead={PURPOSE_LEAD}
+        leadImage={PURPOSE_LEAD_IMAGE}
+        sections={PURPOSE_SECTIONS}
+      />
 
       <StoryCta
         title="Cada taza lleva el nombre de quien la cultivó"
