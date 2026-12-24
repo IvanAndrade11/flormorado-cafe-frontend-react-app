@@ -1,11 +1,10 @@
 import { orderProducts } from "./order";
-import { ICoffeeProduct } from "@/types/configCat";
+import { IStoreProduct } from "@/types/configCat";
 
 const buildProduct = (
-  overrides: Partial<ICoffeeProduct> = {},
-): ICoffeeProduct => ({
+  overrides: Partial<IStoreProduct> = {},
+): IStoreProduct => ({
   id: "1",
-  stock: true,
   brand: "flormorado",
   name: "Producto",
   imageUrl: "",
@@ -13,8 +12,7 @@ const buildProduct = (
   grinding: "Gruesa",
   roastOptions: "Media",
   variety: "Blend",
-  size: "500",
-  price: "45.000",
+  sizes: [{ size: "500", price: "45.000", stock: true }],
   shippingPrice: 7000,
   process: { benefit: "", drying: "", controlledFermentation: "" },
   productDescription: "",
@@ -27,9 +25,18 @@ const buildProduct = (
 describe("orderProducts", () => {
   it("orders by highest price first (priceMayus)", () => {
     const products = [
-      buildProduct({ id: "a", price: "35.000" }),
-      buildProduct({ id: "b", price: "240.000" }),
-      buildProduct({ id: "c", price: "45.000" }),
+      buildProduct({
+        id: "a",
+        sizes: [{ size: "500", price: "35.000", stock: true }],
+      }),
+      buildProduct({
+        id: "b",
+        sizes: [{ size: "500", price: "240.000", stock: true }],
+      }),
+      buildProduct({
+        id: "c",
+        sizes: [{ size: "500", price: "45.000", stock: true }],
+      }),
     ];
 
     const result = orderProducts("priceMayus", products);
@@ -39,9 +46,18 @@ describe("orderProducts", () => {
 
   it("orders by lowest price first (priceMinus)", () => {
     const products = [
-      buildProduct({ id: "a", price: "35.000" }),
-      buildProduct({ id: "b", price: "240.000" }),
-      buildProduct({ id: "c", price: "45.000" }),
+      buildProduct({
+        id: "a",
+        sizes: [{ size: "500", price: "35.000", stock: true }],
+      }),
+      buildProduct({
+        id: "b",
+        sizes: [{ size: "500", price: "240.000", stock: true }],
+      }),
+      buildProduct({
+        id: "c",
+        sizes: [{ size: "500", price: "45.000", stock: true }],
+      }),
     ];
 
     const result = orderProducts("priceMinus", products);
@@ -51,8 +67,14 @@ describe("orderProducts", () => {
 
   it("parses prices with thousand separators and decimal commas", () => {
     const products = [
-      buildProduct({ id: "a", price: "1.234,50" }),
-      buildProduct({ id: "b", price: "1.234" }),
+      buildProduct({
+        id: "a",
+        sizes: [{ size: "500", price: "1.234,50", stock: true }],
+      }),
+      buildProduct({
+        id: "b",
+        sizes: [{ size: "500", price: "1.234", stock: true }],
+      }),
     ];
 
     const result = orderProducts("priceMayus", products);
@@ -118,8 +140,14 @@ describe("orderProducts", () => {
 
   it("does not mutate the original array", () => {
     const products = [
-      buildProduct({ id: "a", price: "35.000" }),
-      buildProduct({ id: "b", price: "240.000" }),
+      buildProduct({
+        id: "a",
+        sizes: [{ size: "500", price: "35.000", stock: true }],
+      }),
+      buildProduct({
+        id: "b",
+        sizes: [{ size: "500", price: "240.000", stock: true }],
+      }),
     ];
     const original = [...products];
 

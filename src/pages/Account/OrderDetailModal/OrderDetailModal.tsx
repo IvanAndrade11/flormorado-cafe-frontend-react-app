@@ -5,6 +5,7 @@ import { useAppSelector } from "@/app/providers/redux";
 import { setAccountSession } from "@/utils/constants/redux/sets";
 import {
   URLS,
+  expandCatalog,
   customerStatusCalloutLabel,
   customerPaymentMethod,
   customerStatusHint,
@@ -16,7 +17,7 @@ import {
   icons,
   pendingPaymentHint,
 } from "@/utils/constants";
-import { ICoffeeProduct } from "@/types/configCat";
+import { ICoffeeProduct, IStoreProduct } from "@/types/configCat";
 import { IAccountOrderDetail } from "@/types/account";
 import {
   AccountUnauthorizedError,
@@ -39,9 +40,9 @@ const useCatalogImage = () => {
   const catalog = useMemo<ICoffeeProduct[]>(() => {
     if (!storeProducts) return [];
     const { products } = JSON.parse(storeProducts) as {
-      products: ICoffeeProduct[];
+      products: IStoreProduct[];
     };
-    return products;
+    return expandCatalog(products);
   }, [storeProducts]);
 
   return (productId: string): string => {

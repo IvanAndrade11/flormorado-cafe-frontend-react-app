@@ -4,7 +4,7 @@ import {
   IFilterOption,
   SelectedFilters,
 } from "@/types/store";
-import { ICoffeeProduct } from "@/types/configCat";
+import { IStoreProduct } from "@/types/configCat";
 import { CAFE_FILTER_GROUPS } from "./data";
 import {
   getFilterLabel,
@@ -38,27 +38,26 @@ export const createEmptyFilters = (): SelectedFilters => ({
 
 // El departamento no está en el catálogo: se resuelve desde el origen. Los
 // demás grupos sí son campos del producto, y por eso el grupo se llama igual
-// que el campo.
-const getRawFilterValue = (
-  product: ICoffeeProduct,
+// que el campo. Es una lista porque un café se vende en varios tamaños.
+const getRawFilterValues = (
+  product: IStoreProduct,
   group: FilterGroupId,
-): string | undefined => {
-  if (group === "department") return getProductDepartment(product);
+): string[] => {
+  if (group === "size") return product.sizes.map((option) => option.size);
 
-  return product[group];
+  const value =
+    group === "department" ? getProductDepartment(product) : product[group];
+
+  return value ? [value] : [];
 };
 
 // La comparación va por el valor normalizado, no por el que escribe ConfigCat:
 // de lo contrario una opción solo filtra si coincide carácter por carácter con
 // el campo del producto, tildes y mayúsculas incluidas.
-const getFilterValue = (
-  product: ICoffeeProduct,
+const getFilterValues = (
+  product: IStoreProduct,
   group: FilterGroupId,
-): string | undefined => {
-  const raw = getRawFilterValue(product, group);
-
-  return raw ? normalizeFilterValue(raw) : undefined;
-};
+): string[] => getRawFilterValues(product, group).map(normalizeFilterValue);
 
 // Los gramos de menor a mayor; lo demás alfabético, que es como se busca un
 // pueblo o una variedad en una lista.
@@ -73,9 +72,9 @@ const compareOptions = (
  * Aplica filtros a productos (OR dentro de cada grupo, AND entre grupos)
  */
 export const filterProducts = (
-  products: ICoffeeProduct[],
+  products: IStoreProduct[],
   selected: SelectedFilters,
-): ICoffeeProduct[] => {
+): IStoreProduct[] => {
   const activeGroups = (Object.keys(selected) as FilterGroupId[]).filter(
     (g) => selected[g].size > 0,
   );
@@ -83,10 +82,10 @@ export const filterProducts = (
 
   return products.filter((p) => {
     for (const g of activeGroups) {
-      const value = getFilterValue(p, g);
       // Un producto cuyo origen no esté en `ORIGINS` no tiene departamento, así
       // que no entra en ninguno: queda fuera en vez de colarse en todos.
-      if (value === undefined || !selected[g].has(value)) return false;
+      if (!getFilterValues(p, g).some((value) => selected[g].has(value)))
+        return false;
     }
     return true;
   });
@@ -96,7 +95,7 @@ export const filterProducts = (
 // dentro de un grupo las opciones se suman (OR), así que descontar lo ya marcado
 // en él mismo dejaría una sola opción con productos.
 const optionsFor = (
-  products: ICoffeeProduct[],
+  products: IStoreProduct[],
   selected: SelectedFilters,
   group: FilterGroupId,
 ): IFilterOption[] => {
@@ -104,8 +103,9 @@ const optionsFor = (
 
   filterProducts(products, { ...selected, [group]: new Set<string>() }).forEach(
     (product) => {
-      const option = getFilterValue(product, group);
-      if (option) counts.set(option, (counts.get(option) ?? 0) + 1);
+      getFilterValues(product, group).forEach((option) =>
+        counts.set(option, (counts.get(option) ?? 0) + 1),
+      );
     },
   );
 
@@ -117,10 +117,10 @@ const optionsFor = (
   const labels = new Map<string, string>();
 
   products.forEach((product) => {
-    const option = getFilterValue(product, group);
-    const raw = getRawFilterValue(product, group);
-    if (option && raw && !labels.has(option))
-      labels.set(option, getFilterLabel(group, raw));
+    getRawFilterValues(product, group).forEach((raw) => {
+      const option = normalizeFilterValue(raw);
+      if (!labels.has(option)) labels.set(option, getFilterLabel(group, raw));
+    });
   });
 
   return [...labels]
@@ -139,7 +139,7 @@ const optionsFor = (
  * tiene ningún valor en todo el catálogo no se pinta.
  */
 export const buildFilterGroups = (
-  products: ICoffeeProduct[],
+  products: IStoreProduct[],
   selected: SelectedFilters,
 ): IFilterGroup[] =>
   CAFE_FILTER_GROUPS.map(({ id, value }) => ({

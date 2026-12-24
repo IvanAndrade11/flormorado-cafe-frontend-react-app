@@ -41,6 +41,31 @@
   // debajo de 44 se vuelve difícil de acertar con el pulgar.
   --fab-size: 56px;
   --fab-gap: 0.75rem;
+
+  // Lo que suben los botones flotantes en las páginas con barra de compra
+  // (`BuyBar`). El alto va declarado, como el de la cabecera.
+  --fm-buy-bar-h: 7.85rem;
+  --fab-lift: 0px;
+}
+
+@media screen and (min-width: 768px) {
+  :root {
+    --fm-buy-bar-h: 4.75rem;
+  }
+}
+
+.fmc-has-buy-bar {
+  --fab-lift: calc(var(--fm-buy-bar-h) + env(safe-area-inset-bottom, 0px));
+
+  // Al recorrer la página con el teclado, lo enfocado se detiene por encima de
+  // la barra y no debajo (WCAG 2.4.11).
+  scroll-padding-bottom: calc(var(--fab-lift) + 1rem);
+
+  // La barra no se esconde nunca, así que el pie le deja su alto: el enlace a la
+  // SIC tiene que poder verse (Ley 1480).
+  #footer {
+    padding-bottom: calc(var(--fab-lift) + 1rem);
+  }
 }
 
 // Compartidos por varios componentes. Antes `fadeInUp` solo estaba declarado en
@@ -318,4 +343,25 @@ html {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+// En la ficha, los botones flotantes se apartan mientras se eligen las opciones
+// —en pantallas angostas quedaban encima— y con el modal de la molienda abierto.
+@mixin fabs-aside {
+  .fmc-cart-fab,
+  .sticky-button.sticky {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.fmc-has-buy-bar .modal-open {
+  @include fabs-aside;
+}
+
+@media screen and (max-width: 1099.98px) {
+  .fmc-buy-box-on-screen {
+    @include fabs-aside;
+  }
 }

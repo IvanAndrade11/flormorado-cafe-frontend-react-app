@@ -10,7 +10,9 @@
 // de sitio al cambiar el alto de la ventana.
 .fmc-cart-fab {
   position: fixed;
-  bottom: calc(var(--fab-offset) + var(--fab-size) + var(--fab-gap));
+  bottom: calc(
+    var(--fab-offset) + var(--fab-lift) + var(--fab-size) + var(--fab-gap)
+  );
   right: var(--fab-offset);
   z-index: 10000;
   padding: 0;
@@ -18,7 +20,9 @@
   background: none;
   line-height: 0;
   cursor: pointer;
-  transition: transform 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    bottom 0.25s ease;
 
   &:hover {
     transform: scale(1.08);

@@ -13,7 +13,12 @@ import {
   Row,
 } from "react-bootstrap";
 import { TotalView } from "@/components/ui/Store/ShoppingCart/TotalView/TotalView";
-import { DELIVERY_WINDOW, images, URLS } from "@/utils/constants";
+import {
+  DELIVERY_WINDOW,
+  expandCatalog,
+  images,
+  URLS,
+} from "@/utils/constants";
 import { Link, useNavigate } from "react-router-dom";
 import { CheckoutForm } from "./CheckoutForm/CheckoutForm";
 import { OrderConfirmation } from "./OrderConfirmation/OrderConfirmation";
@@ -25,7 +30,7 @@ import {
   paymentFormFields,
 } from "@/utils/constants/common/forms";
 import { IFormFields } from "@/types/components";
-import { ICoffeeProduct } from "@/types/configCat";
+import { ICoffeeProduct, IStoreProduct } from "@/types/configCat";
 import { IOrderConfirmation } from "@/types/orders";
 import { IAccountSession } from "@/types/account";
 import { CHECKOUT_STORAGE_KEY } from "@/utils/constants/storage/data";
@@ -102,10 +107,10 @@ const saveInfoIfRequested = (values: FormValues) => {
 const parseCatalog = (storeProducts?: string): ICoffeeProduct[] => {
   if (!storeProducts) return [];
   try {
-    return (
-      (JSON.parse(storeProducts) as { products?: ICoffeeProduct[] }).products ??
-      []
-    );
+    const { products } = JSON.parse(storeProducts) as {
+      products?: IStoreProduct[];
+    };
+    return expandCatalog(products ?? []);
   } catch {
     return [];
   }

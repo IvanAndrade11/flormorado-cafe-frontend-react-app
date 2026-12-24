@@ -25,6 +25,13 @@ const browserNavigator: Navigator = {
   go: (delta) => window.history.go(delta),
 };
 
+// En producción cada página es una carpeta y la ruta llega con barra final
+// (`/checkout/`), pero `astro dev` la da sin ella y `URLS` también. Se quita aquí
+// una vez para todas las islas: comparar con `URLS.checkout` funcionaba en local
+// y fallaba publicado.
+const withoutTrailingSlash = (pathname: string): string =>
+  pathname.replace(/(.)\/+$/, "$1");
+
 export const StaticRouter = ({
   pathname,
   children,
@@ -32,7 +39,10 @@ export const StaticRouter = ({
   pathname: string;
   children: ReactNode;
 }) => (
-  <Router location={pathname} navigator={browserNavigator}>
+  <Router
+    location={withoutTrailingSlash(pathname)}
+    navigator={browserNavigator}
+  >
     {children}
   </Router>
 );

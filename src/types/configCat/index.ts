@@ -20,9 +20,8 @@ export interface ICategory {
   imageUrl: string;
 }
 
-export interface ICoffeeProduct {
+interface ICoffee {
   id: string;
-  stock: boolean;
   brand: string;
   name: string;
   imageUrl: string;
@@ -33,8 +32,6 @@ export interface ICoffeeProduct {
   grinding: string;
   roastOptions: string;
   variety: string;
-  size: string;
-  price: string;
   shippingPrice: number;
   process: {
     benefit: string;
@@ -45,9 +42,28 @@ export interface ICoffeeProduct {
   tags: string[];
   category: ProductCategory;
   origin: string;
-  quantity?: number;
 
   createdAt?: string | number | Date;
+}
+
+// Lo que cambia entre una bolsa y otra del mismo café.
+export interface IProductSize {
+  size: string; // gramos, sin unidad
+  price: string;
+  stock: boolean;
+}
+
+/** Un café de la tienda, con todos los tamaños en que se vende (`products.json`). */
+export interface IStoreProduct extends ICoffee {
+  sizes: IProductSize[];
+}
+
+/**
+ * Un café en un tamaño concreto: lo que va al carrito, lo que se publica en
+ * `/catalogo.json` y lo que el backend cobra. Sale de `toCoffeeProduct`.
+ */
+export interface ICoffeeProduct extends ICoffee, IProductSize {
+  quantity?: number;
 }
 
 export interface IBlogFlormorado {

@@ -1,5 +1,6 @@
 import { OrderId } from "@/types/store";
-import { ICoffeeProduct } from "@/types/configCat";
+import { IStoreProduct } from "@/types/configCat";
+import { getCheapestSize } from "./sizes";
 
 /**
  * Convierte "35.000" o "240.000" a número 35000 / 240000.
@@ -25,7 +26,7 @@ const compareStringsEs = (a: string, b: string) =>
  * Obtiene un timestamp comparable para "older/newer".
  * Prioridad: createdAt -> Date.parse -> number -> orden original (idx)
  */
-const getTimeValue = (p: ICoffeeProduct, originalIndex: number): number => {
+const getTimeValue = (p: IStoreProduct, originalIndex: number): number => {
   const c = p.createdAt;
   if (c instanceof Date) return c.getTime();
   if (typeof c === "number") return c;
@@ -42,13 +43,14 @@ const getTimeValue = (p: ICoffeeProduct, originalIndex: number): number => {
  */
 export const orderProducts = (
   id: OrderId,
-  products: ICoffeeProduct[],
-): ICoffeeProduct[] => {
+  products: IStoreProduct[],
+): IStoreProduct[] => {
   // Decorate -> Sort -> Undecorate (patrón Schwartzian)
   const decorated = products.map((p, idx) => ({
     p,
     idx,
-    priceNum: parseCOP(p.price),
+    // El mismo precio que anuncia la tarjeta con «desde».
+    priceNum: parseCOP(getCheapestSize(p).price),
     nameKey: p.name ?? "",
     time: getTimeValue(p, idx),
   }));

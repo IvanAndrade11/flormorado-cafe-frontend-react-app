@@ -14,7 +14,7 @@ import {
   StoreCard,
   Title,
 } from "@/components/ui";
-import { ICoffeeProduct } from "@/types/configCat";
+import { IStoreProduct } from "@/types/configCat";
 import { URLS, getProductImages, getProductOrigin } from "@/utils/constants";
 import { setLoader } from "@/utils/constants/redux/sets";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
@@ -34,10 +34,10 @@ export const ProductDetail = () => {
     suppressHydrationWarning,
   } = useRevealOnScroll<HTMLElement>();
 
-  const products = useMemo<ICoffeeProduct[]>(() => {
+  const products = useMemo<IStoreProduct[]>(() => {
     if (!storeProducts) return [];
     const { products: list } = JSON.parse(storeProducts) as {
-      products: ICoffeeProduct[];
+      products: IStoreProduct[];
     };
     return list;
   }, [storeProducts]);
@@ -102,7 +102,9 @@ export const ProductDetail = () => {
         </div>
 
         <div className="fmc-product-layout__buy">
-          <ProductConfigurator product={product} />
+          {/* Con `key` para que otro café empiece con su propio tamaño elegido:
+              al llegar desde «otros cafés» la página no se remonta. */}
+          <ProductConfigurator key={product.id} product={product} />
         </div>
       </div>
 

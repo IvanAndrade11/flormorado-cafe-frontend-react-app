@@ -1,106 +1,172 @@
 {
   "products": [
     {
-      "id": "FLORMORADO500",
-      "stock": true,
+      "id": "la-somondocana-san-isidro",
       "brand": "flormorado",
-      "name": "FLORMORADO CAFÉ 500 G",
+      "name": "LA SOMONDOCANA - SAN ISIDRO",
       "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773372874/FMC-item-1_jb6cu4.png",
       "shortDescription": "Café de origen 100% Colombiano",
       "grinding": "Gruesa",
       "roastOptions": "Media",
       "variety": "Blend",
-      "size": "500",
-      "price": "45.000",
-      "shippingPrice": 7000,
+      "sizes": [
+        {
+          "size": "340",
+          "price": "38.000",
+          "stock": true
+        },
+        {
+          "size": "500",
+          "price": "50.000",
+          "stock": true
+        },
+        {
+          "size": "2500",
+          "price": "224.000",
+          "stock": true
+        },
+        {
+          "size": "3000",
+          "price": "264.000",
+          "stock": true
+        }
+      ],
+      "shippingPrice": 8000,
       "process": {
         "benefit": "Lavado",
         "drying": "Marquesina - Sol",
-        "controlledFermentation": "14 horas"
+        "controlledFermentation": "24 horas"
       },
-      "productDescription": "Esta es la descripción del producto.",
+      "productDescription": "",
       "tags": ["Café de origen", "Caficultor", "Flormorado Café", "Boyacá"],
       "category": "CAFÉ",
       "origin": "somondoco"
     },
     {
-      "id": "FLORMORADO340",
-      "stock": false,
+      "id": "el-somondocano-el-plano",
       "brand": "flormorado",
-      "name": "FLORMORADO CAFÉ 340 G",
+      "name": "EL SOMONDOCANO - EL PLANO",
       "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773372874/FMC-item-1_jb6cu4.png",
       "shortDescription": "Café de origen 100% Colombiano",
       "grinding": "Gruesa",
       "roastOptions": "Media",
       "variety": "Blend",
-      "size": "340",
-      "price": "35.000",
-      "shippingPrice": 7000,
+      "sizes": [
+        {
+          "size": "340",
+          "price": "36.000",
+          "stock": true
+        },
+        {
+          "size": "500",
+          "price": "48.000",
+          "stock": true
+        },
+        {
+          "size": "2500",
+          "price": "219.000",
+          "stock": true
+        },
+        {
+          "size": "3000",
+          "price": "259.000",
+          "stock": true
+        }
+      ],
+      "shippingPrice": 8000,
+      "process": {
+        "benefit": "Lavado",
+        "drying": "Marquesina - Sol",
+        "controlledFermentation": "24 horas"
+      },
+      "productDescription": "",
+      "tags": ["Café de origen", "Caficultor", "Flormorado Café", "Boyacá"],
+      "category": "CAFÉ",
+      "origin": "somondoco"
+    },
+    {
+      "id": "la-somondocana-los-volcanes",
+      "brand": "flormorado",
+      "name": "LA SOMONDOCANA - LOS VOLCANES",
+      "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773372874/FMC-item-1_jb6cu4.png",
+      "shortDescription": "Café de origen 100% Colombiano",
+      "grinding": "Gruesa",
+      "roastOptions": "Media",
+      "variety": "Blend",
+      "sizes": [
+        {
+          "size": "340",
+          "price": "35.000",
+          "stock": true
+        },
+        {
+          "size": "500",
+          "price": "45.000",
+          "stock": true
+        },
+        {
+          "size": "2500",
+          "price": "214.000",
+          "stock": true
+        },
+        {
+          "size": "3000",
+          "price": "254.000",
+          "stock": true
+        }
+      ],
+      "shippingPrice": 8000,
+      "process": {
+        "benefit": "Lavado",
+        "drying": "Marquesina - Sol",
+        "controlledFermentation": "24 horas"
+      },
+      "productDescription": "",
+      "tags": ["Café de origen", "Caficultor", "Flormorado Café", "Boyacá"],
+      "category": "CAFÉ",
+      "origin": "somondoco"
+    },
+    {
+      "id": "el-sanjoseno-tio-tio",
+      "brand": "flormorado",
+      "name": "EL SANJOSEÑO - TIO TIO",
+      "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773372874/FMC-item-1_jb6cu4.png",
+      "shortDescription": "Café de origen 100% Colombiano",
+      "grinding": "Gruesa",
+      "roastOptions": "Media",
+      "variety": "Blend",
+      "sizes": [
+        {
+          "size": "340",
+          "price": "33.000",
+          "stock": true
+        },
+        {
+          "size": "500",
+          "price": "43.000",
+          "stock": true
+        },
+        {
+          "size": "2500",
+          "price": "209.000",
+          "stock": true
+        },
+        {
+          "size": "3000",
+          "price": "249.000",
+          "stock": true
+        }
+      ],
+      "shippingPrice": 8000,
       "process": {
         "benefit": "Lavado",
         "drying": "Marquesina - Sol",
         "controlledFermentation": "14 horas"
       },
-      "productDescription": "Esta es la descripción del producto.",
+      "productDescription": "",
       "tags": ["Café de origen", "Caficultor", "Flormorado Café", "Caldas"],
       "category": "CAFÉ",
       "origin": "San José"
-    },
-    {
-      "id": "FLORMORADO2500",
-      "stock": true,
-      "brand": "flormorado",
-      "name": "FLORMORADO CAFÉ 2500 G",
-      "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773372874/FMC-item-1_jb6cu4.png",
-      "shortDescription": "Café de especialidad 100% Colombiano",
-      "grinding": "Fina",
-      "roastOptions": "Media alta",
-      "variety": "Arábico",
-      "size": "2500",
-      "price": "180.000",
-      "shippingPrice": 7000,
-      "process": {
-        "benefit": "Lavado",
-        "drying": "Marquesina - Sol",
-        "controlledFermentation": "14 horas"
-      },
-      "productDescription": "Café de especialidad, en Flormorado Café seleccionamos los mejores granos rojos y de alta calidad, un café hecho con conciencia y recolectado por mujeres campesinas de la región de Boyacá.\n\nCafé variedad castillo\nTostión media\nSembrado a 1513 msnm\n\nPerfil de taza\nSabor: Dulce, cítrico de maracuyá, caramelo\nAroma y fragancia: Dulce, vainilla, caramelo\nAcidez: Media, cítrica a maracuyá\nCuerpo: Medio, suave\n\nPor favor indícanos en \"Notas del pedido\" qué tipo de molienda deseas tu Flormorado Café: Fina, Media, Gruesa o en Grano (recomendado)\n\nRecomendaciones\nLa mejor forma de disfrutar una taza de Flormorado Café es prepararlo en método de filtrado Chemex o V60.\nPreferiblemente pídenos que tu café sea en grano, así podrás realizar la molienda previa a su preparación.\nSi sigues nuestras recomendaciones, podrás exaltar los sabores dulces y el mejor aroma de Flormorado Café.",
-      "tags": [
-        "Café de especialidad",
-        "Café expresso",
-        "Flormorado Café",
-        "Tolima"
-      ],
-      "category": "CAFÉ",
-      "origin": "Planadas"
-    },
-    {
-      "id": "FLORMORADO3000",
-      "stock": true,
-      "brand": "flormorado",
-      "name": "FLORMORADO CAFÉ 3000 G",
-      "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/v1773372874/FMC-item-1_jb6cu4.png",
-      "shortDescription": "Café de especialidad 100% Colombiano",
-      "grinding": "Fina",
-      "roastOptions": "Media alta",
-      "variety": "Arábico",
-      "size": "3000",
-      "price": "240.000",
-      "shippingPrice": 7000,
-      "process": {
-        "benefit": "Lavado",
-        "drying": "Marquesina - Sol",
-        "controlledFermentation": "14 horas"
-      },
-      "productDescription": "Café de especialidad, en Flormorado Café seleccionamos los mejores granos rojos y de alta calidad, un café hecho con conciencia y recolectado por mujeres campesinas de la región de Boyacá.\n\nCafé variedad castillo\nTostión media\nSembrado a 1513 msnm\n\nPerfil de taza\nSabor: Dulce, cítrico de maracuyá, caramelo\nAroma y fragancia: Dulce, vainilla, caramelo\nAcidez: Media, cítrica a maracuyá\nCuerpo: Medio, suave\n\nPor favor indícanos en \"Notas del pedido\" qué tipo de molienda deseas tu Flormorado Café: Fina, Media, Gruesa o en Grano (recomendado)\n\nRecomendaciones\nLa mejor forma de disfrutar una taza de Flormorado Café es prepararlo en método de filtrado Chemex o V60.\nPreferiblemente pídenos que tu café sea en grano, así podrás realizar la molienda previa a su preparación.\nSi sigues nuestras recomendaciones, podrás exaltar los sabores dulces y el mejor aroma de Flormorado Café.",
-      "tags": [
-        "Café de especialidad",
-        "Café expresso",
-        "Flormorado Café",
-        "Boyacá"
-      ],
-      "category": "CAFÉ",
-      "origin": "somondoco"
     }
   ]
 }

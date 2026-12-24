@@ -3,7 +3,7 @@ import { Container, Row, Col } from "react-bootstrap";
 import { StoreCard, Title, NavbarStore } from "@/components/ui";
 import { setLoader } from "@/utils/constants/redux/sets";
 import { OrderId, SelectedFilters } from "@/types/store";
-import { ICoffeeProduct } from "@/types/configCat";
+import { IStoreProduct } from "@/types/configCat";
 import {
   buildFilterGroups,
   createEmptyFilters,
@@ -30,10 +30,10 @@ export const Store: React.FC = () => {
   );
   const { storeProducts } = useAppSelector((state) => state.main.flags);
 
-  const allProducts = useMemo<ICoffeeProduct[]>(() => {
+  const allProducts = useMemo<IStoreProduct[]>(() => {
     if (!storeProducts) return [];
     const { products } = JSON.parse(storeProducts) as {
-      products: ICoffeeProduct[];
+      products: IStoreProduct[];
     };
     return productsByCategory(products, categoryTitle);
   }, [storeProducts, categoryTitle]);
@@ -90,7 +90,9 @@ export const Store: React.FC = () => {
   return (
     <>
       <div className="container">
-        <Title title={categoryTitle} bold={true} />
+        {/* No se ve, pero es el encabezado de la página para los buscadores y
+            los lectores de pantalla, y dice qué categoría está abierta. */}
+        <h1 className="visually-hidden">{categoryTitle}</h1>
 
         <Container className="mt-2 mb-5">
           <Row>
