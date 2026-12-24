@@ -1,10 +1,12 @@
+import "./GrowerProfile.scss";
+
 import React from "react";
 
-import { GrowerPortrait } from "@/components/ui";
 import { ICoffeeGrower } from "@/types/configCat";
 import { icons, URLS } from "@/utils/constants";
 
 import { GrowerPhotos } from "./GrowerPhotos";
+import { GrowerPortrait } from "../GrowerPortrait/GrowerPortrait";
 
 interface IGrowerFact {
   label: string;
@@ -36,9 +38,11 @@ const getSteps = (grower: ICoffeeGrower) =>
     { label: "Perfil de taza", value: grower.cupProfile },
   ]);
 
-export const GrowerProfile: React.FC<{ grower: ICoffeeGrower }> = ({
-  grower,
-}) => {
+export const GrowerProfile: React.FC<{
+  grower: ICoffeeGrower;
+  /** Se apaga en la página de su café, donde el enlace no llevaría a nada. */
+  showCoffeeLink?: boolean;
+}> = ({ grower, showCoffeeLink = true }) => {
   const stats = getStats(grower);
   const steps = getSteps(grower);
 
@@ -55,7 +59,7 @@ export const GrowerProfile: React.FC<{ grower: ICoffeeGrower }> = ({
             <p className="fmc-grower__farm">Finca {grower.farm}</p>
           )}
         </div>
-        {grower.productId && (
+        {showCoffeeLink && grower.productId && (
           <a
             href={`${URLS.store}/${grower.productId}`}
             className="fmc-grower__coffee"

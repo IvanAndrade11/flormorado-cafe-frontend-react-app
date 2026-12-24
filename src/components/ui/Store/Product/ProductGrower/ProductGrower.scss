@@ -1,0 +1,97 @@
+@use "@/styles/globals.scss" as *;
+
+.fmc-product-grower {
+  --grower-portrait: 4.5rem;
+
+  flex: none;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  transition: box-shadow var(--fm-duration) var(--fm-easing);
+
+  // El aro es lo que dice que se puede tocar, porque no lleva texto.
+  box-shadow:
+    0 0 0 3px $fm-surface-card,
+    0 0 0 4px $fm-border-strong;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 3px $fm-surface-card,
+      0 0 0 5px $principal-purple;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.fmc-grower-modal {
+  // El ancho que tiene la ficha en `/origenes`: con los tamaños de Bootstrap
+  // sus dos columnas quedaban apretadas.
+  @media screen and (min-width: 768px) {
+    .modal-dialog {
+      max-width: min(1140px, calc(100vw - 4rem));
+    }
+
+    .modal-content {
+      border-radius: $fm-radius-lg;
+    }
+  }
+
+  .modal-content {
+    overflow: hidden;
+    border: none;
+    background: $fm-surface-card;
+  }
+
+  .modal-body {
+    padding: 0;
+  }
+
+  .fmc-grower {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    // El modal ya trae su propia entrada.
+    animation: none;
+  }
+
+  &__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 3;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border-radius: 50%;
+    // Queda encima de lo que se desplaza, así que lleva fondo propio.
+    background-color: $fm-surface-card;
+    background-size: 0.9rem;
+    box-shadow: $fm-shadow-md;
+    opacity: 1;
+  }
+
+  // En dos columnas se desplaza solo la historia: el retrato va centrado en la
+  // suya, y con la ficha entera moviéndose empezaba fuera de la vista.
+  @media screen and (min-width: 992px) {
+    .modal-body {
+      display: flex;
+      overflow: hidden;
+    }
+
+    .fmc-grower {
+      flex: 1;
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    .fmc-grower__body {
+      overflow-y: auto;
+      // El sitio del botón de cerrar.
+      padding-right: 4.25rem;
+    }
+  }
+}
