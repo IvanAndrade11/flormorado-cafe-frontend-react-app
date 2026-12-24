@@ -5,8 +5,8 @@
 //
 // Es el interruptor de la suscripción mensual. Se lee en src/hooks/useFlags.ts,
 // useInit.ts lo guarda en Redux (`main.flags.subscriptionsEnabled`) y de ahí
-// salen la opción «Suscripción mensual» en la página del café, la insignia de la
-// tarjeta y la página `/cuenta/suscripcion/nueva`.
+// salen el interruptor «Suscríbete y paga 10 % menos» en la página del café y la
+// página `/cuenta/suscripcion/nueva`.
 //
 // Tipo correspondiente: `subscriptionsEnabled: boolean` dentro de
 // `IFeatureFlags` (src/types/configCat/index.ts)
