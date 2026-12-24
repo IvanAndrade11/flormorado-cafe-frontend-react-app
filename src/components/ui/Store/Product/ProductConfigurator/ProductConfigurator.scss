@@ -39,7 +39,16 @@
   }
 }
 
+.fmc-buy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
 .fmc-buy-price {
+  min-width: 0;
+
   &__amount {
     margin: 0;
     color: $principal-purple;

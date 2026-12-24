@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { GrindingIcon } from "./GrindingIcon";
 import { BuyBar } from "../BuyBar/BuyBar";
 import { GrindingModal } from "../GrindingModal/GrindingModal";
+import { ProductGrower } from "../ProductGrower/ProductGrower";
 import { QuantitySelector } from "../QuantitySelector/QuantitySelector";
 import {
   GRINDING_OPTIONS,
@@ -19,6 +20,7 @@ import {
   formatSize,
   getCheapestSize,
   getCups,
+  getProductGrower,
   getShippingLabel,
   newSubscriptionUrl,
   getSizeSavings,
@@ -108,6 +110,7 @@ export const ProductConfigurator = ({
   const product = toCoffeeProduct(coffee, selected);
   const perGram = pricePerGram(product);
   const cups = getCups(product.size);
+  const grower = getProductGrower(coffee);
   const chosen = GRINDING_OPTIONS.find((option) => option.id === grinding);
   const plan = subscriptionPrice(product, bags);
   const total = parseCopPrice(product.price) * quantity;
@@ -202,36 +205,40 @@ export const ProductConfigurator = ({
 
   return (
     <Form className="configurator-controls" ref={setBox}>
-      <div className="fmc-buy-price">
-        {/* El precio cambia al elegir otro tamaño: hay que anunciarlo. */}
-        <p className="fmc-buy-price__amount" aria-live="polite">
-          ${subscribing ? formatPrice(plan.subtotal) : product.price}{" "}
-          <span>{subscribing ? "COP al mes" : "COP"}</span>
-        </p>
+      <div className="fmc-buy-head">
+        <div className="fmc-buy-price">
+          {/* El precio cambia al elegir otro tamaño: hay que anunciarlo. */}
+          <p className="fmc-buy-price__amount" aria-live="polite">
+            ${subscribing ? formatPrice(plan.subtotal) : product.price}{" "}
+            <span>{subscribing ? "COP al mes" : "COP"}</span>
+          </p>
 
-        {subscribing ? (
-          <ul className="fmc-buy-price__meta">
-            <li>
-              {bagsLabel(bags)} de {formatSize(product.size)}
-            </li>
-            <li>
-              En compra única <s>${formatPrice(plan.listPrice * bags)}</s>
-            </li>
-            <li className="is-shipping">
-              {plan.shipping === 0
-                ? "Envío gratis"
-                : `Envío $${formatPrice(plan.shipping)}`}
-            </li>
-          </ul>
-        ) : (
-          <ul className="fmc-buy-price__meta">
-            <li>{formatSize(product.size)}</li>
-            {perGram !== undefined && (
-              <li>${perGram.toLocaleString("es-CO")} por gramo</li>
-            )}
-            <li className="is-shipping">{shipping}</li>
-          </ul>
-        )}
+          {subscribing ? (
+            <ul className="fmc-buy-price__meta">
+              <li>
+                {bagsLabel(bags)} de {formatSize(product.size)}
+              </li>
+              <li>
+                En compra única <s>${formatPrice(plan.listPrice * bags)}</s>
+              </li>
+              <li className="is-shipping">
+                {plan.shipping === 0
+                  ? "Envío gratis"
+                  : `Envío $${formatPrice(plan.shipping)}`}
+              </li>
+            </ul>
+          ) : (
+            <ul className="fmc-buy-price__meta">
+              <li>{formatSize(product.size)}</li>
+              {perGram !== undefined && (
+                <li>${perGram.toLocaleString("es-CO")} por gramo</li>
+              )}
+              <li className="is-shipping">{shipping}</li>
+            </ul>
+          )}
+        </div>
+
+        {grower && <ProductGrower grower={grower} />}
       </div>
 
       {!product.stock && <p className="fmc-buy-sold">Agotado por ahora</p>}

@@ -98,6 +98,13 @@ export interface IOriginFact {
   description: string;
 }
 
+export interface IOriginTrait {
+  id: string;
+  term: string;
+  value: string;
+  hint: string;
+}
+
 export interface IOrigin {
   id: string;
   department: string;
@@ -109,6 +116,9 @@ export interface IOrigin {
   altitude: string;
   thermalFloor: string;
   cupProfile: string;
+  // `cupProfile` y `thermalFloor` resumidos por partes, para la ficha del
+  // producto: si cambia uno, hay que cambiar el otro.
+  traits: IOriginTrait[];
   facts: IOriginFact[];
 }
 

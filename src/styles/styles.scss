@@ -346,7 +346,7 @@ html {
 }
 
 // En la ficha, los botones flotantes se apartan mientras se eligen las opciones
-// —en pantallas angostas quedaban encima— y con el modal de la molienda abierto.
+// —en pantallas angostas quedaban encima— y con un modal abierto.
 @mixin fabs-aside {
   .fmc-cart-fab,
   .sticky-button.sticky {

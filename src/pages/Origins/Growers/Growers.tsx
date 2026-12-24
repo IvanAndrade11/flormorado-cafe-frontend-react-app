@@ -3,10 +3,8 @@ import "./Growers.scss";
 import React, { useState, useSyncExternalStore } from "react";
 import { Nav, Tab } from "react-bootstrap";
 
-import { GrowerPortrait } from "@/components/ui";
+import { GrowerPortrait, GrowerProfile } from "@/components/ui";
 import { COFFEE_GROWERS } from "@/utils/constants/content";
-
-import { GrowerProfile } from "./GrowerProfile";
 
 const subscribeToHash = (onChange: () => void) => {
   window.addEventListener("hashchange", onChange);

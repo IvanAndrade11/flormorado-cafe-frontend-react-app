@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Rail } from "@/components/ui";
+import { Rail } from "../Rail/Rail";
 import { ICoffeeGrower } from "@/types/configCat";
 
 /** Las fotos de su finca, en la misma pista que el café de la portada. */

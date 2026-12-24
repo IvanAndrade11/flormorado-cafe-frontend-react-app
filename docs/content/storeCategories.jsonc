@@ -10,14 +10,15 @@
 // - Hoy solo "CAFÉ" tiene productos; "SAGÚ" y "OTROS PRODUCTOS" llevan a una
 //   tienda vacía.
 // - Las imágenes ya traen las transformaciones de Cloudinary en la URL
-//   (w_300,h_300,c_fill,f_auto,q_auto); conservar ese segmento si se reemplazan.
+//   (f_auto,q_auto,w_900,ar_4:3,c_fill,g_auto): la tarjeta es 4:3, y a 300 px
+//   la foto se veía estirada. Usar ese segmento al reemplazarlas.
 
 {
   "categories": [
     {
       "id": "cafe", // key de React; no filtra ni entra en la URL
       "name": "CAFÉ",
-      "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/w_300,h_300,c_fill,f_auto,q_auto/v1772672178/coffee_trgnjj.jpg"
+      "imageUrl": "https://res.cloudinary.com/dcbnyk8uk/image/upload/f_auto,q_auto,w_900,ar_4:3,c_fill,g_auto/v1798134917/4_elvl6b.heic"
     },
     {
       "id": "sagu",
